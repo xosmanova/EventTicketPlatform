@@ -1,5 +1,6 @@
 using EventTicket.Domain.Entities;
 using EventTicket.Infrastructure.Data;
+using EventTicket.Infrastructure.Data.Seed;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -20,6 +21,15 @@ public static class DependencyInjection
             .AddEntityFrameworkStores<AppDbContext>()
             .AddDefaultTokenProviders();
 
+        services.AddScoped<DbSeeder>();
+
         return services;
+    }
+
+    /// <summary>Applies pending migrations and seeds the database. Call once at startup.</summary>
+    public static async Task InitializeDatabaseAsync(this IServiceProvider services)
+    {
+        await using var scope = services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<DbSeeder>().SeedAsync();
     }
 }

@@ -28,12 +28,21 @@ dotnet run --project src/EventTicket.Web
 The connection string is in `src/EventTicket.Web/appsettings.Development.json` and uses SQL Server LocalDB. To use SQL Server Express instead, override it locally:
 
 ```
-dotnet user-secrets init --project src/EventTicket.Web
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=.\SQLEXPRESS;Database=EventTicket;Trusted_Connection=True;TrustServerCertificate=True" --project src/EventTicket.Web
 ```
 
-Install the EF Core tool if it is missing (`dotnet tool install --global dotnet-ef`), then apply the migrations:
+On startup the app applies pending migrations and creates the Admin, Manager and User roles. In Development it also adds demo data if the database is empty. The demo users need a password, so set one before the first run:
 
 ```
-dotnet ef database update --project src/EventTicket.Infrastructure --startup-project src/EventTicket.Web
+dotnet user-secrets set "Seed:DefaultPassword" "<password>" --project src/EventTicket.Web
 ```
+
+Demo logins: `admin@eventticket.az`, `manager1@eventticket.az` to `manager2@eventticket.az`, and `user1@eventticket.az` to `user5@eventticket.az`.
+
+To start again with fresh demo data, drop the database and run the app:
+
+```
+dotnet ef database drop --project src/EventTicket.Infrastructure --startup-project src/EventTicket.Web
+```
+
+The `dotnet ef` commands need the EF Core tool: `dotnet tool install --global dotnet-ef --version 10.0.16`.
