@@ -1,0 +1,151 @@
+using EventTicket.Application.Common;
+using EventTicket.Application.Interfaces;
+using EventTicket.Application.ViewModels;
+using EventTicket.Domain.Entities;
+using EventTicket.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace EventTicket.Infrastructure.Services;
+
+public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider) : IManagerTicketTypeService
+{
+    public async Task<EventTicketTypesViewModel?> GetForEventAsync(string managerId, int eventId)
+    {
+        var canEdit = await EditableEvents(managerId).AnyAsync(e => e.Id == eventId);
+
+        return await db.Events
+            .Where(e => e.Id == eventId && e.ManagerId == managerId)
+            .Select(e => new EventTicketTypesViewModel
+            {
+                EventId = e.Id,
+                EventTitle = e.Title,
+                VenueName = e.Venue.Name,
+                VenueCapacity = e.Venue.Capacity,
+                CanEdit = canEdit,
+                TicketTypes = e.TicketTypes
+                    .OrderBy(t => t.Price)
+                    .Select(t => new ManagerTicketTypeViewModel
+                    {
+                        Id = t.Id,
+                        Name = t.Name,
+                        Price = t.Price,
+                        Quantity = t.Quantity,
+                        SoldCount = t.SoldCount
+                    })
+                    .ToList()
+            })
+            .SingleOrDefaultAsync();
+    }
+
+    public async Task<TicketTypeEditViewModel?> GetForEditAsync(string managerId, int ticketTypeId)
+    {
+        var editableEventIds = EditableEvents(managerId).Select(e => e.Id);
+
+        return await OwnTicketTypes(managerId)
+            .Where(t => t.Id == ticketTypeId)
+            .Select(t => new TicketTypeEditViewModel
+            {
+                Id = t.Id,
+                EventId = t.EventId,
+                EventTitle = t.Event.Title,
+                SoldCount = t.SoldCount,
+                CanEdit = editableEventIds.Contains(t.EventId),
+                Form = new TicketTypeFormViewModel { Name = t.Name, Price = t.Price, Quantity = t.Quantity }
+            })
+            .SingleOrDefaultAsync();
+    }
+
+    public async Task<OperationResult> CreateAsync(string managerId, int eventId, TicketTypeFormViewModel form)
+    {
+        if (!await db.Events.AnyAsync(e => e.Id == eventId && e.ManagerId == managerId))
+        {
+            return OperationResult.NotFound();
+        }
+
+        if (!await EditableEvents(managerId).AnyAsync(e => e.Id == eventId))
+        {
+            return OperationResult.Failure(ManagerEventRules.NotEditableMessage);
+        }
+
+        db.TicketTypes.Add(new TicketType
+        {
+            EventId = eventId,
+            Name = form.Name.Trim(),
+            Price = decimal.Round(form.Price!.Value, 2),
+            Quantity = form.Quantity!.Value
+        });
+
+        await db.SaveChangesAsync();
+        return OperationResult.Success();
+    }
+
+    public async Task<OperationResult> UpdateAsync(string managerId, int ticketTypeId, TicketTypeFormViewModel form)
+    {
+        var name = form.Name.Trim();
+        var price = decimal.Round(form.Price!.Value, 2);
+        var quantity = form.Quantity!.Value;
+        var editableEventIds = EditableEvents(managerId).Select(e => e.Id);
+
+        // The rules are part of the UPDATE itself, so a purchase made at the same moment cannot break them.
+        // Orders do not store the price per ticket, so changing it after a sale would change past revenue.
+        var updated = await db.TicketTypes
+            .Where(t => t.Id == ticketTypeId
+                && editableEventIds.Contains(t.EventId)
+                && t.SoldCount <= quantity
+                && (t.SoldCount == 0 || t.Price == price))
+            .ExecuteUpdateAsync(s => s
+                .SetProperty(t => t.Name, name)
+                .SetProperty(t => t.Price, price)
+                .SetProperty(t => t.Quantity, quantity));
+
+        if (updated > 0)
+        {
+            return OperationResult.Success();
+        }
+
+        var current = await GetForEditAsync(managerId, ticketTypeId);
+        return current switch
+        {
+            null => OperationResult.NotFound(),
+            { CanEdit: false } => OperationResult.Failure(ManagerEventRules.NotEditableMessage),
+            _ when quantity < current.SoldCount => OperationResult.Failure(
+                $"The quantity cannot be lower than the {current.SoldCount} tickets already sold."),
+            _ => OperationResult.Failure(
+                "The price cannot be changed after tickets have been sold. Add a new ticket type instead.")
+        };
+    }
+
+    public async Task<OperationResult> DeleteAsync(string managerId, int ticketTypeId)
+    {
+        var editableEventIds = EditableEvents(managerId).Select(e => e.Id);
+
+        // Cancelled and refunded orders still have tickets, so those block deleting as well.
+        var deleted = await db.TicketTypes
+            .Where(t => t.Id == ticketTypeId
+                && editableEventIds.Contains(t.EventId)
+                && t.SoldCount == 0
+                && !t.Tickets.Any())
+            .ExecuteDeleteAsync();
+
+        if (deleted > 0)
+        {
+            return OperationResult.Success();
+        }
+
+        var current = await GetForEditAsync(managerId, ticketTypeId);
+        return current switch
+        {
+            null => OperationResult.NotFound(),
+            { CanEdit: false } => OperationResult.Failure(ManagerEventRules.NotEditableMessage),
+            _ => OperationResult.Failure("A ticket type that has been ordered cannot be deleted.")
+        };
+    }
+
+    private IQueryable<TicketType> OwnTicketTypes(string managerId) =>
+        db.TicketTypes.Where(t => t.Event.ManagerId == managerId);
+
+    private IQueryable<Event> EditableEvents(string managerId) =>
+        db.Events
+            .Where(e => e.ManagerId == managerId)
+            .Where(ManagerEventRules.IsEditable(timeProvider.GetUtcNow().UtcDateTime));
+}

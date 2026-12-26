@@ -12,6 +12,11 @@
     </PackageReference>
   </ItemGroup>
 
+  <!-- Uploaded images are runtime data, not part of the build or publish output. -->
+  <ItemGroup>
+    <Content Remove="wwwroot\uploads\**" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

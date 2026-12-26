@@ -7,6 +7,8 @@ public static class BakuTime
 
     public static DateTime FromUtc(DateTime utc) => utc.AddHours(UtcOffsetHours);
 
+    public static DateTime ToUtc(DateTime local) => local.AddHours(-UtcOffsetHours);
+
     /// <summary>Returns the UTC moment at which the given day starts in Azerbaijan.</summary>
     public static DateTime StartOfDayUtc(DateOnly day) => day.ToDateTime(TimeOnly.MinValue).AddHours(-UtcOffsetHours);
 }

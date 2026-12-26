@@ -1,0 +1,11 @@
+@model EventStatus
+@{
+    var color = Model switch
+    {
+        EventStatus.Approved => "text-bg-success",
+        EventStatus.Pending => "text-bg-warning",
+        EventStatus.Rejected => "text-bg-danger",
+        _ => "text-bg-secondary"
+    };
+}
+<span class="badge @color">@Model</span>

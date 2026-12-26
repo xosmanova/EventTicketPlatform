@@ -1,0 +1,225 @@
+using EventTicket.Application.Common;
+using EventTicket.Application.Interfaces;
+using EventTicket.Application.ViewModels;
+using EventTicket.Domain.Entities;
+using EventTicket.Domain.Enums;
+using EventTicket.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace EventTicket.Infrastructure.Services;
+
+public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, TimeProvider timeProvider) : IManagerEventService
+{
+    private const int DashboardEventCount = 5;
+
+    private DateTime UtcNow => timeProvider.GetUtcNow().UtcDateTime;
+
+    public async Task<ManagerDashboardViewModel> GetDashboardAsync(string managerId)
+    {
+        var now = UtcNow;
+        var ticketTypes = db.TicketTypes.Where(t => t.Event.ManagerId == managerId);
+
+        return new ManagerDashboardViewModel
+        {
+            EventCount = await db.Events.CountAsync(e => e.ManagerId == managerId),
+            // SoldCount only counts tickets of paid orders.
+            TicketsSold = await ticketTypes.SumAsync(t => t.SoldCount),
+            Revenue = await ticketTypes.SumAsync(t => t.SoldCount * t.Price),
+            UpcomingEvents = await ToViewModel(OwnEvents(managerId)
+                    .Where(e => e.StartDate > now
+                        && (e.Status == EventStatus.Approved || e.Status == EventStatus.Pending))
+                    .OrderBy(e => e.StartDate)
+                    .Take(DashboardEventCount))
+                .ToListAsync()
+        };
+    }
+
+    public async Task<IReadOnlyList<ManagerEventViewModel>> GetEventsAsync(string managerId) =>
+        await ToViewModel(OwnEvents(managerId).OrderByDescending(e => e.StartDate)).ToListAsync();
+
+    public async Task<EventFormOptions> GetFormOptionsAsync() => new(
+        await db.Categories.OrderBy(c => c.Name).Select(c => new CategoryOption(c.Id, c.Name)).ToListAsync(),
+        await db.Venues.OrderBy(v => v.City).ThenBy(v => v.Name)
+            .Select(v => new VenueOption(v.Id, v.City + " – " + v.Name)).ToListAsync());
+
+    public async Task<EventEditViewModel?> GetForEditAsync(string managerId, int eventId)
+    {
+        var ev = await OwnEvents(managerId).AsNoTracking().SingleOrDefaultAsync(e => e.Id == eventId);
+        if (ev is null)
+        {
+            return null;
+        }
+
+        return new EventEditViewModel
+        {
+            ImageUrl = ev.ImageUrl,
+            Status = ev.Status,
+            RejectionReason = ev.RejectionReason,
+            CanEdit = IsEditable(ev),
+            Form = new EventFormViewModel
+            {
+                Title = ev.Title,
+                Description = ev.Description,
+                CategoryId = ev.CategoryId,
+                VenueId = ev.VenueId,
+                StartDate = BakuTime.FromUtc(ev.StartDate),
+                EndDate = BakuTime.FromUtc(ev.EndDate)
+            }
+        };
+    }
+
+    public async Task<OperationResult<int>> CreateAsync(string managerId, EventFormViewModel form, FileUpload? image)
+    {
+        var ev = new Event { ManagerId = managerId, CreatedAt = UtcNow };
+        var result = await SaveAsync(ev, form, image);
+
+        return result.Succeeded
+            ? OperationResult<int>.Success(ev.Id)
+            : OperationResult<int>.Failure([.. result.Errors]);
+    }
+
+    public async Task<OperationResult> UpdateAsync(string managerId, int eventId, EventFormViewModel form, FileUpload? image)
+    {
+        var ev = await OwnEvents(managerId).SingleOrDefaultAsync(e => e.Id == eventId);
+        if (ev is null)
+        {
+            return OperationResult.NotFound();
+        }
+
+        return IsEditable(ev)
+            ? await SaveAsync(ev, form, image)
+            : OperationResult.Failure(ManagerEventRules.NotEditableMessage);
+    }
+
+    public async Task<OperationResult> CancelAsync(string managerId, int eventId)
+    {
+        var ev = await OwnEvents(managerId).SingleOrDefaultAsync(e => e.Id == eventId);
+        if (ev is null)
+        {
+            return OperationResult.NotFound();
+        }
+
+        if (ev.Status == EventStatus.Cancelled || ev.EndDate <= UtcNow)
+        {
+            return OperationResult.Failure("This event is already cancelled or has ended.");
+        }
+
+        ev.Status = EventStatus.Cancelled;
+        await db.SaveChangesAsync();
+        return OperationResult.Success();
+    }
+
+    private async Task<OperationResult> SaveAsync(Event ev, EventFormViewModel form, FileUpload? image)
+    {
+        var errors = await ValidateAsync(form);
+
+        string? extension = null;
+        if (image is not null)
+        {
+            if (image.Length > ImageFile.MaxBytes)
+            {
+                errors.Add($"The image cannot be larger than {ImageFile.MaxMegabytes} MB.");
+            }
+            else if ((extension = await ImageFile.DetectExtensionAsync(image.Content)) is null)
+            {
+                errors.Add("The image must be a JPEG, PNG or WebP file.");
+            }
+        }
+
+        if (errors.Count > 0)
+        {
+            return OperationResult.Failure([.. errors]);
+        }
+
+        ev.Title = form.Title.Trim();
+        ev.Description = form.Description.Trim();
+        ev.CategoryId = form.CategoryId!.Value;
+        ev.VenueId = form.VenueId!.Value;
+        ev.StartDate = BakuTime.ToUtc(form.StartDate!.Value);
+        ev.EndDate = BakuTime.ToUtc(form.EndDate!.Value);
+
+        // Every new or changed event has to be approved by an admin.
+        ev.Status = EventStatus.Pending;
+        ev.RejectionReason = null;
+
+        var oldImageUrl = ev.ImageUrl;
+        if (extension is not null)
+        {
+            ev.ImageUrl = await fileStorage.SaveAsync(image!.Content, extension);
+        }
+
+        if (ev.Id == 0)
+        {
+            db.Events.Add(ev);
+        }
+
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch when (extension is not null)
+        {
+            fileStorage.Delete(ev.ImageUrl);
+            throw;
+        }
+
+        if (extension is not null)
+        {
+            fileStorage.Delete(oldImageUrl);
+        }
+
+        return OperationResult.Success();
+    }
+
+    private async Task<List<string>> ValidateAsync(EventFormViewModel form)
+    {
+        var errors = new List<string>();
+
+        if (form.StartDate <= BakuTime.FromUtc(UtcNow))
+        {
+            errors.Add("The event must start in the future.");
+        }
+
+        if (form.EndDate <= form.StartDate)
+        {
+            errors.Add("The event must end after it starts.");
+        }
+
+        if (!await db.Categories.AnyAsync(c => c.Id == form.CategoryId))
+        {
+            errors.Add("The selected category does not exist.");
+        }
+
+        if (!await db.Venues.AnyAsync(v => v.Id == form.VenueId))
+        {
+            errors.Add("The selected venue does not exist.");
+        }
+
+        return errors;
+    }
+
+    private bool IsEditable(Event ev) => ManagerEventRules.IsEditable(UtcNow).Compile()(ev);
+
+    private IQueryable<Event> OwnEvents(string managerId) => db.Events.Where(e => e.ManagerId == managerId);
+
+    private IQueryable<ManagerEventViewModel> ToViewModel(IQueryable<Event> events)
+    {
+        var now = UtcNow;
+        var editableIds = db.Events.Where(ManagerEventRules.IsEditable(now)).Select(e => e.Id);
+
+        return events.Select(e => new ManagerEventViewModel
+        {
+            Id = e.Id,
+            Title = e.Title,
+            StartDate = e.StartDate.AddHours(BakuTime.UtcOffsetHours),
+            VenueName = e.Venue.Name,
+            City = e.Venue.City,
+            Status = e.Status,
+            RejectionReason = e.RejectionReason,
+            TicketsSold = e.TicketTypes.Sum(t => t.SoldCount),
+            TotalTickets = e.TicketTypes.Sum(t => t.Quantity),
+            CanEdit = editableIds.Contains(e.Id),
+            CanCancel = e.Status != EventStatus.Cancelled && e.EndDate > now
+        });
+    }
+}

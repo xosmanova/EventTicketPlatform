@@ -1,12 +1,10 @@
-using EventTicket.Domain.Constants;
-using Microsoft.AspNetCore.Authorization;
+using EventTicket.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventTicket.Web.Areas.Manager.Controllers;
 
-[Area("Manager")]
-[Authorize(Roles = RoleNames.Manager)]
-public class HomeController : Controller
+public class HomeController(IManagerEventService eventService) : ManagerControllerBase
 {
-    public IActionResult Index() => View();
+    [HttpGet]
+    public async Task<IActionResult> Index() => View(await eventService.GetDashboardAsync(ManagerId));
 }

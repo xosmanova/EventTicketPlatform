@@ -1,0 +1,27 @@
+@model CheckInResultViewModel?
+
+@if (Model is not null)
+{
+    var (color, title) = Model.Status switch
+    {
+        CheckInStatus.CheckedIn => ("success", "Valid ticket. Checked in."),
+        CheckInStatus.NotFound => ("danger", "Invalid ticket. This code does not exist."),
+        CheckInStatus.OtherManagersEvent => ("danger", "This ticket is not for one of your events."),
+        CheckInStatus.EventCancelled => ("danger", "This event was cancelled."),
+        CheckInStatus.NotPaid => ("danger", "This ticket's order is not paid."),
+        _ => ("warning", "This ticket has already been used.")
+    };
+
+    <div class="alert alert-@color">
+        <div class="h5 mb-1">@title</div>
+        @if (Model.EventTitle is not null)
+        {
+            <div>@Model.AttendeeName · @Model.TicketTypeName</div>
+            <div>@Model.EventTitle, @Model.EventStartDate?.ToString("d MMM yyyy, HH:mm")</div>
+        }
+        @if (Model.Status == CheckInStatus.AlreadyUsed)
+        {
+            <div>Checked in at @Model.CheckedInAt?.ToString("d MMM yyyy, HH:mm")</div>
+        }
+    </div>
+}
