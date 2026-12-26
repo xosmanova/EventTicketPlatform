@@ -22,3 +22,18 @@ dotnet build
 ```
 dotnet run --project src/EventTicket.Web
 ```
+
+## Database
+
+The connection string is in `src/EventTicket.Web/appsettings.Development.json` and uses SQL Server LocalDB. To use SQL Server Express instead, override it locally:
+
+```
+dotnet user-secrets init --project src/EventTicket.Web
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=.\SQLEXPRESS;Database=EventTicket;Trusted_Connection=True;TrustServerCertificate=True" --project src/EventTicket.Web
+```
+
+Install the EF Core tool if it is missing (`dotnet tool install --global dotnet-ef`), then apply the migrations:
+
+```
+dotnet ef database update --project src/EventTicket.Infrastructure --startup-project src/EventTicket.Web
+```
