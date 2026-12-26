@@ -1,0 +1,39 @@
+# EventTicket — Event & Ticket Platform
+
+## Stack
+- ASP.NET Core MVC on .NET 10, C#
+- Entity Framework Core + SQL Server
+- ASP.NET Core Identity with roles: User, Manager, Admin
+- OpenAPI + Scalar for API docs
+- Local development uses SQL Server LocalDB or SQL Server Express (no Docker yet)
+- Docker + docker-compose will be added later (part 9), then deployed to a Linux VPS
+
+## Architecture (Clean Architecture)
+- EventTicket.Domain: entities, enums. No project dependencies; the only allowed NuGet package is Microsoft.Extensions.Identity.Stores, so AppUser can inherit from IdentityUser.
+- EventTicket.Application: services, interfaces, DTOs, ViewModels, validators. Depends on Domain.
+- EventTicket.Infrastructure: AppDbContext, EF configurations, migrations, seed data, email, QR, repositories. Depends on Application.
+- EventTicket.Web: MVC controllers, Views, Areas (Admin, Manager), API controllers under Controllers/Api. Depends on Application and Infrastructure (only for DI registration).
+
+## Roles
+- User: browses events, buys tickets, sees "My Tickets" with QR codes.
+- Manager: creates/edits own events and ticket types, sees sales stats, checks tickets in by QR code.
+- Admin: approves/rejects events, manages users, roles, categories, venues, sees all orders and a dashboard.
+
+## Entities
+- AppUser : IdentityUser (FullName, CreatedAt)
+- Category (Id, Name)
+- Venue (Id, Name, City, Address, Capacity)
+- Event (Id, Title, Description, ImageUrl, StartDate, EndDate, Status [Pending, Approved, Rejected, Cancelled], RejectionReason, CategoryId, VenueId, ManagerId, CreatedAt)
+- TicketType (Id, EventId, Name, Price, Quantity, SoldCount)
+- Order (Id, UserId, TotalPrice, Status [Pending, Paid, Cancelled, Refunded], CreatedAt)
+- Ticket (Id, OrderId, TicketTypeId, Code (unique, used for QR), IsCheckedIn, CheckedInAt)
+
+## Conventions
+- Use async/await everywhere for DB calls.
+- Controllers stay thin; business logic lives in Application services.
+- Use ViewModels for views, DTOs for API. Never expose entities directly.
+- Use Fluent API configurations (IEntityTypeConfiguration), not data annotations, for DB mapping.
+- Money uses decimal(18,2). Currency is AZN.
+- UI uses Bootstrap 5, clean and modern, responsive.
+- Secrets never go in committed appsettings files; use dotnet user-secrets locally and environment variables in Docker/production.
+- After each task: make sure `dotnet build` succeeds with no errors, then commit on the feature branch with a clear message.
