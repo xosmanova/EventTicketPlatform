@@ -85,3 +85,40 @@ body {
 .validation-summary-valid {
   display: none;
 }
+
+.panel-nav {
+  --bs-nav-pills-link-active-bg: #4338ca;
+  --bs-nav-link-color: var(--bs-body-color);
+  --bs-nav-link-hover-color: #4338ca;
+}
+
+.event-form-image {
+  max-width: 20rem;
+}
+
+.scanner {
+  max-width: 28rem;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #4338ca;
+  --bs-btn-border-color: #4338ca;
+  --bs-btn-hover-bg: #4338ca;
+  --bs-btn-hover-border-color: #4338ca;
+  --bs-btn-active-bg: #3730a3;
+  --bs-btn-active-border-color: #3730a3;
+}
+
+/* Keeps visually hidden table headers inside the scroll area, so they cannot widen the page. */
+.table-responsive {
+  position: relative;
+}
+
+/* Lines table content up with the card header. */
+.card .table tr > :first-child {
+  padding-left: 1rem;
+}
+
+.card .table tr > :last-child {
+  padding-right: 1rem;
+}

@@ -19,11 +19,15 @@
         </h3>
         <p class="text-secondary small">@Model.VenueName, @Model.City</p>
         <div class="mt-auto fw-semibold">
-            @if (Model.IsSoldOut)
+            @if (Model.MinPrice is not { } price)
+            {
+                <span class="text-secondary">Tickets coming soon</span>
+            }
+            else if (Model.IsSoldOut)
             {
                 <span class="text-danger">Sold out</span>
             }
-            else if (Model.MinPrice is { } price)
+            else
             {
                 <span>From @price.ToString("N2") AZN</span>
             }

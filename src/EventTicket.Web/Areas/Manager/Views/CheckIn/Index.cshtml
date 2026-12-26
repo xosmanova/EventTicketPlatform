@@ -1,0 +1,30 @@
+@model CheckInResultViewModel?
+@{
+    ViewData["Title"] = "Check-in";
+}
+
+<h1 class="h2 mb-3">Check-in</h1>
+
+<div id="check-in-result" aria-live="assertive">
+    <partial name="_CheckInResult" />
+</div>
+
+<div class="card card-body">
+    <form id="check-in-form" asp-action="Index" method="post">
+        <label for="code" class="form-label">Ticket code</label>
+        <div class="input-group">
+            <input id="code" name="code" class="form-control" autocomplete="off" required maxlength="64" autofocus />
+            <button type="submit" class="btn btn-primary">Check in</button>
+        </div>
+    </form>
+    <div class="mt-3">
+        <button type="button" id="camera-button" class="btn btn-outline-primary">Scan with camera</button>
+        <div id="camera-error" class="text-danger small mt-2" role="alert"></div>
+        <div id="scanner" class="scanner mt-3"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/html5-qrcode/html5-qrcode.min.js"></script>
+    <script src="~/js/check-in.js" asp-append-version="true"></script>
+}

@@ -4,7 +4,19 @@ public record OperationResult(IReadOnlyList<string> Errors)
 {
     public bool Succeeded => Errors.Count == 0;
 
+    /// <summary>The item does not exist or does not belong to the current user.</summary>
+    public bool IsNotFound { get; init; }
+
     public static OperationResult Success() => new([]);
 
     public static OperationResult Failure(params string[] errors) => new(errors);
+
+    public static OperationResult NotFound() => new(["The item was not found."]) { IsNotFound = true };
+}
+
+public record OperationResult<T>(T? Value, IReadOnlyList<string> Errors) : OperationResult(Errors)
+{
+    public static OperationResult<T> Success(T value) => new(value, []);
+
+    public static new OperationResult<T> Failure(params string[] errors) => new(default, errors);
 }

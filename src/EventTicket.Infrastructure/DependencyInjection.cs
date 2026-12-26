@@ -32,6 +32,12 @@ public static class DependencyInjection
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<ITicketService, TicketService>();
 
+        services.AddSingleton<IFileStorage, LocalFileStorage>();
+        services.AddScoped<IManagerEventService, ManagerEventService>();
+        services.AddScoped<IManagerTicketTypeService, ManagerTicketTypeService>();
+        services.AddScoped<ISalesService, SalesService>();
+        services.AddScoped<ICheckInService, CheckInService>();
+
         return services;
     }
 

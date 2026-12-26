@@ -27,6 +27,11 @@ app.UseHttpsRedirection();
 // Format dates and prices the same way whatever the server or browser language is.
 app.UseRequestLocalization("en-US");
 
+// MapStaticAssets only knows files that existed at build time, so uploaded images are served separately.
+app.UseWhen(
+    context => context.Request.Path.StartsWithSegments("/uploads"),
+    uploads => uploads.UseStaticFiles());
+
 app.UseRouting();
 
 app.UseAuthentication();

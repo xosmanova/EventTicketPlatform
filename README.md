@@ -46,3 +46,7 @@ dotnet ef database drop --project src/EventTicket.Infrastructure --startup-proje
 ```
 
 The `dotnet ef` commands need the EF Core tool: `dotnet tool install --global dotnet-ef --version 10.0.16`.
+
+## Uploads
+
+Event images uploaded by managers are saved in `src/EventTicket.Web/wwwroot/uploads`. The folder is not committed or published, so a deployment has to keep it on permanent storage.

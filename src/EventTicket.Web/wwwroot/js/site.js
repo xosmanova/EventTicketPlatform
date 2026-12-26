@@ -9,3 +9,8 @@ $(document).on('submit', 'form[data-submit-once]', function (event) {
 $(window).on('pageshow', function () {
     $('form[data-submit-once] button[type="submit"]').prop('disabled', false);
 });
+
+// Asks for confirmation before submitting forms that cannot be undone.
+$(document).on('submit', 'form[data-confirm]', function () {
+    return window.confirm(this.dataset.confirm);
+});

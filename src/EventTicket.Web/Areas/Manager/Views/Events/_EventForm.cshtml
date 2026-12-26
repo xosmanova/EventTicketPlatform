@@ -1,0 +1,56 @@
+@model EventEditViewModel
+
+<form method="post" enctype="multipart/form-data" class="card card-body" data-submit-once>
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+    <div class="mb-3">
+        <label asp-for="Form.Title" class="form-label"></label>
+        <input asp-for="Form.Title" class="form-control" />
+        <span asp-validation-for="Form.Title" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Form.Description" class="form-label"></label>
+        <textarea asp-for="Form.Description" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Form.Description" class="text-danger small"></span>
+    </div>
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <label asp-for="Form.CategoryId" class="form-label"></label>
+            <select asp-for="Form.CategoryId" asp-items="@(new SelectList(Model.Options.Categories, "Id", "Name"))" class="form-select">
+                <option value="">Choose…</option>
+            </select>
+            <span asp-validation-for="Form.CategoryId" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Form.VenueId" class="form-label"></label>
+            <select asp-for="Form.VenueId" asp-items="@(new SelectList(Model.Options.Venues, "Id", "Name"))" class="form-select">
+                <option value="">Choose…</option>
+            </select>
+            <span asp-validation-for="Form.VenueId" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Form.StartDate" class="form-label"></label>
+            <input asp-for="Form.StartDate" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="Form.StartDate" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Form.EndDate" class="form-label"></label>
+            <input asp-for="Form.EndDate" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="Form.EndDate" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label for="image" class="form-label">Image</label>
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="event-image event-form-image d-block w-100 rounded-3 mb-2" alt="Current event image" />
+        }
+        <input type="file" id="image" name="image" class="form-control" accept="image/jpeg,image/png,image/webp" aria-describedby="imageHelp" />
+        <div id="imageHelp" class="form-text">
+            JPEG, PNG or WebP, up to @ImageFile.MaxMegabytes MB.@(string.IsNullOrEmpty(Model.ImageUrl) ? "" : " Leave empty to keep the current image.")
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+    </div>
+</form>

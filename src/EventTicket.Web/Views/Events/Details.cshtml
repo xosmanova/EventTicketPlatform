@@ -58,6 +58,10 @@
                 {
                     <p class="mb-0 text-secondary">Ticket sales for this event have closed.</p>
                 }
+                else if (Model.TicketTypes.Count == 0)
+                {
+                    <p class="mb-0 text-secondary">Tickets are not available yet.</p>
+                }
                 else if (Model.IsSoldOut)
                 {
                     <p class="mb-0 text-danger">This event is sold out.</p>
