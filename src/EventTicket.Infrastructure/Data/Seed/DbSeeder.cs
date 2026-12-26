@@ -1,3 +1,4 @@
+using EventTicket.Domain.Constants;
 using EventTicket.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -19,10 +20,6 @@ public class DbSeeder(
     IHostEnvironment environment,
     ILogger<DbSeeder> logger)
 {
-    private const string AdminRole = "Admin";
-    private const string ManagerRole = "Manager";
-    private const string UserRole = "User";
-
     private const string PasswordKey = "Seed:DefaultPassword";
 
     public async Task SeedAsync()
@@ -46,7 +43,7 @@ public class DbSeeder(
 
     private async Task SeedRolesAsync()
     {
-        foreach (var role in new[] { AdminRole, ManagerRole, UserRole })
+        foreach (var role in new[] { RoleNames.Admin, RoleNames.Manager, RoleNames.User })
         {
             if (!await roleManager.RoleExistsAsync(role))
             {
@@ -83,8 +80,8 @@ public class DbSeeder(
             EnsureSucceeded(await userManager.AddToRoleAsync(user, role), $"add {user.Email} to role {role}");
         }
 
-        var managers = await GetUsersAsync(ManagerRole);
-        var customers = await GetUsersAsync(UserRole);
+        var managers = await GetUsersAsync(RoleNames.Manager);
+        var customers = await GetUsersAsync(RoleNames.User);
 
         var events = DemoData.CreateEvents(managers, today);
         db.Events.AddRange(events);

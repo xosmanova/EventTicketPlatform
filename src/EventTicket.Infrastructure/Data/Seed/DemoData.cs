@@ -1,3 +1,5 @@
+using EventTicket.Application.Common;
+using EventTicket.Domain.Constants;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 
@@ -6,21 +8,18 @@ namespace EventTicket.Infrastructure.Data.Seed;
 /// <summary>Builds the demo entities. Dates are relative to today so the data never goes stale.</summary>
 internal static class DemoData
 {
-    // Azerbaijan is UTC+4 all year; dates are stored in UTC.
-    private const int BakuUtcOffsetHours = 4;
-
     public static List<(AppUser User, string Role)> CreateUsers(DateTime today)
     {
         return
         [
-            (NewUser("admin@eventticket.az", "Aysel Mammadova"), "Admin"),
-            (NewUser("manager1@eventticket.az", "Rashad Aliyev"), "Manager"),
-            (NewUser("manager2@eventticket.az", "Leyla Hasanova"), "Manager"),
-            (NewUser("user1@eventticket.az", "Nigar Huseynova"), "User"),
-            (NewUser("user2@eventticket.az", "Elvin Guliyev"), "User"),
-            (NewUser("user3@eventticket.az", "Gunel Ismayilova"), "User"),
-            (NewUser("user4@eventticket.az", "Tural Abbasov"), "User"),
-            (NewUser("user5@eventticket.az", "Sevinj Karimova"), "User"),
+            (NewUser("admin@eventticket.az", "Aysel Mammadova"), RoleNames.Admin),
+            (NewUser("manager1@eventticket.az", "Rashad Aliyev"), RoleNames.Manager),
+            (NewUser("manager2@eventticket.az", "Leyla Hasanova"), RoleNames.Manager),
+            (NewUser("user1@eventticket.az", "Nigar Huseynova"), RoleNames.User),
+            (NewUser("user2@eventticket.az", "Elvin Guliyev"), RoleNames.User),
+            (NewUser("user3@eventticket.az", "Gunel Ismayilova"), RoleNames.User),
+            (NewUser("user4@eventticket.az", "Tural Abbasov"), RoleNames.User),
+            (NewUser("user5@eventticket.az", "Sevinj Karimova"), RoleNames.User),
         ];
 
         AppUser NewUser(string email, string fullName) => new()
@@ -114,7 +113,7 @@ internal static class DemoData
             int startsInDays, int hour, int durationHours, EventStatus status, List<TicketType> ticketTypes,
             string? rejectionReason = null)
         {
-            var start = today.AddDays(startsInDays).AddHours(hour - BakuUtcOffsetHours);
+            var start = today.AddDays(startsInDays).AddHours(hour - BakuTime.UtcOffsetHours);
             return new Event
             {
                 Title = title,

@@ -1,4 +1,11 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+// Prevents a double click from submitting the same form (and buying tickets) twice.
+$(document).on('submit', 'form[data-submit-once]', function (event) {
+    if (!event.isDefaultPrevented()) {
+        $(this).find('button[type="submit"]').prop('disabled', true);
+    }
+});
 
-// Write your JavaScript code.
+// Re-enable the buttons when the browser restores the page from its back/forward cache.
+$(window).on('pageshow', function () {
+    $('form[data-submit-once] button[type="submit"]').prop('disabled', false);
+});
