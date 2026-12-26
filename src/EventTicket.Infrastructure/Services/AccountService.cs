@@ -50,9 +50,16 @@ public class AccountService(
             return OperationResult.Success();
         }
 
-        return OperationResult.Failure(result.IsLockedOut
-            ? "Too many failed attempts. Please try again in a few minutes."
-            : "The email or password is incorrect.");
+        if (!result.IsLockedOut)
+        {
+            return OperationResult.Failure("The email or password is incorrect.");
+        }
+
+        // Admins lock accounts without an end date; failed attempts only lock them for a few minutes.
+        var user = await userManager.FindByNameAsync(model.Email.Trim());
+        return OperationResult.Failure(user?.LockoutEnd == DateTimeOffset.MaxValue
+            ? "This account has been locked by an administrator."
+            : "Too many failed attempts. Please try again in a few minutes.");
     }
 
     public Task LogoutAsync() => signInManager.SignOutAsync();

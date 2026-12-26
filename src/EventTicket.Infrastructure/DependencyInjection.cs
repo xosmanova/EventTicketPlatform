@@ -23,6 +23,9 @@ public static class DependencyInjection
             .AddEntityFrameworkStores<AppDbContext>()
             .AddDefaultTokenProviders();
 
+        // How soon a role change or lock reaches users who are already logged in. The default is 30 minutes.
+        services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = TimeSpan.FromMinutes(1));
+
         services.AddScoped<DbSeeder>();
 
         services.AddSingleton(TimeProvider.System);
@@ -37,6 +40,14 @@ public static class DependencyInjection
         services.AddScoped<IManagerTicketTypeService, ManagerTicketTypeService>();
         services.AddScoped<ISalesService, SalesService>();
         services.AddScoped<ICheckInService, CheckInService>();
+        services.AddScoped<IEventCancellationService, EventCancellationService>();
+
+        services.AddScoped<IAdminDashboardService, AdminDashboardService>();
+        services.AddScoped<IAdminEventService, AdminEventService>();
+        services.AddScoped<IAdminUserService, AdminUserService>();
+        services.AddScoped<IAdminOrderService, AdminOrderService>();
+        services.AddScoped<ICategoryService, CategoryService>();
+        services.AddScoped<IVenueService, VenueService>();
 
         return services;
     }

@@ -19,6 +19,4 @@ public interface IManagerEventService
 
     /// <summary>Saves the changes and sends the event back for approval.</summary>
     Task<OperationResult> UpdateAsync(string managerId, int eventId, EventFormViewModel form, FileUpload? image);
-
-    Task<OperationResult> CancelAsync(string managerId, int eventId);
 }

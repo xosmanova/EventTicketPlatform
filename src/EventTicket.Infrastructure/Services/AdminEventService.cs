@@ -1,0 +1,121 @@
+using EventTicket.Application.Common;
+using EventTicket.Application.Interfaces;
+using EventTicket.Application.ViewModels;
+using EventTicket.Domain.Entities;
+using EventTicket.Domain.Enums;
+using EventTicket.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace EventTicket.Infrastructure.Services;
+
+public class AdminEventService(AppDbContext db, TimeProvider timeProvider) : IAdminEventService
+{
+    private const int PageSize = 20;
+    private const int MaxReasonLength = 1000;
+
+    private DateTime UtcNow => timeProvider.GetUtcNow().UtcDateTime;
+
+    public Task<PagedResult<AdminEventViewModel>> GetPendingAsync(int pageNumber) =>
+        ToPageAsync(
+            db.Events.Where(e => e.Status == EventStatus.Pending).OrderBy(e => e.StartDate).ThenBy(e => e.Id),
+            pageNumber);
+
+    public Task<PagedResult<AdminEventViewModel>> GetEventsAsync(EventStatus? status, int pageNumber) =>
+        ToPageAsync(
+            db.Events.Where(e => status == null || e.Status == status)
+                .OrderByDescending(e => e.StartDate).ThenBy(e => e.Id),
+            pageNumber);
+
+    public async Task<AdminEventDetailsViewModel?> GetDetailsAsync(int eventId)
+    {
+        var now = UtcNow;
+
+        return await db.Events
+            .Where(e => e.Id == eventId)
+            .Select(e => new AdminEventDetailsViewModel
+            {
+                Id = e.Id,
+                Title = e.Title,
+                Description = e.Description,
+                ImageUrl = e.ImageUrl,
+                CategoryName = e.Category.Name,
+                ManagerName = e.Manager.FullName,
+                ManagerEmail = e.Manager.Email,
+                StartDate = e.StartDate.AddHours(BakuTime.UtcOffsetHours),
+                EndDate = e.EndDate.AddHours(BakuTime.UtcOffsetHours),
+                CreatedAt = e.CreatedAt.AddHours(BakuTime.UtcOffsetHours),
+                VenueName = e.Venue.Name,
+                City = e.Venue.City,
+                VenueCapacity = e.Venue.Capacity,
+                Status = e.Status,
+                RejectionReason = e.RejectionReason,
+                CanCancel = e.Status != EventStatus.Cancelled && e.EndDate > now,
+                TicketTypes = e.TicketTypes
+                    .OrderBy(t => t.Price)
+                    .Select(t => new ManagerTicketTypeViewModel
+                    {
+                        Id = t.Id,
+                        Name = t.Name,
+                        Price = t.Price,
+                        Quantity = t.Quantity,
+                        SoldCount = t.SoldCount
+                    })
+                    .ToList()
+            })
+            .SingleOrDefaultAsync();
+    }
+
+    public async Task<OperationResult> ApproveAsync(int eventId)
+    {
+        var now = UtcNow;
+        var updated = await db.Events
+            .Where(e => e.Id == eventId && e.Status == EventStatus.Pending && e.StartDate > now)
+            .ExecuteUpdateAsync(s => s
+                .SetProperty(e => e.Status, EventStatus.Approved)
+                .SetProperty(e => e.RejectionReason, (string?)null));
+
+        return updated > 0
+            ? OperationResult.Success()
+            : await GetFailureAsync(eventId, "Only pending events that have not started yet can be approved.");
+    }
+
+    public async Task<OperationResult> RejectAsync(int eventId, string? reason)
+    {
+        reason = reason?.Trim();
+        if (string.IsNullOrEmpty(reason) || reason.Length > MaxReasonLength)
+        {
+            return OperationResult.Failure($"Enter a rejection reason of up to {MaxReasonLength} characters.");
+        }
+
+        var updated = await db.Events
+            .Where(e => e.Id == eventId && e.Status == EventStatus.Pending)
+            .ExecuteUpdateAsync(s => s
+                .SetProperty(e => e.Status, EventStatus.Rejected)
+                .SetProperty(e => e.RejectionReason, reason));
+
+        return updated > 0
+            ? OperationResult.Success()
+            : await GetFailureAsync(eventId, "Only pending events can be rejected.");
+    }
+
+    private async Task<OperationResult> GetFailureAsync(int eventId, string message) =>
+        await db.Events.AnyAsync(e => e.Id == eventId)
+            ? OperationResult.Failure(message)
+            : OperationResult.NotFound();
+
+    private static Task<PagedResult<AdminEventViewModel>> ToPageAsync(IQueryable<Event> events, int pageNumber) =>
+        events
+            .Select(e => new AdminEventViewModel
+            {
+                Id = e.Id,
+                Title = e.Title,
+                ManagerName = e.Manager.FullName,
+                StartDate = e.StartDate.AddHours(BakuTime.UtcOffsetHours),
+                VenueName = e.Venue.Name,
+                City = e.Venue.City,
+                Status = e.Status,
+                TicketsSold = e.TicketTypes.Sum(t => t.SoldCount),
+                TotalTickets = e.TicketTypes.Sum(t => t.Quantity)
+            })
+            .ToPagedResultAsync(pageNumber, PageSize);
+}

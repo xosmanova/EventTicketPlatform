@@ -122,3 +122,8 @@ body {
 .card .table tr > :last-child {
   padding-right: 1rem;
 }
+
+.sales-chart {
+  position: relative;
+  height: 18rem;
+}

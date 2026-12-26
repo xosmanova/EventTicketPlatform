@@ -23,6 +23,9 @@ public class OrderService(AppDbContext db, TimeProvider timeProvider) : IOrderSe
         // Disposing the transaction without committing rolls everything back.
         await using var transaction = await db.Database.BeginTransactionAsync();
 
+        // Waits for a cancellation of the event to finish, so a cancelled event cannot get new paid orders.
+        await db.LockEventAsync(eventId);
+
         // Check availability and reserve the seats in a single UPDATE. SQL Server locks the row until
         // the transaction ends, so two simultaneous buyers can never both take the last seats.
         // SoldCount only counts tickets of paid orders, and this order is created as Paid below.

@@ -10,9 +10,13 @@ public interface IManagerTicketTypeService
 
     Task<TicketTypeEditViewModel?> GetForEditAsync(string managerId, int ticketTypeId);
 
+    /// <summary>All ticket types of an event together cannot exceed the capacity of its venue.</summary>
     Task<OperationResult> CreateAsync(string managerId, int eventId, TicketTypeFormViewModel form);
 
-    /// <summary>The quantity cannot go below the sold count, and the price is fixed after the first sale.</summary>
+    /// <summary>
+    /// The quantity cannot go below the sold count or push the event over the venue's capacity,
+    /// and the price is fixed after the first sale.
+    /// </summary>
     Task<OperationResult> UpdateAsync(string managerId, int ticketTypeId, TicketTypeFormViewModel form);
 
     Task<OperationResult> DeleteAsync(string managerId, int ticketTypeId);

@@ -1,0 +1,36 @@
+@model (int PageNumber, int TotalPages)
+@{
+    // Shows the first and last page and the pages around the current one. Keeps the other query parameters.
+    const int around = 2;
+
+    var pages = Enumerable.Range(1, Model.TotalPages)
+        .Where(n => n == 1 || n == Model.TotalPages || Math.Abs(n - Model.PageNumber) <= around)
+        .ToList();
+
+    string PageUrl(int number)
+    {
+        var query = Context.Request.Query
+            .Where(q => !q.Key.Equals("pageNumber", StringComparison.OrdinalIgnoreCase))
+            .Append(new("pageNumber", number.ToString()));
+        return Context.Request.PathBase + Context.Request.Path + QueryString.Create(query);
+    }
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="mt-4" aria-label="Pages">
+        <ul class="pagination justify-content-center flex-wrap">
+            @for (var i = 0; i < pages.Count; i++)
+            {
+                var isCurrent = pages[i] == Model.PageNumber;
+                if (i > 0 && pages[i] - pages[i - 1] > 1)
+                {
+                    <li class="page-item disabled"><span class="page-link">…</span></li>
+                }
+                <li class="page-item @(isCurrent ? "active" : "")">
+                    <a class="page-link" href="@PageUrl(pages[i])" aria-current="@(isCurrent ? "page" : null)">@pages[i]</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

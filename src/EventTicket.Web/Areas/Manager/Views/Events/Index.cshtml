@@ -52,7 +52,7 @@ else
                                     @if (item.CanCancel)
                                     {
                                         <form asp-action="Cancel" asp-route-id="@item.Id" method="post"
-                                              data-confirm="Cancel this event? This cannot be undone, and sold tickets are not refunded automatically.">
+                                              data-confirm="Cancel this event and refund all its paid orders? This cannot be undone.">
                                             <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
                                         </form>
                                     }

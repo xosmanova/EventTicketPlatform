@@ -5,7 +5,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EventTicket.Web.Areas.Manager.Controllers;
 
-public class EventsController(IManagerEventService eventService, ISalesService salesService) : ManagerControllerBase
+public class EventsController(
+    IManagerEventService eventService,
+    IEventCancellationService cancellationService,
+    ISalesService salesService) : ManagerControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> Index() => View(await eventService.GetEventsAsync(ManagerId));
@@ -84,13 +87,13 @@ public class EventsController(IManagerEventService eventService, ISalesService s
     [HttpPost]
     public async Task<IActionResult> Cancel(int id)
     {
-        var result = await eventService.CancelAsync(ManagerId, id);
+        var result = await cancellationService.CancelAsync(id, ManagerId);
         if (result.IsNotFound)
         {
             return NotFound();
         }
 
-        SetMessage(result, "The event was cancelled.");
+        SetMessage(result, CancelledMessage(result.Value));
         return RedirectToAction(nameof(Index));
     }
 

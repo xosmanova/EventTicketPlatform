@@ -1,0 +1,33 @@
+@model IReadOnlyList<CategoryViewModel>
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h2 mb-0">Categories</h1>
+    <a class="btn btn-primary" asp-action="Create">Add category</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col" class="text-end">Events</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td class="text-end">@item.EventCount</td>
+                        <td><partial name="_EditDeleteButtons" model="(item.Id, item.EventCount == 0)" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
