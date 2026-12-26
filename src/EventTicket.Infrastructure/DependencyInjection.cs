@@ -1,6 +1,8 @@
+using EventTicket.Application.Interfaces;
 using EventTicket.Domain.Entities;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Data.Seed;
+using EventTicket.Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -22,6 +24,13 @@ public static class DependencyInjection
             .AddDefaultTokenProviders();
 
         services.AddScoped<DbSeeder>();
+
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<IQrCodeService, QrCodeService>();
+        services.AddScoped<IAccountService, AccountService>();
+        services.AddScoped<IEventService, EventService>();
+        services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<ITicketService, TicketService>();
 
         return services;
     }

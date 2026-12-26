@@ -1,0 +1,53 @@
+@model IReadOnlyList<MyEventTicketsViewModel>
+@{
+    ViewData["Title"] = "My Tickets";
+}
+
+<h1 class="h2 mb-3">My Tickets</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="text-center py-5">
+        <h2 class="h5">You have no tickets yet</h2>
+        <a class="btn btn-primary mt-2" asp-controller="Events" asp-action="Index">Browse events</a>
+    </div>
+}
+
+@foreach (var item in Model)
+{
+    <section class="card mb-4 @(item.IsPast ? "past-event" : "")">
+        <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+            <div>
+                <h2 class="h5 mb-1">@item.Title</h2>
+                <div class="text-secondary small">@item.StartDate.ToString("d MMM yyyy, HH:mm") · @item.VenueName, @item.City</div>
+            </div>
+            @if (item.IsCancelled)
+            {
+                <span class="badge text-bg-danger">Cancelled</span>
+            }
+            else if (item.IsPast)
+            {
+                <span class="badge text-bg-secondary">Past event</span>
+            }
+        </div>
+        <div class="card-body">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+                @foreach (var ticket in item.Tickets)
+                {
+                    <div class="col">
+                        <div class="border rounded-3 p-3 h-100 text-center">
+                            <img src="@ticket.QrCodeDataUri" class="qr-code" alt="QR code for ticket @ticket.Code" />
+                            <div class="fw-semibold mt-2">@ticket.TicketTypeName</div>
+                            <div class="text-secondary small">@ticket.Price.ToString("N2") AZN</div>
+                            <code class="ticket-code">@ticket.Code</code>
+                            @if (ticket.IsCheckedIn)
+                            {
+                                <div class="mt-2"><span class="badge text-bg-success">Checked in</span></div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

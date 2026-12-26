@@ -1,0 +1,88 @@
+@model EventListViewModel
+@{
+    ViewData["Title"] = "Events";
+    var filter = Model.Filter;
+
+    Dictionary<string, string> PageRoute(int pageNumber)
+    {
+        var route = new Dictionary<string, string> { ["pageNumber"] = pageNumber.ToString() };
+        if (!string.IsNullOrWhiteSpace(filter.Search)) { route["search"] = filter.Search; }
+        if (filter.CategoryId is { } categoryId) { route["categoryId"] = categoryId.ToString(); }
+        if (!string.IsNullOrWhiteSpace(filter.City)) { route["city"] = filter.City; }
+        if (filter.Date is { } date) { route["date"] = date.ToString("yyyy-MM-dd"); }
+        return route;
+    }
+}
+
+<h1 class="h2 mb-3">Events</h1>
+
+<form method="get" asp-action="Index" class="card card-body mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-6 col-lg-3">
+            <label class="form-label" for="search">Title</label>
+            <input type="search" class="form-control" id="search" name="search" value="@filter.Search" />
+        </div>
+        <div class="col-md-6 col-lg-2">
+            <label class="form-label" for="categoryId">Category</label>
+            <select class="form-select" id="categoryId" name="categoryId">
+                <option value="">All</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id" selected="@(category.Id == filter.CategoryId)">@category.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-6 col-lg-2">
+            <label class="form-label" for="city">City</label>
+            <select class="form-select" id="city" name="city">
+                <option value="">All</option>
+                @foreach (var city in Model.Cities)
+                {
+                    <option value="@city" selected="@(city == filter.City)">@city</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-6 col-lg-2">
+            <label class="form-label" for="date">Date</label>
+            <input type="date" class="form-control" id="date" name="date" value="@filter.Date?.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="col-lg-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Events")">Clear</a>
+        </div>
+    </div>
+</form>
+
+@if (Model.TotalCount == 0)
+{
+    <div class="text-center py-5">
+        <h2 class="h5">No events found</h2>
+        <p class="text-secondary">Try a different search or clear the filters.</p>
+    </div>
+}
+else
+{
+    <p class="text-secondary">@Model.TotalCount upcoming @(Model.TotalCount == 1 ? "event" : "events")</p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in Model.Events)
+        {
+            <div class="col"><partial name="_EventCard" model="item" /></div>
+        }
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4" aria-label="Event pages">
+            <ul class="pagination justify-content-center flex-wrap">
+                @for (var number = 1; number <= Model.TotalPages; number++)
+                {
+                    var isCurrent = number == filter.PageNumber;
+                    <li class="page-item @(isCurrent ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-all-route-data="PageRoute(number)" aria-current="@(isCurrent ? "page" : null)">@number</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+}
