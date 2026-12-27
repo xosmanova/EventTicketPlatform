@@ -1,0 +1,99 @@
+using EventTicket.Application.Dtos;
+using EventTicket.Application.Interfaces;
+using EventTicket.Domain.Constants;
+using EventTicket.Domain.Entities;
+using EventTicket.Domain.Enums;
+using EventTicket.Infrastructure.Data;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace EventTicket.Tests.Setup;
+
+/// <summary>Base class for tests that use the database. Every test creates its own users and events.</summary>
+[Collection(AppCollection.Name)]
+public abstract class AppTest(TestApp app)
+{
+    protected const string Password = "Test-password-1";
+
+    protected TestApp App { get; } = app;
+
+    /// <summary>Calls a service in its own scope, like a separate web request.</summary>
+    protected async Task<TResult> Call<TService, TResult>(Func<TService, Task<TResult>> action) where TService : notnull
+    {
+        await using var scope = App.Services.CreateAsyncScope();
+        return await action(scope.ServiceProvider.GetRequiredService<TService>());
+    }
+
+    protected Task<TResult> Db<TResult>(Func<AppDbContext, Task<TResult>> action) => Call(action);
+
+    /// <summary>Runs the action several times at the same moment.</summary>
+    protected static Task<TResult[]> AtOnce<TResult>(int times, Func<int, Task<TResult>> action) =>
+        Task.WhenAll(Enumerable.Range(0, times).Select(i => Task.Run(() => action(i))));
+
+    protected Task<AppUser> CreateUserAsync(string role = RoleNames.User) =>
+        Call(async (UserManager<AppUser> users) =>
+        {
+            var email = $"{Guid.NewGuid():N}@example.com";
+            var user = new AppUser { UserName = email, Email = email, FullName = "Test User" };
+            Assert.True((await users.CreateAsync(user, Password)).Succeeded);
+            Assert.True((await users.AddToRoleAsync(user, role)).Succeeded);
+            return user;
+        });
+
+    /// <summary>Creates an event with one ticket type of 20 AZN. By default it is on sale.</summary>
+    protected async Task<TestEvent> CreateEventAsync(
+        int quantity = 100,
+        int capacity = 1000,
+        EventStatus status = EventStatus.Approved,
+        int startsInDays = 30,
+        string? managerId = null)
+    {
+        managerId ??= (await CreateUserAsync(RoleNames.Manager)).Id;
+
+        return await Db(async db =>
+        {
+            var start = DateTime.UtcNow.AddDays(startsInDays);
+            var ev = new Event
+            {
+                Title = $"Event {Guid.NewGuid():N}",
+                Description = "Description",
+                StartDate = start,
+                EndDate = start.AddHours(3),
+                Status = status,
+                ManagerId = managerId,
+                Category = new Category { Name = $"Category {Guid.NewGuid():N}" },
+                Venue = new Venue { Name = $"Venue {Guid.NewGuid():N}", City = "Baku", Address = "Street 1", Capacity = capacity },
+                TicketTypes = [new TicketType { Name = "Standard", Price = 20, Quantity = quantity }]
+            };
+            db.Events.Add(ev);
+            await db.SaveChangesAsync();
+            return new TestEvent(ev.Id, ev.TicketTypes.Single().Id, ev.VenueId, ev.CategoryId, managerId, ev.Title);
+        });
+    }
+
+    protected Task<Application.Common.OperationResult<OrderConfirmationDto>> TryBuyAsync(
+        string userId, TestEvent ev, int quantity = 1) =>
+        Call((IOrderService orders) => orders.BuyTicketsAsync(userId, ev.Id, ev.TicketTypeId, quantity));
+
+    protected async Task<OrderConfirmationDto> BuyAsync(string userId, TestEvent ev, int quantity = 1)
+    {
+        var result = await TryBuyAsync(userId, ev, quantity);
+        Assert.True(result.Succeeded, string.Join(" ", result.Errors));
+        return result.Value!;
+    }
+
+    protected Task<int> SoldCountAsync(TestEvent ev) =>
+        Db(db => db.TicketTypes.Where(t => t.EventId == ev.Id).SumAsync(t => t.SoldCount));
+
+    protected Task<int> PaidTicketsAsync(TestEvent ev) =>
+        Db(db => db.Tickets.CountAsync(t => t.TicketType.EventId == ev.Id && t.Order.Status == OrderStatus.Paid));
+
+    protected Task<OrderStatus> OrderStatusAsync(int orderId) =>
+        Db(db => db.Orders.Where(o => o.Id == orderId).Select(o => o.Status).SingleAsync());
+
+    protected Task<EventStatus> EventStatusAsync(TestEvent ev) =>
+        Db(db => db.Events.Where(e => e.Id == ev.Id).Select(e => e.Status).SingleAsync());
+}
+
+public record TestEvent(int Id, int TicketTypeId, int VenueId, int CategoryId, string ManagerId, string Title);

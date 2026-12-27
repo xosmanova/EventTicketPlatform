@@ -34,7 +34,7 @@ public record VenueOption(int Id, string Name);
 
 public record EventFormOptions(IReadOnlyList<CategoryOption> Categories, IReadOnlyList<VenueOption> Venues);
 
-public class EventFormViewModel : IValidatableObject
+public class EventFormViewModel
 {
     [Required, StringLength(200)]
     public string Title { get; set; } = string.Empty;
@@ -55,14 +55,6 @@ public class EventFormViewModel : IValidatableObject
 
     [Required, Display(Name = "Ends")]
     public DateTime? EndDate { get; set; }
-
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (EndDate <= StartDate)
-        {
-            yield return new ValidationResult("The event must end after it starts.", [nameof(EndDate)]);
-        }
-    }
 }
 
 public class EventEditViewModel

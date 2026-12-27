@@ -11,6 +11,8 @@ namespace EventTicket.Infrastructure.Services;
 
 public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventService
 {
+    private const int PageSize = 6;
+
     private static readonly Expression<Func<Event, EventCardViewModel>> ToCard = e => new EventCardViewModel
     {
         Id = e.Id,
@@ -31,8 +33,26 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
             .Select(ToCard)
             .ToListAsync();
 
-    public async Task<EventListViewModel> SearchAsync(
-        EventFilterViewModel filter, int pageSize = IEventService.DefaultPageSize)
+    public async Task<EventListViewModel> SearchAsync(EventFilterViewModel filter)
+    {
+        var page = await GetPageAsync(filter, PageSize);
+        filter.PageNumber = page.PageNumber;
+
+        return new EventListViewModel
+        {
+            Filter = filter,
+            TotalCount = page.TotalCount,
+            TotalPages = page.TotalPages,
+            Events = page.Items,
+            Categories = await db.Categories
+                .OrderBy(c => c.Name)
+                .Select(c => new CategoryOption(c.Id, c.Name))
+                .ToListAsync(),
+            Cities = await db.Venues.Select(v => v.City).Distinct().OrderBy(c => c).ToListAsync()
+        };
+    }
+
+    public Task<PagedResult<EventCardViewModel>> GetPageAsync(EventFilterViewModel filter, int pageSize)
     {
         var query = UpcomingApproved();
 
@@ -60,27 +80,10 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
             query = query.Where(e => e.StartDate >= from && e.StartDate < to);
         }
 
-        var totalCount = await query.CountAsync();
-        var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)pageSize));
-        filter.PageNumber = Math.Clamp(filter.PageNumber, 1, totalPages);
-
-        return new EventListViewModel
-        {
-            Filter = filter,
-            TotalCount = totalCount,
-            TotalPages = totalPages,
-            Events = await query
-                .OrderBy(e => e.StartDate).ThenBy(e => e.Id)
-                .Skip((filter.PageNumber - 1) * pageSize)
-                .Take(pageSize)
-                .Select(ToCard)
-                .ToListAsync(),
-            Categories = await db.Categories
-                .OrderBy(c => c.Name)
-                .Select(c => new CategoryOption(c.Id, c.Name))
-                .ToListAsync(),
-            Cities = await db.Venues.Select(v => v.City).Distinct().OrderBy(c => c).ToListAsync()
-        };
+        return query
+            .OrderBy(e => e.StartDate).ThenBy(e => e.Id)
+            .Select(ToCard)
+            .ToPagedResultAsync(filter.PageNumber, pageSize);
     }
 
     public async Task<EventDetailsViewModel?> GetDetailsAsync(int id)

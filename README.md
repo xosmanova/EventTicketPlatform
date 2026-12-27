@@ -59,6 +59,20 @@ dotnet user-secrets set "Jwt:Key" "<secret>" --project src/EventTicket.Web
 
 `POST /api/auth/login` returns a token that is valid for 60 minutes. Send it as `Authorization: Bearer <token>`.
 
+## Tests
+
+```
+dotnet test
+```
+
+The tests run the real application on their own SQL Server database, `EventTicket_Tests`. It is created at the start and deleted at the end, so your development data is not touched. They use LocalDB by default. To use another server, set `EVENTTICKET_TEST_CONNECTION` to a connection string whose database name ends in `_Tests`.
+
+GitHub Actions builds the project and runs the tests on every pull request and every push to main.
+
+## Logs
+
+The app logs to the console and to `logs/eventticket-<date>.log` in the folder it runs in (`src/EventTicket.Web` with `dotnet run`). A new file starts every day and the last 14 are kept. Levels are set in the `Serilog` section of `appsettings.json`.
+
 ## Uploads
 
 Event images uploaded by managers are saved in `src/EventTicket.Web/wwwroot/uploads`. The folder is not committed or published, so a deployment has to keep it on permanent storage.

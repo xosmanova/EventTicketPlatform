@@ -1,0 +1,64 @@
+using EventTicket.Application.Dtos;
+using EventTicket.Application.Validators;
+using EventTicket.Application.ViewModels;
+
+namespace EventTicket.Tests.Validators;
+
+public class ValidatorTests
+{
+    [Theory]
+    [InlineData("name@example.com", true)]
+    [InlineData(" first.last@mail.example.az ", true)]
+    [InlineData("name@host", false)]
+    [InlineData("name@example.", false)]
+    [InlineData("na me@example.com", false)]
+    public void Registration_needs_a_complete_email(string email, bool valid) =>
+        Assert.Equal(valid, new RegisterViewModelValidator().Validate(new RegisterViewModel { Email = email }).IsValid);
+
+    [Theory]
+    [InlineData(-1, false)]
+    [InlineData(0, false)]
+    [InlineData(1, true)]
+    public void An_event_must_end_after_it_starts(int hours, bool valid)
+    {
+        var start = new DateTime(2030, 1, 1, 18, 0, 0);
+        var form = new EventFormViewModel { StartDate = start, EndDate = start.AddHours(hours) };
+
+        Assert.Equal(valid, new EventFormViewModelValidator().Validate(form).IsValid);
+    }
+
+    [Theory]
+    [InlineData("10", true)]
+    [InlineData("10.50", true)]
+    [InlineData("10.500", true)]
+    [InlineData("0.001", false)]
+    public void A_price_has_at_most_2_decimals(string price, bool valid)
+    {
+        var form = new TicketTypeFormViewModel
+        {
+            Price = decimal.Parse(price, System.Globalization.CultureInfo.InvariantCulture)
+        };
+
+        Assert.Equal(valid, new TicketTypeFormViewModelValidator().Validate(form).IsValid);
+    }
+
+    [Fact]
+    public void Event_queries_have_length_limits()
+    {
+        var validator = new EventQueryDtoValidator();
+
+        Assert.True(validator.Validate(new EventQueryDto()).IsValid);
+        Assert.False(validator.Validate(new EventQueryDto { Search = new string('a', 201) }).IsValid);
+        Assert.False(validator.Validate(new EventQueryDto { City = new string('a', 101) }).IsValid);
+        Assert.False(validator.Validate(new EventQueryDto { CategoryId = 0 }).IsValid);
+    }
+
+    [Fact]
+    public void Login_requests_have_length_limits()
+    {
+        var validator = new LoginRequestDtoValidator();
+
+        Assert.True(validator.Validate(new LoginRequestDto { Email = "a@example.com", Password = "x" }).IsValid);
+        Assert.False(validator.Validate(new LoginRequestDto { Password = new string('a', 101) }).IsValid);
+    }
+}
