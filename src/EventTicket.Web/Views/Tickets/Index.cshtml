@@ -1,19 +1,19 @@
-@model IReadOnlyList<MyEventTicketsViewModel>
+@model MyTicketsViewModel
 @{
     ViewData["Title"] = "My Tickets";
 }
 
 <h1 class="h2 mb-3">My Tickets</h1>
 
-@if (Model.Count == 0)
+@if (Model.ValidTickets.Count == 0)
 {
     <div class="text-center py-5">
-        <h2 class="h5">You have no tickets yet</h2>
+        <h2 class="h5">@(Model.InvalidTickets.Count == 0 ? "You have no tickets yet" : "You have no valid tickets")</h2>
         <a class="btn btn-primary mt-2" asp-controller="Events" asp-action="Index">Browse events</a>
     </div>
 }
 
-@foreach (var item in Model)
+@foreach (var item in Model.ValidTickets)
 {
     <section class="card mb-4 @(item.IsPast ? "past-event" : "")">
         <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
@@ -21,11 +21,7 @@
                 <h2 class="h5 mb-1">@item.Title</h2>
                 <div class="text-secondary small">@item.StartDate.ToString("d MMM yyyy, HH:mm") · @item.VenueName, @item.City</div>
             </div>
-            @if (item.IsCancelled)
-            {
-                <span class="badge text-bg-danger">Cancelled</span>
-            }
-            else if (item.IsPast)
+            @if (item.IsPast)
             {
                 <span class="badge text-bg-secondary">Past event</span>
             }
@@ -50,4 +46,38 @@
             </div>
         </div>
     </section>
+}
+
+@if (Model.InvalidTickets.Count > 0)
+{
+    <h2 class="h4 mt-5 mb-1">Refunded and cancelled</h2>
+    <p class="text-secondary">These tickets are no longer valid.</p>
+
+    @foreach (var item in Model.InvalidTickets)
+    {
+        <section class="card mb-3">
+            <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+                <div>
+                    <h3 class="h5 mb-1">@item.Title</h3>
+                    <div class="text-secondary small">@item.StartDate.ToString("d MMM yyyy, HH:mm") · @item.VenueName, @item.City</div>
+                </div>
+                @if (item.IsEventCancelled)
+                {
+                    <span class="badge text-bg-danger">Event cancelled</span>
+                }
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var line in item.Lines)
+                {
+                    <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <span>@line.Count × @line.TicketTypeName <span class="text-secondary">(@line.Price.ToString("N2") AZN each)</span></span>
+                        @if (line.IsRefunded)
+                        {
+                            <span class="badge text-bg-secondary">Refunded</span>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+    }
 }
