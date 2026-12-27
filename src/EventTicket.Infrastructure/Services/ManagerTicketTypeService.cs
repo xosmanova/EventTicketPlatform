@@ -67,15 +67,24 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
             return OperationResult.Failure(ManagerEventRules.NotEditableMessage);
         }
 
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        await db.LockEventAsync(eventId);
+
+        if (await CheckCapacityAsync(eventId, ticketTypeId: null, form.Quantity!.Value) is { } capacityError)
+        {
+            return OperationResult.Failure(capacityError);
+        }
+
         db.TicketTypes.Add(new TicketType
         {
             EventId = eventId,
             Name = form.Name.Trim(),
             Price = decimal.Round(form.Price!.Value, 2),
-            Quantity = form.Quantity!.Value
+            Quantity = form.Quantity.Value
         });
 
         await db.SaveChangesAsync();
+        await transaction.CommitAsync();
         return OperationResult.Success();
     }
 
@@ -86,7 +95,23 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
         var quantity = form.Quantity!.Value;
         var editableEventIds = EditableEvents(managerId).Select(e => e.Id);
 
-        // The rules are part of the UPDATE itself, so a purchase made at the same moment cannot break them.
+        var eventId = await OwnTicketTypes(managerId)
+            .Where(t => t.Id == ticketTypeId)
+            .Select(t => (int?)t.EventId)
+            .SingleOrDefaultAsync();
+        if (eventId is null)
+        {
+            return OperationResult.NotFound();
+        }
+
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        await db.LockEventAsync(eventId.Value);
+
+        if (await CheckCapacityAsync(eventId.Value, ticketTypeId, quantity) is { } capacityError)
+        {
+            return OperationResult.Failure(capacityError);
+        }
+
         // Orders do not store the price per ticket, so changing it after a sale would change past revenue.
         var updated = await db.TicketTypes
             .Where(t => t.Id == ticketTypeId
@@ -100,6 +125,7 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
 
         if (updated > 0)
         {
+            await transaction.CommitAsync();
             return OperationResult.Success();
         }
 
@@ -139,6 +165,27 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
             { CanEdit: false } => OperationResult.Failure(ManagerEventRules.NotEditableMessage),
             _ => OperationResult.Failure("A ticket type that has been ordered cannot be deleted.")
         };
+    }
+
+    /// <summary>
+    /// Checks the event's total with the new quantity. Lowering a quantity is always allowed, so events
+    /// that were over the limit before this rule existed can be corrected step by step.
+    /// </summary>
+    private async Task<string?> CheckCapacityAsync(int eventId, int? ticketTypeId, int quantity)
+    {
+        var ev = await db.Events
+            .Where(e => e.Id == eventId)
+            .Select(e => new
+            {
+                e.VenueId,
+                OtherTickets = e.TicketTypes.Where(t => t.Id != ticketTypeId).Sum(t => t.Quantity),
+                CurrentQuantity = e.TicketTypes.Where(t => t.Id == ticketTypeId).Sum(t => t.Quantity)
+            })
+            .SingleAsync();
+
+        return quantity <= ev.CurrentQuantity
+            ? null
+            : await db.CheckVenueCapacityAsync(ev.VenueId, ev.OtherTickets + quantity);
     }
 
     private IQueryable<TicketType> OwnTicketTypes(string managerId) =>

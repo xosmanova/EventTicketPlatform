@@ -1,0 +1,61 @@
+@model AdminOrderDetailsViewModel
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+    <div>
+        <h1 class="h2 mb-1">Order #@Model.Id</h1>
+        <partial name="_OrderStatusBadge" model="Model.Status" />
+    </div>
+    <div class="d-flex gap-2">
+        @if (Model.Status == OrderStatus.Paid)
+        {
+            <form asp-action="Refund" asp-route-id="@Model.Id" method="post"
+                  data-confirm="Refund this order? Its tickets will stop being valid. This cannot be undone.">
+                <button type="submit" class="btn btn-outline-danger">Refund order</button>
+            </form>
+        }
+        <a class="btn btn-outline-secondary" asp-action="Index">Back to orders</a>
+    </div>
+</div>
+
+<div class="card card-body mb-4">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Customer</dt>
+        <dd class="col-sm-9">@Model.CustomerName, @Model.CustomerEmail</dd>
+        <dt class="col-sm-3">Date</dt>
+        <dd class="col-sm-9">@Model.CreatedAt.ToString("d MMM yyyy, HH:mm")</dd>
+        <dt class="col-sm-3">Total</dt>
+        <dd class="col-sm-9 mb-0">@Model.TotalPrice.ToString("N2") AZN</dd>
+    </dl>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white"><h2 class="h5 mb-0">Tickets</h2></div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Event</th>
+                    <th scope="col">Type</th>
+                    <th scope="col" class="text-end">Price</th>
+                    <th scope="col">Code</th>
+                    <th scope="col">Checked in</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <tr>
+                        <td><a asp-controller="Events" asp-action="Details" asp-route-id="@ticket.EventId">@ticket.EventTitle</a></td>
+                        <td>@ticket.TicketTypeName</td>
+                        <td class="text-end text-nowrap">@ticket.Price.ToString("N2") AZN</td>
+                        <td><code>@ticket.Code</code></td>
+                        <td class="text-nowrap">@(ticket.CheckedInAt?.ToString("d MMM yyyy, HH:mm") ?? "–")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

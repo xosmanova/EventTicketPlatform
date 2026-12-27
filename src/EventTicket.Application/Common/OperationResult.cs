@@ -19,4 +19,6 @@ public record OperationResult<T>(T? Value, IReadOnlyList<string> Errors) : Opera
     public static OperationResult<T> Success(T value) => new(value, []);
 
     public static new OperationResult<T> Failure(params string[] errors) => new(default, errors);
+
+    public static new OperationResult<T> NotFound() => new(default, OperationResult.NotFound().Errors) { IsNotFound = true };
 }

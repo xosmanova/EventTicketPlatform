@@ -91,17 +91,4 @@
     }
 </div>
 
-@if (Model.TotalPages > 1)
-{
-    <nav class="mt-4" aria-label="Attendee pages">
-        <ul class="pagination justify-content-center flex-wrap">
-            @for (var number = 1; number <= Model.TotalPages; number++)
-            {
-                var isCurrent = number == Model.PageNumber;
-                <li class="page-item @(isCurrent ? "active" : "")">
-                    <a class="page-link" asp-action="Sales" asp-route-id="@Model.EventId" asp-route-pageNumber="@number" aria-current="@(isCurrent ? "page" : null)">@number</a>
-                </li>
-            }
-        </ul>
-    </nav>
-}
+<partial name="_Pagination" model="(Model.PageNumber, Model.TotalPages)" />

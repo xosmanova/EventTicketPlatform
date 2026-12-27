@@ -1,0 +1,25 @@
+@model PagedResult<AdminEventViewModel>
+@{
+    ViewData["Title"] = "Event moderation";
+}
+
+<h1 class="h2 mb-3">Event moderation</h1>
+
+@if (Model.TotalCount == 0)
+{
+    <p class="text-secondary">No events are waiting for approval.</p>
+}
+
+@foreach (var item in Model.Items)
+{
+    <div class="card card-body mb-3">
+        <div class="mb-3">
+            <h2 class="h5 mb-1"><a asp-action="Details" asp-route-id="@item.Id">@item.Title</a></h2>
+            <div class="text-secondary small">@item.StartDate.ToString("d MMM yyyy, HH:mm") · @item.VenueName, @item.City</div>
+            <div class="text-secondary small">Manager: @item.ManagerName · @item.TotalTickets tickets, @item.TicketsSold sold</div>
+        </div>
+        <partial name="_ModerationActions" model="item.Id" />
+    </div>
+}
+
+<partial name="_Pagination" model="(Model.PageNumber, Model.TotalPages)" />

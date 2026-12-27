@@ -5,6 +5,7 @@ using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace EventTicket.Infrastructure.Services;
 
@@ -80,6 +81,9 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
 
     public async Task<OperationResult> UpdateAsync(string managerId, int eventId, EventFormViewModel form, FileUpload? image)
     {
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        await db.LockEventAsync(eventId);
+
         var ev = await OwnEvents(managerId).SingleOrDefaultAsync(e => e.Id == eventId);
         if (ev is null)
         {
@@ -87,31 +91,24 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
         }
 
         return IsEditable(ev)
-            ? await SaveAsync(ev, form, image)
+            ? await SaveAsync(ev, form, image, transaction)
             : OperationResult.Failure(ManagerEventRules.NotEditableMessage);
     }
 
-    public async Task<OperationResult> CancelAsync(string managerId, int eventId)
-    {
-        var ev = await OwnEvents(managerId).SingleOrDefaultAsync(e => e.Id == eventId);
-        if (ev is null)
-        {
-            return OperationResult.NotFound();
-        }
-
-        if (ev.Status == EventStatus.Cancelled || ev.EndDate <= UtcNow)
-        {
-            return OperationResult.Failure("This event is already cancelled or has ended.");
-        }
-
-        ev.Status = EventStatus.Cancelled;
-        await db.SaveChangesAsync();
-        return OperationResult.Success();
-    }
-
-    private async Task<OperationResult> SaveAsync(Event ev, EventFormViewModel form, FileUpload? image)
+    private async Task<OperationResult> SaveAsync(
+        Event ev, EventFormViewModel form, FileUpload? image, IDbContextTransaction? transaction = null)
     {
         var errors = await ValidateAsync(form);
+
+        // A new event has no tickets yet, so the capacity only matters when an existing event moves.
+        if (errors.Count == 0 && ev.Id != 0 && ev.VenueId != form.VenueId)
+        {
+            var totalTickets = await db.TicketTypes.Where(t => t.EventId == ev.Id).SumAsync(t => t.Quantity);
+            if (await db.CheckVenueCapacityAsync(form.VenueId!.Value, totalTickets) is { } capacityError)
+            {
+                errors.Add(capacityError);
+            }
+        }
 
         string? extension = null;
         if (image is not null)
@@ -156,6 +153,10 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
         try
         {
             await db.SaveChangesAsync();
+            if (transaction is not null)
+            {
+                await transaction.CommitAsync();
+            }
         }
         catch when (extension is not null)
         {

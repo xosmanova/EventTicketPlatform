@@ -1,0 +1,30 @@
+@{
+    Layout = "_Layout";
+    var controller = ViewContext.RouteData.Values["controller"] as string;
+    var isPendingPage = controller == "Events" && ViewContext.RouteData.Values["action"] as string == "Pending";
+
+    string LinkClass(bool isActive) => isActive ? "nav-link active" : "nav-link";
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3 col-xl-2">
+        <nav class="card card-body p-2" aria-label="Admin panel">
+            <ul class="nav nav-pills panel-nav flex-lg-column">
+                <li class="nav-item"><a class="@LinkClass(controller == "Home")" asp-area="Admin" asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                <li class="nav-item"><a class="@LinkClass(isPendingPage)" asp-area="Admin" asp-controller="Events" asp-action="Pending">Moderation</a></li>
+                <li class="nav-item"><a class="@LinkClass(controller == "Events" && !isPendingPage)" asp-area="Admin" asp-controller="Events" asp-action="Index">Events</a></li>
+                <li class="nav-item"><a class="@LinkClass(controller == "Orders")" asp-area="Admin" asp-controller="Orders" asp-action="Index">Orders</a></li>
+                <li class="nav-item"><a class="@LinkClass(controller == "Users")" asp-area="Admin" asp-controller="Users" asp-action="Index">Users</a></li>
+                <li class="nav-item"><a class="@LinkClass(controller == "Categories")" asp-area="Admin" asp-controller="Categories" asp-action="Index">Categories</a></li>
+                <li class="nav-item"><a class="@LinkClass(controller == "Venues")" asp-area="Admin" asp-controller="Venues" asp-action="Index">Venues</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <div class="col-lg-9 col-xl-10">
+        @RenderBody()
+    </div>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

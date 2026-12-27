@@ -63,7 +63,7 @@
         </div>
     }
     <div class="card-footer bg-white text-secondary small">
-        @Model.TicketTypes.Sum(t => t.Quantity) tickets in total. @Model.VenueName holds @Model.VenueCapacity people.
+        @Model.TicketTypes.Sum(t => t.Quantity) of at most @Model.VenueCapacity tickets, the capacity of @Model.VenueName.
     </div>
 </div>
 

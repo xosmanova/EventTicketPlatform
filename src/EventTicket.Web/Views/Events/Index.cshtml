@@ -2,16 +2,6 @@
 @{
     ViewData["Title"] = "Events";
     var filter = Model.Filter;
-
-    Dictionary<string, string> PageRoute(int pageNumber)
-    {
-        var route = new Dictionary<string, string> { ["pageNumber"] = pageNumber.ToString() };
-        if (!string.IsNullOrWhiteSpace(filter.Search)) { route["search"] = filter.Search; }
-        if (filter.CategoryId is { } categoryId) { route["categoryId"] = categoryId.ToString(); }
-        if (!string.IsNullOrWhiteSpace(filter.City)) { route["city"] = filter.City; }
-        if (filter.Date is { } date) { route["date"] = date.ToString("yyyy-MM-dd"); }
-        return route;
-    }
 }
 
 <h1 class="h2 mb-3">Events</h1>
@@ -71,18 +61,5 @@ else
         }
     </div>
 
-    @if (Model.TotalPages > 1)
-    {
-        <nav class="mt-4" aria-label="Event pages">
-            <ul class="pagination justify-content-center flex-wrap">
-                @for (var number = 1; number <= Model.TotalPages; number++)
-                {
-                    var isCurrent = number == filter.PageNumber;
-                    <li class="page-item @(isCurrent ? "active" : "")">
-                        <a class="page-link" asp-action="Index" asp-all-route-data="PageRoute(number)" aria-current="@(isCurrent ? "page" : null)">@number</a>
-                    </li>
-                }
-            </ul>
-        </nav>
-    }
+    <partial name="_Pagination" model="(filter.PageNumber, Model.TotalPages)" />
 }
