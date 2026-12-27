@@ -1,12 +1,22 @@
+using EventTicket.Application;
 using EventTicket.Infrastructure;
 using EventTicket.Web;
+using EventTicket.Web.Filters;
 using Microsoft.AspNetCore.Mvc;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Logs go to the console and a daily file; see the Serilog section in appsettings.json.
+builder.Services.AddSerilog(logger => logger.ReadFrom.Configuration(builder.Configuration));
+
 // Add services to the container.
 builder.Services.AddControllersWithViews(options =>
-    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+{
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+    options.Filters.Add<FluentValidationFilter>();
+});
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddProblemDetails();
 builder.Services.AddApiDocumentation();
@@ -16,6 +26,9 @@ var app = builder.Build();
 await app.Services.InitializeDatabaseAsync();
 
 // Configure the HTTP request pipeline.
+// One log line per request. It has the path but not the query string, which can contain personal data.
+app.UseSerilogRequestLogging();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

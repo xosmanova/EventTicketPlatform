@@ -62,13 +62,14 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
             return OperationResult.NotFound();
         }
 
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        await db.LockEventAsync(eventId);
+
+        // Checked after taking the lock, because the event may just have been cancelled.
         if (!await EditableEvents(managerId).AnyAsync(e => e.Id == eventId))
         {
             return OperationResult.Failure(ManagerEventRules.NotEditableMessage);
         }
-
-        await using var transaction = await db.Database.BeginTransactionAsync();
-        await db.LockEventAsync(eventId);
 
         if (await CheckCapacityAsync(eventId, ticketTypeId: null, form.Quantity!.Value) is { } capacityError)
         {

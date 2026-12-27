@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # Images uploaded by managers
 src/EventTicket.Web/wwwroot/uploads/
+
+# Application logs
+logs/

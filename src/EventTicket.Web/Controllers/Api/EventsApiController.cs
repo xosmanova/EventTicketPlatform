@@ -27,7 +27,7 @@ public class EventsApiController(IEventService eventService) : ApiControllerBase
             PageNumber = query.Page
         };
 
-        return (await eventService.SearchAsync(filter, query.PageSize)).ToDto(query);
+        return (await eventService.GetPageAsync(filter, query.PageSize)).ToDto(query);
     }
 
     [HttpGet("{id:int}")]

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      # The tests need SQL Server. The password is random and only exists during this run.
+      - name: Start SQL Server
+        run: |
+          password="Ci-$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          docker run --detach --name sql --publish 1433:1433 \
+            --env ACCEPT_EULA=Y --env MSSQL_SA_PASSWORD="$password" \
+            mcr.microsoft.com/mssql/server:2025-latest
+          echo "EVENTTICKET_TEST_CONNECTION=Server=localhost;Database=EventTicket_Tests;User Id=sa;Password=$password;TrustServerCertificate=True;Connect Timeout=60" >> "$GITHUB_ENV"
+          for attempt in $(seq 60); do
+            if docker logs sql 2>&1 | grep -q "Recovery is complete"; then exit 0; fi
+            sleep 2
+          done
+          docker logs sql
+          exit 1
+
+      - name: Test
+        run: dotnet test --no-build --configuration Release

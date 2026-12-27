@@ -6,12 +6,12 @@ namespace EventTicket.Application.Dtos;
 /// <summary>Turns the results of the services into API DTOs. Dates get an explicit UTC offset.</summary>
 public static class DtoMappings
 {
-    public static PagedDto<EventSummaryDto> ToDto(this EventListViewModel list, EventQueryDto query)
+    public static PagedDto<EventSummaryDto> ToDto(this PagedResult<EventCardViewModel> list, EventQueryDto query)
     {
         // The service moves page numbers that are too high to the last page. API clients get an empty page
         // instead, so a client that reads until there are no more items stops.
         var isPastLastPage = query.Page > list.TotalPages;
-        var items = isPastLastPage ? [] : list.Events.Select(e => new EventSummaryDto(
+        var items = isPastLastPage ? [] : list.Items.Select(e => new EventSummaryDto(
             e.Id, e.Title, e.ImageUrl, e.CategoryName, e.VenueName, e.City,
             BakuTime.WithOffset(e.StartDate), e.MinPrice, e.IsSoldOut)).ToList();
 
