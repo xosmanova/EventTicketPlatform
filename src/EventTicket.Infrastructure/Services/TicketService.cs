@@ -9,30 +9,33 @@ namespace EventTicket.Infrastructure.Services;
 
 public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimeProvider timeProvider) : ITicketService
 {
-    public async Task<IReadOnlyList<MyEventTicketsViewModel>> GetMyTicketsAsync(string userId)
+    public async Task<MyTicketsViewModel> GetMyTicketsAsync(string userId)
     {
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
         var tickets = await db.Tickets
-            .Where(t => t.Order.UserId == userId && t.Order.Status == OrderStatus.Paid)
+            .Where(t => t.Order.UserId == userId
+                && (t.Order.Status == OrderStatus.Paid || t.Order.Status == OrderStatus.Refunded))
             .OrderBy(t => t.Id)
             .Select(t => new
             {
                 t.Code,
                 t.IsCheckedIn,
+                IsRefunded = t.Order.Status == OrderStatus.Refunded,
                 TicketTypeName = t.TicketType.Name,
                 t.TicketType.Price,
                 t.TicketType.EventId,
                 t.TicketType.Event.Title,
                 t.TicketType.Event.StartDate,
                 t.TicketType.Event.EndDate,
-                t.TicketType.Event.Status,
+                IsEventCancelled = t.TicketType.Event.Status == EventStatus.Cancelled,
                 VenueName = t.TicketType.Event.Venue.Name,
                 t.TicketType.Event.Venue.City
             })
             .ToListAsync();
 
-        var events = tickets
+        var validEvents = tickets
+            .Where(t => !t.IsRefunded && !t.IsEventCancelled)
             .GroupBy(t => t.EventId)
             .Select(group =>
             {
@@ -45,7 +48,6 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
                     VenueName = ev.VenueName,
                     City = ev.City,
                     IsPast = ev.EndDate <= now,
-                    IsCancelled = ev.Status == EventStatus.Cancelled,
                     Tickets = group.Select(t => new MyTicketViewModel
                     {
                         Code = t.Code,
@@ -58,10 +60,34 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
             })
             .ToList();
 
-        return
-        [
-            .. events.Where(e => !e.IsPast).OrderBy(e => e.StartDate),
-            .. events.Where(e => e.IsPast).OrderByDescending(e => e.StartDate)
-        ];
+        var invalidEvents = tickets
+            .Where(t => t.IsRefunded || t.IsEventCancelled)
+            .GroupBy(t => t.EventId)
+            .Select(group =>
+            {
+                var ev = group.First();
+                return new MyInvalidTicketsViewModel
+                {
+                    Title = ev.Title,
+                    StartDate = BakuTime.FromUtc(ev.StartDate),
+                    VenueName = ev.VenueName,
+                    City = ev.City,
+                    IsEventCancelled = ev.IsEventCancelled,
+                    Lines = group
+                        .GroupBy(t => new { t.TicketTypeName, t.Price, t.IsRefunded })
+                        .Select(g => new InvalidTicketLine(g.Key.TicketTypeName, g.Key.Price, g.Count(), g.Key.IsRefunded))
+                        .ToList()
+                };
+            });
+
+        return new MyTicketsViewModel
+        {
+            ValidTickets =
+            [
+                .. validEvents.Where(e => !e.IsPast).OrderBy(e => e.StartDate),
+                .. validEvents.Where(e => e.IsPast).OrderByDescending(e => e.StartDate)
+            ],
+            InvalidTickets = invalidEvents.OrderByDescending(e => e.StartDate).ToList()
+        };
     }
 }
