@@ -1,4 +1,5 @@
 using EventTicket.Infrastructure;
+using EventTicket.Web;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddProblemDetails();
+builder.Services.AddApiDocumentation();
 
 var app = builder.Build();
 
@@ -20,7 +23,17 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseStatusCodePagesWithReExecute("/Home/HttpStatus", "?code={0}");
+// API errors are returned as ProblemDetails, website errors as HTML pages.
+app.UseWhen(
+    context => context.Request.Path.StartsWithSegments("/api"),
+    api =>
+    {
+        api.UseExceptionHandler();
+        api.UseStatusCodePages();
+    });
+app.UseWhen(
+    context => !context.Request.Path.StartsWithSegments("/api"),
+    web => web.UseStatusCodePagesWithReExecute("/Home/HttpStatus", "?code={0}"));
 
 app.UseHttpsRedirection();
 
@@ -36,6 +49,11 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapApiDocumentation();
+}
 
 app.MapStaticAssets();
 

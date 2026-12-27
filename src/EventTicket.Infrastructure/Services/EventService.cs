@@ -11,8 +11,6 @@ namespace EventTicket.Infrastructure.Services;
 
 public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventService
 {
-    private const int PageSize = 6;
-
     private static readonly Expression<Func<Event, EventCardViewModel>> ToCard = e => new EventCardViewModel
     {
         Id = e.Id,
@@ -33,7 +31,8 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
             .Select(ToCard)
             .ToListAsync();
 
-    public async Task<EventListViewModel> SearchAsync(EventFilterViewModel filter)
+    public async Task<EventListViewModel> SearchAsync(
+        EventFilterViewModel filter, int pageSize = IEventService.DefaultPageSize)
     {
         var query = UpcomingApproved();
 
@@ -62,7 +61,7 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
         }
 
         var totalCount = await query.CountAsync();
-        var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)PageSize));
+        var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)pageSize));
         filter.PageNumber = Math.Clamp(filter.PageNumber, 1, totalPages);
 
         return new EventListViewModel
@@ -72,8 +71,8 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
             TotalPages = totalPages,
             Events = await query
                 .OrderBy(e => e.StartDate).ThenBy(e => e.Id)
-                .Skip((filter.PageNumber - 1) * PageSize)
-                .Take(PageSize)
+                .Skip((filter.PageNumber - 1) * pageSize)
+                .Take(pageSize)
                 .Select(ToCard)
                 .ToListAsync(),
             Categories = await db.Categories

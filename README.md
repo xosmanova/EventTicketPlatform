@@ -47,6 +47,18 @@ dotnet ef database drop --project src/EventTicket.Infrastructure --startup-proje
 
 The `dotnet ef` commands need the EF Core tool: `dotnet tool install --global dotnet-ef --version 10.0.16`.
 
+## API
+
+The REST API is under `/api`. In Development its documentation is at `/scalar`, and the OpenAPI document at `/openapi/v1.json`.
+
+API tokens are signed with a secret key. Set one before the first run (at least 32 characters):
+
+```
+dotnet user-secrets set "Jwt:Key" "<secret>" --project src/EventTicket.Web
+```
+
+`POST /api/auth/login` returns a token that is valid for 60 minutes. Send it as `Authorization: Bearer <token>`.
+
 ## Uploads
 
 Event images uploaded by managers are saved in `src/EventTicket.Web/wwwroot/uploads`. The folder is not committed or published, so a deployment has to keep it on permanent storage.

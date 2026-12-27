@@ -1,0 +1,46 @@
+using EventTicket.Application.Common;
+using EventTicket.Application.ViewModels;
+
+namespace EventTicket.Application.Dtos;
+
+/// <summary>Turns the results of the services into API DTOs. Dates get an explicit UTC offset.</summary>
+public static class DtoMappings
+{
+    public static PagedDto<EventSummaryDto> ToDto(this EventListViewModel list, EventQueryDto query)
+    {
+        // The service moves page numbers that are too high to the last page. API clients get an empty page
+        // instead, so a client that reads until there are no more items stops.
+        var isPastLastPage = query.Page > list.TotalPages;
+        var items = isPastLastPage ? [] : list.Events.Select(e => new EventSummaryDto(
+            e.Id, e.Title, e.ImageUrl, e.CategoryName, e.VenueName, e.City,
+            BakuTime.WithOffset(e.StartDate), e.MinPrice, e.IsSoldOut)).ToList();
+
+        return new PagedDto<EventSummaryDto>(items, query.Page, query.PageSize, list.TotalCount, list.TotalPages);
+    }
+
+    public static EventDetailsDto ToDto(this EventDetailsViewModel ev) => new(
+        ev.Id, ev.Title, ev.Description, ev.ImageUrl, ev.CategoryName, ev.VenueName, ev.VenueCity, ev.VenueAddress,
+        BakuTime.WithOffset(ev.StartDate), BakuTime.WithOffset(ev.EndDate), ev.IsOnSale,
+        ev.TicketTypes.Select(t => new TicketTypeDto(t.Id, t.Name, t.Price, t.Remaining)).ToList());
+
+    public static CategoryDto ToDto(this CategoryViewModel category) => new(category.Id, category.Name);
+
+    public static VenueDto ToDto(this VenueViewModel venue) =>
+        new(venue.Id, venue.Name, venue.City, venue.Address, venue.Capacity);
+
+    public static MyTicketsDto ToDto(this MyTicketsViewModel tickets) => new(
+        tickets.ValidTickets.Select(e => new EventTicketsDto(
+            e.EventId, e.Title, BakuTime.WithOffset(e.StartDate), e.VenueName, e.City, e.IsPast,
+            e.Tickets.Select(t => new TicketDto(t.Code, t.TicketTypeName, t.Price, t.IsCheckedIn)).ToList())).ToList(),
+        tickets.InvalidTickets.Select(e => new InvalidEventTicketsDto(
+            e.Title, BakuTime.WithOffset(e.StartDate), e.VenueName, e.City, e.IsEventCancelled,
+            e.Lines.Select(l => new InvalidTicketsDto(l.TicketTypeName, l.Price, l.Count, l.IsRefunded)).ToList())).ToList());
+
+    /// <summary>Returns null when the result has no ticket details, because the ticket is not the manager's.</summary>
+    public static CheckedInTicketDto? ToDto(this CheckInResultViewModel result) =>
+        result is { EventTitle: { } title, EventStartDate: { } startDate, TicketTypeName: { } type, AttendeeName: { } name }
+            ? new CheckedInTicketDto(
+                title, BakuTime.WithOffset(startDate), type, name,
+                result.CheckedInAt is { } checkedInAt ? BakuTime.WithOffset(checkedInAt) : null)
+            : null;
+}
