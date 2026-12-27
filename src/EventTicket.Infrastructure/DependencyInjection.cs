@@ -1,5 +1,6 @@
 using EventTicket.Application.Interfaces;
 using EventTicket.Domain.Entities;
+using EventTicket.Infrastructure.Authentication;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Data.Seed;
 using EventTicket.Infrastructure.Services;
@@ -26,11 +27,14 @@ public static class DependencyInjection
         // How soon a role change or lock reaches users who are already logged in. The default is 30 minutes.
         services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = TimeSpan.FromMinutes(1));
 
+        services.AddJwtAuthentication(configuration);
+
         services.AddScoped<DbSeeder>();
 
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<IQrCodeService, QrCodeService>();
         services.AddScoped<IAccountService, AccountService>();
+        services.AddScoped<IApiAuthService, ApiAuthService>();
         services.AddScoped<IEventService, EventService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<ITicketService, TicketService>();
