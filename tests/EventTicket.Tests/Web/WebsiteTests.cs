@@ -5,10 +5,12 @@ using EventTicket.Domain.Entities;
 using EventTicket.Tests.Setup;
 using EventTicket.Web.Controllers.Api;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace EventTicket.Tests.Web;
 
@@ -103,6 +105,84 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
         Assert.Equal("/Account/AccessDenied", (await client.GetAsync("/Admin")).RequestMessage!.RequestUri!.AbsolutePath);
     }
 
+    [Fact]
+    public async Task Changing_the_password_keeps_this_session_and_ends_the_others()
+    {
+        const string newPassword = "New-password-2";
+        var user = await CreateUserAsync();
+        var client = await LoginAsync(user);
+        var otherSession = await LoginAsync(user);
+
+        var page = await PostAsync(client, "/Profile/ChangePassword", new()
+        {
+            ["Password.CurrentPassword"] = Password,
+            ["Password.NewPassword"] = newPassword,
+            ["Password.ConfirmPassword"] = newPassword
+        });
+
+        Assert.Contains("Your password was changed.", page);
+
+        // Sessions are normally checked once a minute. Check them on every request here, so there is no wait.
+        var options = App.Services.GetRequiredService<IOptions<SecurityStampValidatorOptions>>().Value;
+        var interval = options.ValidationInterval;
+        options.ValidationInterval = TimeSpan.Zero;
+        try
+        {
+            Assert.Equal("/Profile", await OpenProfileAsync(client));
+            Assert.Equal("/Account/Login", await OpenProfileAsync(otherSession));
+        }
+        finally
+        {
+            options.ValidationInterval = interval;
+        }
+
+        Assert.Equal("/Account/Login", await OpenProfileAsync(await LoginAsync(user)));
+        Assert.Equal("/Profile", await OpenProfileAsync(await LoginAsync(user, newPassword)));
+
+        static async Task<string> OpenProfileAsync(HttpClient client) =>
+            (await client.GetAsync("/Profile")).RequestMessage!.RequestUri!.AbsolutePath;
+    }
+
+    [Fact]
+    public async Task Profile_errors_are_shown_and_the_other_form_keeps_its_values()
+    {
+        var client = await LoginAsync(await CreateUserAsync());
+
+        var wrongPassword = await PostAsync(client, "/Profile/ChangePassword", new()
+        {
+            ["Password.CurrentPassword"] = "Wrong-password-1",
+            ["Password.NewPassword"] = "New-password-2",
+            ["Password.ConfirmPassword"] = "New-password-2"
+        });
+        Assert.Contains("The current password is incorrect.", wrongPassword);
+        Assert.Contains("value=\"Test User\"", wrongPassword);
+        Assert.DoesNotContain("New-password-2", wrongPassword);
+
+        var mismatch = await PostAsync(client, "/Profile/ChangePassword", new()
+        {
+            ["Password.CurrentPassword"] = Password,
+            ["Password.NewPassword"] = "New-password-2",
+            ["Password.ConfirmPassword"] = "Other-password-3"
+        });
+        Assert.Matches("""data-valmsg-for="Password.ConfirmPassword"[^>]*>The passwords do not match\.""", mismatch);
+
+        var noName = await PostAsync(client, "/Profile", new() { ["Form.FullName"] = " " });
+        Assert.Matches("""data-valmsg-for="Form.FullName"[^>]*>The Full name field is required\.""", noName);
+    }
+
+    [Fact]
+    public async Task The_profile_page_saves_the_name_and_is_linked_from_the_user_menu()
+    {
+        var client = await LoginAsync(await CreateUserAsync());
+
+        Assert.Contains("href=\"/Profile\"", await client.GetStringAsync("/"));
+
+        var page = await PostAsync(client, "/Profile", new() { ["Form.FullName"] = "New Name" });
+
+        Assert.Contains("Your profile was saved.", page);
+        Assert.Contains("value=\"New Name\"", page);
+    }
+
     private IEnumerable<(ControllerActionDescriptor Action, IReadOnlyList<IAuthorizeData> Access)> Actions() =>
         from endpoint in App.Services.GetRequiredService<EndpointDataSource>().Endpoints
         let action = endpoint.Metadata.GetMetadata<ControllerActionDescriptor>()
@@ -110,10 +190,10 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
         let isPublic = endpoint.Metadata.GetMetadata<IAllowAnonymous>() is not null
         select (action, isPublic ? [] : endpoint.Metadata.GetOrderedMetadata<IAuthorizeData>());
 
-    private async Task<HttpClient> LoginAsync(AppUser user)
+    private async Task<HttpClient> LoginAsync(AppUser user, string password = Password)
     {
         var client = App.CreateClient();
-        await PostAsync(client, "/Account/Login", new() { ["Email"] = user.Email!, ["Password"] = Password });
+        await PostAsync(client, "/Account/Login", new() { ["Email"] = user.Email!, ["Password"] = password });
         return client;
     }
 
