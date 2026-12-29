@@ -23,7 +23,7 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
         string[] expected =
         [
             "Account.AccessDenied", "Account.Login", "Account.Logout", "Account.Register",
-            "AuthApi.Login", "CategoriesApi.GetCategories", "Events.Details", "Events.Index",
+            "AuthApi.Login", "CategoriesApi.GetCategories", "Events.Calendar", "Events.Details", "Events.Index",
             "EventsApi.GetEvent", "EventsApi.GetEvents", "Home.Error", "Home.HttpStatus", "Home.Index", "Home.Privacy",
             "VenuesApi.GetVenues"
         ];
@@ -54,6 +54,29 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
             Assert.NotEmpty(inArea);
             Assert.All(inArea, a => Assert.Contains(a.Access, x => x.Roles == role));
         }
+    }
+
+    [Fact]
+    public async Task The_event_page_and_My_Tickets_offer_the_calendar_file_and_Google_Calendar()
+    {
+        var ev = await CreateEventAsync();
+        var user = await CreateUserAsync();
+        await BuyAsync(user.Id, ev);
+        var client = await LoginAsync(user);
+
+        foreach (var page in new[] { $"/Events/Details/{ev.Id}", "/Tickets" })
+        {
+            var html = await client.GetStringAsync(page);
+            Assert.Contains($"href=\"/Events/Calendar/{ev.Id}\"", html);
+            Assert.Contains("https://calendar.google.com/calendar/render?action=TEMPLATE", html);
+        }
+
+        var response = await App.CreateClient().GetAsync($"/Events/Calendar/{ev.Id}");
+
+        Assert.Equal("text/calendar", response.Content.Headers.ContentType!.MediaType);
+        Assert.Equal("attachment", response.Content.Headers.ContentDisposition!.DispositionType);
+        Assert.Equal($"event-{ev.Id}.ics", response.Content.Headers.ContentDisposition.FileName);
+        Assert.Contains($"URL:http://localhost/Events/Details/{ev.Id}\r\n", await response.Content.ReadAsStringAsync());
     }
 
     [Fact]

@@ -1,0 +1,11 @@
+@model CalendarEventViewModel
+@{
+    var eventUrl = Url.Action("Details", "Events", new { area = "", id = Model.EventId }, Context.Request.Scheme)!;
+}
+
+<div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-sm btn-outline-primary" asp-area="" asp-controller="Events" asp-action="Calendar" asp-route-id="@Model.EventId"
+       aria-label="Add @Model.Title to calendar" download>Add to calendar</a>
+    <a class="btn btn-sm btn-outline-secondary" href="@CalendarExport.ToGoogleUrl(Model, eventUrl)" target="_blank" rel="noopener"
+       aria-label="Add @Model.Title to Google Calendar (opens in a new tab)">Google Calendar</a>
+</div>

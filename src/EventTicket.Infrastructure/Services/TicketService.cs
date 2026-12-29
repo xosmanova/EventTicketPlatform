@@ -30,6 +30,7 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
                 t.TicketType.Event.EndDate,
                 IsEventCancelled = t.TicketType.Event.Status == EventStatus.Cancelled,
                 VenueName = t.TicketType.Event.Venue.Name,
+                t.TicketType.Event.Venue.Address,
                 t.TicketType.Event.Venue.City
             })
             .ToListAsync();
@@ -45,7 +46,9 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
                     EventId = ev.EventId,
                     Title = ev.Title,
                     StartDate = BakuTime.FromUtc(ev.StartDate),
+                    EndDate = BakuTime.FromUtc(ev.EndDate),
                     VenueName = ev.VenueName,
+                    Address = ev.Address,
                     City = ev.City,
                     IsPast = ev.EndDate <= now,
                     Tickets = group.Select(t => new MyTicketViewModel

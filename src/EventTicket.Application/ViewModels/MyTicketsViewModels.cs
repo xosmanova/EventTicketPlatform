@@ -17,7 +17,11 @@ public class MyEventTicketsViewModel
     /// <summary>In Azerbaijan time.</summary>
     public DateTime StartDate { get; init; }
 
+    /// <summary>In Azerbaijan time.</summary>
+    public DateTime EndDate { get; init; }
+
     public required string VenueName { get; init; }
+    public required string Address { get; init; }
     public required string City { get; init; }
     public bool IsPast { get; init; }
     public required IReadOnlyList<MyTicketViewModel> Tickets { get; init; }

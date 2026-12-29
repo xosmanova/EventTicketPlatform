@@ -19,7 +19,7 @@
         </div>
         <p class="event-description">@Model.Description</p>
 
-        <dl class="row mb-0">
+        <dl class="row">
             <dt class="col-sm-3">When</dt>
             <dd class="col-sm-9">
                 @Model.StartDate.ToString("dddd, d MMMM yyyy, HH:mm") –
@@ -31,6 +31,9 @@
                 <span class="text-secondary">@Model.VenueAddress, @Model.VenueCity</span>
             </dd>
         </dl>
+
+        <partial name="_CalendarButtons" model="new CalendarEventViewModel(Model.Id, Model.Title, Model.StartDate, Model.EndDate,
+            CalendarEventViewModel.FormatLocation(Model.VenueName, Model.VenueAddress, Model.VenueCity))" />
     </div>
 
     <div class="col-lg-5">
