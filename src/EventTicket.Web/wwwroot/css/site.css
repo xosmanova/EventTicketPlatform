@@ -107,6 +107,49 @@ body {
   isolation: isolate;
 }
 
+.share-networks {
+  display: flex;
+  gap: .5rem;
+}
+
+/* At least 44px high, so the buttons are easy to tap. */
+.share-action {
+  min-height: 2.75rem;
+}
+
+.share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50%;
+}
+
+.share-button:hover {
+  color: #fff;
+  filter: brightness(.9);
+}
+
+.share-whatsapp {
+  background-color: #128c7e;
+}
+
+.share-telegram {
+  background-color: #1c87c0;
+}
+
+.share-facebook {
+  background-color: #0866ff;
+}
+
+.share-twitter-x {
+  background-color: #000;
+}
+
 .auth-card {
   max-width: 28rem;
 }
