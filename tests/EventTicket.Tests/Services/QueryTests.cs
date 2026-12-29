@@ -69,6 +69,7 @@ public class QueryTests(TestApp app) : AppTest(app)
             ["API event list"] = () => Get<IEventService>().GetPageAsync(new EventFilterViewModel(), 50),
             ["event details"] = () => Get<IEventService>().GetDetailsAsync(eventId),
             ["my tickets"] = () => Get<ITicketService>().GetMyTicketsAsync(userId),
+            ["profile"] = () => Get<IProfileService>().GetProfileAsync(userId),
             ["manager dashboard"] = () => Get<IManagerEventService>().GetDashboardAsync(managerId),
             ["manager events"] = () => Get<IManagerEventService>().GetEventsAsync(managerId),
             ["manager event form"] = () => Get<IManagerEventService>().GetForEditAsync(managerId, eventId),

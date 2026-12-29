@@ -34,6 +34,7 @@ public static class DependencyInjection
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<IQrCodeService, QrCodeService>();
         services.AddScoped<IAccountService, AccountService>();
+        services.AddScoped<IProfileService, ProfileService>();
         services.AddScoped<IApiAuthService, ApiAuthService>();
         services.AddScoped<IEventService, EventService>();
         services.AddScoped<IOrderService, OrderService>();

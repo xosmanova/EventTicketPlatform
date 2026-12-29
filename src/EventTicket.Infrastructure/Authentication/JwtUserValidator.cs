@@ -42,8 +42,8 @@ internal static class JwtUserValidator
     }
 
     /// <summary>
-    /// The security stamp changes when an admin changes the role or locks the account. It is hashed
-    /// because anyone who has the token can read its contents.
+    /// The security stamp changes when an admin changes the role or locks the account, and when the user
+    /// changes the password. It is hashed because anyone who has the token can read its contents.
     /// </summary>
     public static string HashStamp(AppUser user) =>
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(user.SecurityStamp ?? string.Empty)));
