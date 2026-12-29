@@ -336,6 +336,50 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
     }
 
     [Fact]
+    public async Task Export_links_download_files_for_the_right_people_only()
+    {
+        var manager = await CreateUserAsync(RoleNames.Manager);
+        var ev = await CreateEventAsync(managerId: manager.Id);
+        var buyer = await CreateUserAsync();
+        await BuyAsync(buyer.Id, ev);
+        var managerClient = await LoginAsync(manager);
+        var admin = await LoginAsync(await CreateUserAsync(RoleNames.Admin));
+
+        var attendees = await AssertLinksAsync(managerClient, $"/Manager/Events/Sales/{ev.Id}", "attendees-Event-[0-9a-f]+");
+        Assert.Contains(buyer.Email!, attendees);
+
+        // The links keep the filters of the page.
+        var orders = await AssertLinksAsync(
+            admin, $"/Admin/Orders?search={buyer.Email}&status=Paid&from=2020-01-31&to=2050-01-31", "orders");
+        Assert.Equal(3, orders.Split("\r\n").Length); // The header, one order and the end of the file.
+        var events = await AssertLinksAsync(admin, "/Admin/Events?status=Approved", "events");
+        Assert.DoesNotContain(",Rejected,", events);
+
+        var export = $"/Manager/Events/ExportAttendees/{ev.Id}";
+        var otherManager = await LoginAsync(await CreateUserAsync(RoleNames.Manager));
+        Assert.Equal(HttpStatusCode.NotFound, (await otherManager.GetAsync(export)).StatusCode);
+        Assert.Equal("/Account/AccessDenied", (await managerClient.GetAsync("/Admin/Orders/Export")).RequestMessage!.RequestUri!.AbsolutePath);
+        Assert.Equal("/Account/Login", (await App.CreateClient().GetAsync(export)).RequestMessage!.RequestUri!.AbsolutePath);
+
+        static async Task<string> AssertLinksAsync(HttpClient client, string page, string fileName)
+        {
+            var html = await client.GetStringAsync(page);
+            var links = Regex.Matches(html, "href=\"([^\"]*/Export[^\"]*)\"").Select(m => WebUtility.HtmlDecode(m.Groups[1].Value)).ToList();
+            Assert.Equal(2, links.Count);
+
+            var excel = await client.GetAsync(links[0]);
+            Assert.Equal("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", excel.Content.Headers.ContentType!.MediaType);
+            Assert.Matches($@"^{fileName}-\d{{4}}-\d\d-\d\d\.xlsx$", excel.Content.Headers.ContentDisposition!.FileName!);
+
+            var csv = await client.GetAsync(links[1]);
+            Assert.Equal("text/csv", csv.Content.Headers.ContentType!.MediaType);
+            Assert.Equal("attachment", csv.Content.Headers.ContentDisposition!.DispositionType);
+            Assert.Matches($@"^{fileName}-\d{{4}}-\d\d-\d\d\.csv$", csv.Content.Headers.ContentDisposition.FileName!);
+            return await csv.Content.ReadAsStringAsync();
+        }
+    }
+
+    [Fact]
     public async Task Every_layout_sets_the_theme_before_the_styles_and_has_the_theme_button()
     {
         var manager = await LoginAsync(await CreateUserAsync(RoleNames.Manager));

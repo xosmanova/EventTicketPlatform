@@ -38,6 +38,7 @@
 - Use Fluent API configurations (IEntityTypeConfiguration), not data annotations, for DB mapping.
 - Money uses decimal(18,2). Currency is AZN.
 - Revenue is the sum of UnitPrice - DiscountAmount over tickets of paid orders, never TicketType.Price.
+- Exports go through ExportTable, whose CSV and Excel writers escape text that a spreadsheet would run as a formula.
 - UI uses Bootstrap 5, clean and modern, responsive.
 - Secrets never go in committed appsettings files; use dotnet user-secrets locally and environment variables in Docker/production.
 - After each task: make sure `dotnet build` succeeds with no errors, then commit on the feature branch with a clear message.

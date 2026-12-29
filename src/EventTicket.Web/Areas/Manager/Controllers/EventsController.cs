@@ -1,4 +1,5 @@
 using EventTicket.Application.Common;
+using EventTicket.Application.Exports;
 using EventTicket.Application.Interfaces;
 using EventTicket.Application.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +9,8 @@ namespace EventTicket.Web.Areas.Manager.Controllers;
 public class EventsController(
     IManagerEventService eventService,
     IEventCancellationService cancellationService,
-    ISalesService salesService) : ManagerControllerBase
+    ISalesService salesService,
+    IExportService exportService) : ManagerControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> Index() => View(await eventService.GetEventsAsync(ManagerId));
@@ -102,6 +104,13 @@ public class EventsController(
     {
         var model = await salesService.GetEventSalesAsync(ManagerId, id, pageNumber);
         return model is null ? NotFound() : View(model);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> ExportAttendees(int id, ExportFormat format)
+    {
+        var file = await exportService.ExportAttendeesAsync(ManagerId, id, format);
+        return file is null ? NotFound() : File(file.Content, file.ContentType, file.FileName);
     }
 
     private async Task<IActionResult> ShowForm(EventEditViewModel model)

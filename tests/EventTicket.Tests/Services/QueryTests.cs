@@ -1,3 +1,4 @@
+using EventTicket.Application.Exports;
 using EventTicket.Application.Interfaces;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Constants;
@@ -96,6 +97,9 @@ public class QueryTests(TestApp app) : AppTest(app)
             ["manager event form"] = () => Get<IManagerEventService>().GetForEditAsync(managerId, eventId),
             ["manager ticket types"] = () => Get<IManagerTicketTypeService>().GetForEventAsync(managerId, eventId),
             ["manager sales"] = () => Get<ISalesService>().GetEventSalesAsync(managerId, eventId, 1),
+            ["attendee export"] = () => Get<IExportService>().ExportAttendeesAsync(managerId, eventId, ExportFormat.Csv),
+            ["order export"] = () => Get<IExportService>().ExportOrdersAsync(new OrderFilterViewModel(), ExportFormat.Csv),
+            ["event export"] = () => Get<IExportService>().ExportEventsAsync(null, ExportFormat.Csv),
             ["admin dashboard"] = () => Get<IAdminDashboardService>().GetDashboardAsync(),
             ["admin pending events"] = () => Get<IAdminEventService>().GetPendingAsync(1),
             ["admin events"] = () => Get<IAdminEventService>().GetEventsAsync(null, 1),
