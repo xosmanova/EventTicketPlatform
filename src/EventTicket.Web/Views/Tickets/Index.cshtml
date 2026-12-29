@@ -31,6 +31,10 @@
                 <partial name="_CalendarButtons" model="new CalendarEventViewModel(item.EventId, item.Title, item.StartDate, item.EndDate,
                     CalendarEventViewModel.FormatLocation(item.VenueName, item.Address, item.City))" />
             </div>
+            @if (item.Discounts.Count > 0)
+            {
+                <div class="mb-3"><partial name="_OrderDiscounts" model="item.Discounts" /></div>
+            }
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
                 @foreach (var ticket in item.Tickets)
                 {
@@ -38,7 +42,13 @@
                         <div class="border rounded-3 p-3 h-100 text-center">
                             <img src="@ticket.QrCodeDataUri" class="qr-code" alt="QR code for ticket @ticket.Code" />
                             <div class="fw-semibold mt-2">@ticket.TicketTypeName</div>
-                            <div class="text-secondary small">@ticket.Price.ToString("N2") AZN</div>
+                            <div class="text-secondary small">
+                                @if (ticket.DiscountAmount > 0)
+                                {
+                                    <s><span class="visually-hidden">Original price</span> @ticket.UnitPrice.ToString("N2")</s>
+                                }
+                                @ticket.PaidPrice.ToString("N2") AZN
+                            </div>
                             <code class="ticket-code">@ticket.Code</code>
                             @if (ticket.IsCheckedIn)
                             {
@@ -71,10 +81,14 @@
                 }
             </div>
             <ul class="list-group list-group-flush">
+                @if (item.Discounts.Count > 0)
+                {
+                    <li class="list-group-item"><partial name="_OrderDiscounts" model="item.Discounts" /></li>
+                }
                 @foreach (var line in item.Lines)
                 {
                     <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <span>@line.Count × @line.TicketTypeName <span class="text-secondary">(@line.Price.ToString("N2") AZN each)</span></span>
+                        <span>@line.Count × @line.TicketTypeName <span class="text-secondary">(@line.PaidPrice.ToString("N2") AZN each)</span></span>
                         @if (line.IsRefunded)
                         {
                             <span class="badge text-bg-secondary">Refunded</span>

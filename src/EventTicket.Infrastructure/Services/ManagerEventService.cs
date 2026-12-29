@@ -25,7 +25,9 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
             EventCount = await db.Events.CountAsync(e => e.ManagerId == managerId),
             // SoldCount only counts tickets of paid orders.
             TicketsSold = await ticketTypes.SumAsync(t => t.SoldCount),
-            Revenue = await ticketTypes.SumAsync(t => t.SoldCount * t.Price),
+            Revenue = await db.Tickets
+                .Where(t => t.TicketType.Event.ManagerId == managerId && t.Order.Status == OrderStatus.Paid)
+                .SumAsync(t => t.UnitPrice - t.DiscountAmount),
             UpcomingEvents = await ToViewModel(OwnEvents(managerId)
                     .Where(e => e.StartDate > now
                         && (e.Status == EventStatus.Approved || e.Status == EventStatus.Pending))

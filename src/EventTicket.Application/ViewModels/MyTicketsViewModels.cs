@@ -25,13 +25,16 @@ public class MyEventTicketsViewModel
     public required string City { get; init; }
     public bool IsPast { get; init; }
     public required IReadOnlyList<MyTicketViewModel> Tickets { get; init; }
+    public required IReadOnlyList<OrderDiscountViewModel> Discounts { get; init; }
 }
 
 public class MyTicketViewModel
 {
     public required string Code { get; init; }
     public required string TicketTypeName { get; init; }
-    public decimal Price { get; init; }
+    public decimal UnitPrice { get; init; }
+    public decimal DiscountAmount { get; init; }
+    public decimal PaidPrice => UnitPrice - DiscountAmount;
     public bool IsCheckedIn { get; init; }
     public required string QrCodeDataUri { get; init; }
 }
@@ -48,6 +51,10 @@ public class MyInvalidTicketsViewModel
     public required string City { get; init; }
     public bool IsEventCancelled { get; init; }
     public required IReadOnlyList<InvalidTicketLine> Lines { get; init; }
+    public required IReadOnlyList<OrderDiscountViewModel> Discounts { get; init; }
 }
 
-public record InvalidTicketLine(string TicketTypeName, decimal Price, int Count, bool IsRefunded);
+public record InvalidTicketLine(string TicketTypeName, decimal PaidPrice, int Count, bool IsRefunded);
+
+/// <summary>An order that was bought with a discount code.</summary>
+public record OrderDiscountViewModel(int OrderId, string Code, decimal Discount, decimal Paid);

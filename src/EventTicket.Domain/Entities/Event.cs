@@ -24,5 +24,6 @@ public class Event
     public AppUser Manager { get; set; } = null!;
 
     public ICollection<TicketType> TicketTypes { get; set; } = new List<TicketType>();
+    public ICollection<DiscountCode> DiscountCodes { get; set; } = new List<DiscountCode>();
     public ICollection<Favorite> Favorites { get; set; } = new List<Favorite>();
 }

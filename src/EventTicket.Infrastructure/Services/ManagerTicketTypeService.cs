@@ -23,15 +23,9 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
                 VenueCapacity = e.Venue.Capacity,
                 CanEdit = canEdit,
                 TicketTypes = e.TicketTypes
+                    .AsQueryable()
                     .OrderBy(t => t.Price)
-                    .Select(t => new ManagerTicketTypeViewModel
-                    {
-                        Id = t.Id,
-                        Name = t.Name,
-                        Price = t.Price,
-                        Quantity = t.Quantity,
-                        SoldCount = t.SoldCount
-                    })
+                    .Select(TicketTypeProjections.WithSales)
                     .ToList()
             })
             .SingleOrDefaultAsync();
@@ -113,7 +107,7 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
             return OperationResult.Failure(capacityError);
         }
 
-        // Orders do not store the price per ticket, so changing it after a sale would change past revenue.
+        // The price stays fixed after the first sale. Tickets store their own price, so past revenue is safe either way.
         var updated = await db.TicketTypes
             .Where(t => t.Id == ticketTypeId
                 && editableEventIds.Contains(t.EventId)
@@ -151,7 +145,8 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
             .Where(t => t.Id == ticketTypeId
                 && editableEventIds.Contains(t.EventId)
                 && t.SoldCount == 0
-                && !t.Tickets.Any())
+                && !t.Tickets.Any()
+                && !db.DiscountCodes.Any(d => d.TicketTypeId == t.Id))
             .ExecuteDeleteAsync();
 
         if (deleted > 0)
@@ -164,6 +159,8 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
         {
             null => OperationResult.NotFound(),
             { CanEdit: false } => OperationResult.Failure(ManagerEventRules.NotEditableMessage),
+            _ when await db.DiscountCodes.AnyAsync(d => d.TicketTypeId == ticketTypeId) => OperationResult.Failure(
+                "A discount code is only for this ticket type. Change that code first."),
             _ => OperationResult.Failure("A ticket type that has been ordered cannot be deleted.")
         };
     }

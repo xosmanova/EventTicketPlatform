@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using EventTicket.Application.Common;
 
 namespace EventTicket.Application.ViewModels;
 
@@ -87,4 +88,12 @@ public class BuyTicketsViewModel
 
     [Range(1, MaxTicketsPerOrder, ErrorMessage = "You can buy between {1} and {2} tickets at a time.")]
     public int Quantity { get; set; } = 1;
+
+    [StringLength(Discounts.MaxCodeLength)]
+    [Display(Name = "Discount code")]
+    public string? DiscountCode { get; set; }
 }
+
+/// <param name="Subtotal">The price without the discount.</param>
+/// <param name="Total">What the buyer pays. Never below 0.</param>
+public record OrderPrice(decimal Subtotal, decimal Discount, decimal Total);

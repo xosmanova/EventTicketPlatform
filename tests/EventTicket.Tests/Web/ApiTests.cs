@@ -71,6 +71,29 @@ public class ApiTests(TestApp app) : AppTest(app)
     }
 
     [Fact]
+    public async Task Orders_accept_an_optional_discount_code()
+    {
+        var ev = await CreateEventAsync();
+        await CreateCodeAsync(ev, "API25");
+        var client = await CreateClientAsync(await CreateUserAsync());
+
+        var response = await OrderAsync("api25");
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var order = await response.Content.ReadFromJsonAsync<OrderConfirmationDto>();
+        Assert.Equal((30, 10), (order!.TotalPrice, order.DiscountAmount));
+
+        var tickets = await client.GetFromJsonAsync<MyTicketsDto>("/api/tickets/my");
+        Assert.All(Assert.Single(tickets!.Valid).Tickets, t => Assert.Equal((15, 5), (t.Price, t.DiscountAmount)));
+
+        Assert.Equal(HttpStatusCode.Created, (await OrderAsync(null)).StatusCode);
+        await AssertProblemAsync(HttpStatusCode.Conflict, await OrderAsync("WRONG"));
+        await AssertProblemAsync(HttpStatusCode.BadRequest, await OrderAsync(new string('A', 31)));
+
+        Task<HttpResponseMessage> OrderAsync(string? discountCode) => client.PostAsJsonAsync(
+            "/api/orders", new { eventId = ev.Id, ticketTypeId = ev.TicketTypeId, quantity = 2, discountCode });
+    }
+
+    [Fact]
     public async Task Favorites_can_be_added_listed_and_removed()
     {
         var ev = await CreateEventAsync();

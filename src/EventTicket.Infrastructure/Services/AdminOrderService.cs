@@ -67,6 +67,7 @@ public class AdminOrderService(AppDbContext db) : IAdminOrderService
                 TotalPrice = o.TotalPrice,
                 Status = o.Status,
                 CreatedAt = o.CreatedAt.AddHours(BakuTime.UtcOffsetHours),
+                DiscountCode = o.DiscountCode!.Code,
                 Tickets = o.Tickets
                     .OrderBy(t => t.Id)
                     .Select(t => new AdminOrderTicketViewModel
@@ -74,7 +75,8 @@ public class AdminOrderService(AppDbContext db) : IAdminOrderService
                         EventId = t.TicketType.EventId,
                         EventTitle = t.TicketType.Event.Title,
                         TicketTypeName = t.TicketType.Name,
-                        Price = t.TicketType.Price,
+                        UnitPrice = t.UnitPrice,
+                        DiscountAmount = t.DiscountAmount,
                         Code = t.Code,
                         CheckedInAt = t.CheckedInAt == null
                             ? null

@@ -25,8 +25,9 @@
 - Venue (Id, Name, City, Address, Capacity, Latitude, Longitude; the coordinates are both set or both null)
 - Event (Id, Title, Description, ImageUrl, StartDate, EndDate, Status [Pending, Approved, Rejected, Cancelled], RejectionReason, CategoryId, VenueId, ManagerId, CreatedAt)
 - TicketType (Id, EventId, Name, Price, Quantity, SoldCount)
-- Order (Id, UserId, TotalPrice, Status [Pending, Paid, Cancelled, Refunded], CreatedAt)
-- Ticket (Id, OrderId, TicketTypeId, Code (unique, used for QR), IsCheckedIn, CheckedInAt)
+- DiscountCode (Id, EventId, Code (upper case, unique per event), Type [Percentage, FixedAmount], Value, MaxUses, UsedCount, ValidFrom, ValidUntil, IsActive, TicketTypeId (null = all types)). A use is one paid order; a fixed amount is taken off the whole order.
+- Order (Id, UserId, TotalPrice (paid, after the discount), DiscountCodeId, Status [Pending, Paid, Cancelled, Refunded], CreatedAt)
+- Ticket (Id, OrderId, TicketTypeId, UnitPrice, DiscountAmount, Code (unique, used for QR), IsCheckedIn, CheckedInAt)
 - Favorite (UserId, EventId, CreatedAt; the key is UserId + EventId)
 
 ## Conventions
@@ -35,6 +36,7 @@
 - Use ViewModels for views, DTOs for API. Never expose entities directly.
 - Use Fluent API configurations (IEntityTypeConfiguration), not data annotations, for DB mapping.
 - Money uses decimal(18,2). Currency is AZN.
+- Revenue is the sum of UnitPrice - DiscountAmount over tickets of paid orders, never TicketType.Price.
 - UI uses Bootstrap 5, clean and modern, responsive.
 - Secrets never go in committed appsettings files; use dotnet user-secrets locally and environment variables in Docker/production.
 - After each task: make sure `dotnet build` succeeds with no errors, then commit on the feature branch with a clear message.

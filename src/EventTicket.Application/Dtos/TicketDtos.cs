@@ -16,7 +16,9 @@ public record EventTicketsDto(
     IReadOnlyList<TicketDto> Tickets);
 
 /// <param name="Code">The text to show as a QR code at the entrance.</param>
-public record TicketDto(string Code, string TicketType, decimal Price, bool IsCheckedIn);
+/// <param name="Price">The amount paid, after the discount.</param>
+/// <param name="DiscountAmount">What the discount code took off the original price.</param>
+public record TicketDto(string Code, string TicketType, decimal Price, decimal DiscountAmount, bool IsCheckedIn);
 
 public record InvalidEventTicketsDto(
     string Title,
@@ -26,6 +28,7 @@ public record InvalidEventTicketsDto(
     bool IsEventCancelled,
     IReadOnlyList<InvalidTicketsDto> Tickets);
 
+/// <param name="Price">The amount paid per ticket, after the discount.</param>
 public record InvalidTicketsDto(string TicketType, decimal Price, int Count, bool IsRefunded);
 
 public class CheckInRequestDto

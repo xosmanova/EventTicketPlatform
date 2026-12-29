@@ -1,0 +1,13 @@
+@model DiscountCodeEditViewModel
+@{
+    ViewData["Title"] = "Edit discount code";
+}
+
+<h1 class="h2 mb-1">Edit discount code</h1>
+<p class="text-secondary">@Model.EventTitle</p>
+
+<partial name="_DiscountCodeForm" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

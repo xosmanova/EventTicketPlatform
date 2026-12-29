@@ -11,13 +11,43 @@ namespace EventTicket.Infrastructure.Services;
 
 public class OrderService(AppDbContext db, TimeProvider timeProvider) : IOrderService
 {
-    public async Task<OperationResult<OrderConfirmationDto>> BuyTicketsAsync(
-        string userId, int eventId, int ticketTypeId, int quantity)
+    private const string NotOnSaleMessage = "These tickets are not on sale.";
+
+    private static readonly string QuantityMessage =
+        $"You can buy between 1 and {BuyTicketsViewModel.MaxTicketsPerOrder} tickets at a time.";
+
+    public async Task<OperationResult<OrderPrice>> GetPriceAsync(
+        int eventId, int ticketTypeId, int quantity, string? discountCode)
     {
         if (quantity is < 1 or > BuyTicketsViewModel.MaxTicketsPerOrder)
         {
-            return OperationResult<OrderConfirmationDto>.Failure(
-                $"You can buy between 1 and {BuyTicketsViewModel.MaxTicketsPerOrder} tickets at a time.");
+            return OperationResult<OrderPrice>.Failure(QuantityMessage);
+        }
+
+        var now = timeProvider.GetUtcNow().UtcDateTime;
+        var price = await db.TicketTypes
+            .Where(t => t.Id == ticketTypeId
+                && t.EventId == eventId
+                && t.Event.Status == EventStatus.Approved
+                && t.Event.StartDate > now)
+            .Select(t => (decimal?)t.Price)
+            .SingleOrDefaultAsync();
+
+        if (price is null)
+        {
+            return new OperationResult<OrderPrice>(null, [NotOnSaleMessage]) { IsNotFound = true };
+        }
+
+        var (_, orderPrice, error) = await ApplyCodeAsync(eventId, ticketTypeId, price.Value * quantity, discountCode, now);
+        return error is null ? OperationResult<OrderPrice>.Success(orderPrice) : OperationResult<OrderPrice>.Failure(error);
+    }
+
+    public async Task<OperationResult<OrderConfirmationDto>> BuyTicketsAsync(
+        string userId, int eventId, int ticketTypeId, int quantity, string? discountCode = null)
+    {
+        if (quantity is < 1 or > BuyTicketsViewModel.MaxTicketsPerOrder)
+        {
+            return OperationResult<OrderConfirmationDto>.Failure(QuantityMessage);
         }
 
         var now = timeProvider.GetUtcNow().UtcDateTime;
@@ -46,14 +76,37 @@ public class OrderService(AppDbContext db, TimeProvider timeProvider) : IOrderSe
 
         var price = await db.TicketTypes.Where(t => t.Id == ticketTypeId).Select(t => t.Price).SingleAsync();
 
+        var (codeId, orderPrice, codeError) =
+            await ApplyCodeAsync(eventId, ticketTypeId, price * quantity, discountCode, now);
+        if (codeError is not null)
+        {
+            return OperationResult<OrderConfirmationDto>.Failure(codeError);
+        }
+
+        // Take a use in a single UPDATE, like the seats above, so the last use can never go to two buyers.
+        if (codeId is not null
+            && await db.DiscountCodes
+                .Where(d => d.Id == codeId && d.UsedCount < d.MaxUses)
+                .ExecuteUpdateAsync(s => s.SetProperty(d => d.UsedCount, d => d.UsedCount + 1)) == 0)
+        {
+            return OperationResult<OrderConfirmationDto>.Failure(DiscountCodeRules.UsedUpMessage);
+        }
+
         var order = new Order
         {
             UserId = userId,
             Status = OrderStatus.Paid, // No real payment yet.
-            TotalPrice = price * quantity,
+            TotalPrice = orderPrice.Total,
+            DiscountCodeId = codeId,
             CreatedAt = now,
-            Tickets = Enumerable.Range(0, quantity)
-                .Select(_ => new Ticket { TicketTypeId = ticketTypeId, Code = Guid.NewGuid().ToString("N") })
+            Tickets = Discounts.Split(orderPrice.Discount, quantity)
+                .Select(discount => new Ticket
+                {
+                    TicketTypeId = ticketTypeId,
+                    Code = Guid.NewGuid().ToString("N"),
+                    UnitPrice = price,
+                    DiscountAmount = discount
+                })
                 .ToList()
         };
 
@@ -62,7 +115,33 @@ public class OrderService(AppDbContext db, TimeProvider timeProvider) : IOrderSe
         await transaction.CommitAsync();
 
         return OperationResult<OrderConfirmationDto>.Success(new OrderConfirmationDto(
-            order.Id, order.TotalPrice, order.Tickets.Select(t => t.Code).ToList()));
+            order.Id, order.TotalPrice, orderPrice.Discount, order.Tickets.Select(t => t.Code).ToList()));
+    }
+
+    /// <summary>
+    /// Checks the code and calculates the price. An empty code gives the full price. When buying, the event lock
+    /// is already held, so the manager cannot change the code between this check and the purchase.
+    /// </summary>
+    private async Task<(int? CodeId, OrderPrice Price, string? Error)> ApplyCodeAsync(
+        int eventId, int ticketTypeId, decimal subtotal, string? discountCode, DateTime now)
+    {
+        var fullPrice = new OrderPrice(subtotal, 0, subtotal);
+        if (Discounts.NormalizeCode(discountCode) is not { } normalizedCode)
+        {
+            return (null, fullPrice, null);
+        }
+
+        var code = await db.DiscountCodes.AsNoTracking()
+            .SingleOrDefaultAsync(d => d.EventId == eventId && d.Code == normalizedCode);
+        if (DiscountCodeRules.GetError(code, ticketTypeId, now) is { } error)
+        {
+            return (null, fullPrice, error);
+        }
+
+        var discount = Discounts.Calculate(code!.Type, code.Value, subtotal);
+        return discount == 0
+            ? (null, fullPrice, "This discount code does not lower the price of these tickets.")
+            : (code.Id, new OrderPrice(subtotal, discount, subtotal - discount), null);
     }
 
     private async Task<OperationResult<OrderConfirmationDto>> GetFailureAsync(int eventId, int ticketTypeId, DateTime now)
@@ -77,7 +156,7 @@ public class OrderService(AppDbContext db, TimeProvider timeProvider) : IOrderSe
 
         if (remaining is null)
         {
-            return new OperationResult<OrderConfirmationDto>(null, ["These tickets are not on sale."]) { IsNotFound = true };
+            return new OperationResult<OrderConfirmationDto>(null, [NotOnSaleMessage]) { IsNotFound = true };
         }
 
         return OperationResult<OrderConfirmationDto>.Failure(remaining switch

@@ -193,6 +193,80 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
     }
 
     [Fact]
+    public async Task Managers_add_edit_and_deactivate_discount_codes()
+    {
+        var user = await CreateUserAsync(RoleNames.Manager);
+        var ev = await CreateEventAsync(managerId: user.Id);
+        var client = await LoginAsync(user);
+        var createUrl = $"/Manager/DiscountCodes/Create?eventId={ev.Id}";
+        Assert.Contains($"/Manager/DiscountCodes?eventId={ev.Id}", await client.GetStringAsync("/Manager/Events"));
+
+        var invalid = await PostAsync(client, createUrl, Form("SUMMER", "150"));
+        Assert.Matches("""data-valmsg-for="Form.Value"[^>]*>A percentage cannot be higher than 100\.""", invalid);
+
+        var list = await PostAsync(client, createUrl, Form("summer", "15"));
+        Assert.Contains("The discount code was added.", list);
+        Assert.Contains("SUMMER", list);
+        Assert.Contains("15%", list);
+        Assert.Contains("0 / 5", list);
+
+        var editUrl = Regex.Match(list, @"/Manager/DiscountCodes/Edit/\d+").Value;
+        list = await PostAsync(client, editUrl, Form("SUMMER", "20"));
+        Assert.Contains("The discount code was saved.", list);
+        Assert.Contains("20%", list);
+
+        list = await PostAsync(
+            client, $"/Manager/DiscountCodes?eventId={ev.Id}",
+            editUrl.Replace("Edit", "SetActive") + $"?eventId={ev.Id}&isActive=False", []);
+        Assert.Contains("The discount code was deactivated.", list);
+        Assert.Contains(">Inactive<", list);
+
+        static Dictionary<string, string> Form(string code, string value) => new()
+        {
+            ["Form.Code"] = code, ["Form.Type"] = "Percentage", ["Form.Value"] = value, ["Form.MaxUses"] = "5",
+            ["Form.ValidFrom"] = "2026-01-01T10:00", ["Form.ValidUntil"] = "2050-01-01T10:00", ["Form.TicketTypeId"] = ""
+        };
+    }
+
+    [Fact]
+    public async Task Buyers_see_the_discounted_price_and_then_the_discount_on_their_order()
+    {
+        var ev = await CreateEventAsync();
+        await CreateCodeAsync(ev, "WEB25");
+        var client = await LoginAsync(await CreateUserAsync());
+        var details = $"/Events/Details/{ev.Id}";
+        Assert.Contains("discount.js", await client.GetStringAsync(details));
+        Assert.DoesNotContain("discount.js", await App.CreateClient().GetStringAsync(details));
+
+        var price = await PostAsync(client, details, $"/Events/Price/{ev.Id}", Purchase("web25"));
+        Assert.Equal("""{"subtotal":40.00,"discount":10.00,"total":30.00}""", price);
+
+        var error = await PostAsync(client, details, $"/Events/Price/{ev.Id}", Purchase("NOPE"), HttpStatusCode.BadRequest);
+        Assert.Contains("This discount code is not valid for this event.", error);
+        Assert.Equal(0, await SoldCountAsync(ev));
+
+        var failed = await PostAsync(client, details, Purchase("NOPE"));
+        Assert.Contains("This discount code is not valid for this event.", failed);
+        Assert.Contains("value=\"NOPE\"", failed);
+
+        var tickets = await PostAsync(client, details, Purchase("web25"));
+        Assert.Contains("code <strong>WEB25</strong> saved 10.00 AZN", tickets);
+        Assert.Contains("30.00 AZN paid", tickets);
+
+        var orderId = Regex.Match(tickets, @"Order #(\d+)").Groups[1].Value;
+        var admin = await LoginAsync(await CreateUserAsync(RoleNames.Admin));
+        var order = await admin.GetStringAsync($"/Admin/Orders/Details/{orderId}");
+        Assert.Contains("10.00 AZN with code <strong>WEB25</strong>", order);
+        Assert.Contains("40.00 AZN", order);
+        Assert.Contains("30.00 AZN", order);
+
+        Dictionary<string, string> Purchase(string code) => new()
+        {
+            ["Purchase.TicketTypeId"] = $"{ev.TicketTypeId}", ["Purchase.Quantity"] = "2", ["Purchase.DiscountCode"] = code
+        };
+    }
+
+    [Fact]
     public async Task Every_layout_sets_the_theme_before_the_styles_and_has_the_theme_button()
     {
         var manager = await LoginAsync(await CreateUserAsync(RoleNames.Manager));
@@ -322,14 +396,20 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
     }
 
     /// <summary>Sends a form together with the antiforgery token of its page.</summary>
-    private static async Task<string> PostAsync(HttpClient client, string url, Dictionary<string, string> form)
+    private static Task<string> PostAsync(HttpClient client, string url, Dictionary<string, string> form) =>
+        PostAsync(client, url, url, form);
+
+    /// <summary>Sends a form of one page to another address.</summary>
+    private static async Task<string> PostAsync(
+        HttpClient client, string pageUrl, string url, Dictionary<string, string> form,
+        HttpStatusCode expected = HttpStatusCode.OK)
     {
-        var token = AntiforgeryToken().Match(await client.GetStringAsync(url)).Groups[1].Value;
+        var token = AntiforgeryToken().Match(await client.GetStringAsync(pageUrl)).Groups[1].Value;
         Assert.NotEmpty(token);
         form["__RequestVerificationToken"] = token;
 
         var response = await client.PostAsync(url, new FormUrlEncodedContent(form));
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(expected, response.StatusCode);
         return await response.Content.ReadAsStringAsync();
     }
 

@@ -21,15 +21,9 @@ public class SalesService(AppDbContext db) : ISalesService
                 e.StartDate,
                 e.Status,
                 TicketTypes = e.TicketTypes
+                    .AsQueryable()
                     .OrderBy(t => t.Price)
-                    .Select(t => new ManagerTicketTypeViewModel
-                    {
-                        Id = t.Id,
-                        Name = t.Name,
-                        Price = t.Price,
-                        Quantity = t.Quantity,
-                        SoldCount = t.SoldCount
-                    })
+                    .Select(TicketTypeProjections.WithSales)
                     .ToList()
             })
             .SingleOrDefaultAsync();

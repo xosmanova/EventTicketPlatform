@@ -1,6 +1,7 @@
 using EventTicket.Application.Dtos;
 using EventTicket.Application.Validators;
 using EventTicket.Application.ViewModels;
+using EventTicket.Domain.Enums;
 
 namespace EventTicket.Tests.Validators;
 
@@ -53,6 +54,26 @@ public class ValidatorTests
         var form = new VenueFormViewModel { Latitude = (decimal?)latitude, Longitude = (decimal?)longitude };
 
         Assert.Equal(valid, new VenueFormViewModelValidator().Validate(form).IsValid);
+    }
+
+    [Theory]
+    [InlineData("SUMMER-25", DiscountType.Percentage, 100, 1, true)]
+    [InlineData(" summer_25 ", DiscountType.FixedAmount, 500, 1, true)]
+    [InlineData("SUMMER 25", DiscountType.Percentage, 10, 1, false)]
+    [InlineData("YAZ\u0130", DiscountType.Percentage, 10, 1, false)]
+    [InlineData("SUMMER", DiscountType.Percentage, 100.01, 1, false)]
+    [InlineData("SUMMER", DiscountType.FixedAmount, 0.001, 1, false)]
+    [InlineData("SUMMER", DiscountType.Percentage, 10, 0, false)]
+    [InlineData("SUMMER", (DiscountType)9, 10, 1, false)]
+    public void Discount_codes_have_valid_values(string code, DiscountType type, double value, int days, bool valid)
+    {
+        var start = new DateTime(2030, 1, 1);
+        var form = new DiscountCodeFormViewModel
+        {
+            Code = code, Type = type, Value = (decimal)value, ValidFrom = start, ValidUntil = start.AddDays(days)
+        };
+
+        Assert.Equal(valid, new DiscountCodeFormViewModelValidator().Validate(form).IsValid);
     }
 
     [Fact]
