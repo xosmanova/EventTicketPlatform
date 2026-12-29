@@ -42,6 +42,19 @@ public class ValidatorTests
         Assert.Equal(valid, new TicketTypeFormViewModelValidator().Validate(form).IsValid);
     }
 
+    [Theory]
+    [InlineData(null, null, true)]
+    [InlineData(40.4, 49.8, true)]
+    [InlineData(0.0, 0.0, true)]
+    [InlineData(40.4, null, false)]
+    [InlineData(null, 49.8, false)]
+    public void A_venue_has_both_coordinates_or_none(double? latitude, double? longitude, bool valid)
+    {
+        var form = new VenueFormViewModel { Latitude = (decimal?)latitude, Longitude = (decimal?)longitude };
+
+        Assert.Equal(valid, new VenueFormViewModelValidator().Validate(form).IsValid);
+    }
+
     [Fact]
     public void Event_queries_have_length_limits()
     {

@@ -62,6 +62,10 @@ public class EventDetailsViewModel
     public required string VenueName { get; init; }
     public required string VenueCity { get; init; }
     public required string VenueAddress { get; init; }
+
+    /// <summary>Null, like the longitude, when the venue has no coordinates.</summary>
+    public decimal? VenueLatitude { get; init; }
+    public decimal? VenueLongitude { get; init; }
     public required IReadOnlyList<TicketTypeViewModel> TicketTypes { get; init; }
 
     /// <summary>False once the event has started.</summary>

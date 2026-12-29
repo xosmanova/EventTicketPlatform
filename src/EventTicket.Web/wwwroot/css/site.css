@@ -101,6 +101,12 @@ body {
   white-space: pre-line;
 }
 
+/* Isolated, because Leaflet uses high z-index values that would cover the menus. */
+.venue-map {
+  height: 20rem;
+  isolation: isolate;
+}
+
 .auth-card {
   max-width: 28rem;
 }

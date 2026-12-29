@@ -22,7 +22,7 @@
 ## Entities
 - AppUser : IdentityUser (FullName, CreatedAt)
 - Category (Id, Name)
-- Venue (Id, Name, City, Address, Capacity)
+- Venue (Id, Name, City, Address, Capacity, Latitude, Longitude; the coordinates are both set or both null)
 - Event (Id, Title, Description, ImageUrl, StartDate, EndDate, Status [Pending, Approved, Rejected, Cancelled], RejectionReason, CategoryId, VenueId, ManagerId, CreatedAt)
 - TicketType (Id, EventId, Name, Price, Quantity, SoldCount)
 - Order (Id, UserId, TotalPrice, Status [Pending, Paid, Cancelled, Refunded], CreatedAt)

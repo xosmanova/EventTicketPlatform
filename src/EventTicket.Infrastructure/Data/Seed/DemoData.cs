@@ -41,11 +41,12 @@ internal static class DemoData
         var exhibition = new Category { Name = "Exhibition" };
         var kids = new Category { Name = "Kids" };
 
-        var seasideArena = new Venue { Name = "Baku Seaside Arena", City = "Baku", Address = "Neftchilar Avenue 120", Capacity = 8000 };
-        var cityTheatre = new Venue { Name = "Icherisheher Drama Theatre", City = "Baku", Address = "Istiglaliyyat Street 18", Capacity = 600 };
-        var ganjaHall = new Venue { Name = "Ganja Concert Hall", City = "Ganja", Address = "Heydar Aliyev Avenue 45", Capacity = 1200 };
-        var sumgaitSports = new Venue { Name = "Sumgait Sports Palace", City = "Sumgait", Address = "Sulh Street 7", Capacity = 3000 };
-        var shekiCenter = new Venue { Name = "Sheki Cultural Center", City = "Sheki", Address = "M. F. Akhundzade Avenue 32", Capacity = 400 };
+        // The venues are made up, but the coordinates are real points on their streets (from OpenStreetMap).
+        var seasideArena = new Venue { Name = "Baku Seaside Arena", City = "Baku", Address = "Neftchilar Avenue 120", Capacity = 8000, Latitude = 40.371640m, Longitude = 49.850005m };
+        var cityTheatre = new Venue { Name = "Icherisheher Drama Theatre", City = "Baku", Address = "Istiglaliyyat Street 18", Capacity = 600, Latitude = 40.368441m, Longitude = 49.832779m };
+        var ganjaHall = new Venue { Name = "Ganja Concert Hall", City = "Ganja", Address = "Heydar Aliyev Avenue 45", Capacity = 1200, Latitude = 40.685655m, Longitude = 46.363495m };
+        var sumgaitSports = new Venue { Name = "Sumgait Sports Palace", City = "Sumgait", Address = "Sulh Street 7", Capacity = 3000, Latitude = 40.589854m, Longitude = 49.677094m };
+        var shekiCenter = new Venue { Name = "Sheki Cultural Center", City = "Sheki", Address = "M. F. Akhundzade Avenue 32", Capacity = 400, Latitude = 41.200392m, Longitude = 47.187187m };
 
         var (first, second) = (managers[0], managers[1]);
 

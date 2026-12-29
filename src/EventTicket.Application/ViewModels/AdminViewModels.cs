@@ -105,6 +105,12 @@ public class VenueFormViewModel
 
     [Required, Range(1, 1000000)]
     public int? Capacity { get; set; }
+
+    [Range(-90.0, 90.0)]
+    public decimal? Latitude { get; set; }
+
+    [Range(-180.0, 180.0)]
+    public decimal? Longitude { get; set; }
 }
 
 public class OrderFilterViewModel
