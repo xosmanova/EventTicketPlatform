@@ -69,6 +69,41 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
     }
 
     [Fact]
+    public async Task The_heart_button_saves_and_removes_a_favorite()
+    {
+        var ev = await CreateEventAsync();
+        var client = await LoginAsync(await CreateUserAsync());
+        var details = $"/Events/Details/{ev.Id}";
+        Assert.Contains("aria-pressed=\"false\"", await client.GetStringAsync(details));
+
+        Assert.Equal(HttpStatusCode.NoContent, (await SetFavoriteAsync(client, ev, true)).StatusCode);
+        Assert.Contains("aria-pressed=\"true\"", await client.GetStringAsync(details));
+        Assert.Contains(ev.Title, await client.GetStringAsync("/Favorites"));
+
+        Assert.Equal(HttpStatusCode.NoContent, (await SetFavoriteAsync(client, ev, false)).StatusCode);
+        Assert.Contains("aria-pressed=\"false\"", await client.GetStringAsync(details));
+        Assert.DoesNotContain(ev.Title, await client.GetStringAsync("/Favorites"));
+    }
+
+    [Fact]
+    public async Task Anonymous_visitors_are_asked_to_log_in_to_save_a_favorite()
+    {
+        var ev = await CreateEventAsync();
+        var client = App.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+
+        var page = await client.GetStringAsync($"/Events/Details/{ev.Id}");
+        Assert.Contains($"href=\"/Account/Login?returnUrl=%2FEvents%2FDetails%2F{ev.Id}\"", page);
+        Assert.DoesNotContain("data-favorite", page);
+
+        // The script relies on this answer when a login has expired.
+        var request = new HttpRequestMessage(HttpMethod.Post, $"/Favorites/Set/{ev.Id}");
+        request.Headers.Add("X-Requested-With", "XMLHttpRequest");
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.SendAsync(request)).StatusCode);
+
+        Assert.Contains("/Account/Login", (await client.GetAsync("/Favorites")).Headers.Location!.ToString());
+    }
+
+    [Fact]
     public async Task FluentValidation_errors_are_shown_next_to_the_field()
     {
         var client = App.CreateClient();
@@ -195,6 +230,16 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
         var client = App.CreateClient();
         await PostAsync(client, "/Account/Login", new() { ["Email"] = user.Email!, ["Password"] = password });
         return client;
+    }
+
+    private static async Task<HttpResponseMessage> SetFavoriteAsync(HttpClient client, TestEvent ev, bool isFavorite)
+    {
+        var page = await client.GetStringAsync($"/Events/Details/{ev.Id}");
+        return await client.PostAsync($"/Favorites/Set/{ev.Id}", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["isFavorite"] = $"{isFavorite}",
+            ["__RequestVerificationToken"] = AntiforgeryToken().Match(page).Groups[1].Value
+        }));
     }
 
     /// <summary>Sends a form together with the antiforgery token of its page.</summary>

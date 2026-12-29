@@ -174,6 +174,24 @@ namespace EventTicket.Infrastructure.Data.Migrations
                     b.ToTable("Events");
                 });
 
+            modelBuilder.Entity("EventTicket.Domain.Entities.Favorite", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "EventId");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("Favorites");
+                });
+
             modelBuilder.Entity("EventTicket.Domain.Entities.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -466,6 +484,25 @@ namespace EventTicket.Infrastructure.Data.Migrations
                     b.Navigation("Venue");
                 });
 
+            modelBuilder.Entity("EventTicket.Domain.Entities.Favorite", b =>
+                {
+                    b.HasOne("EventTicket.Domain.Entities.Event", "Event")
+                        .WithMany("Favorites")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EventTicket.Domain.Entities.AppUser", "User")
+                        .WithMany("Favorites")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("EventTicket.Domain.Entities.Order", b =>
                 {
                     b.HasOne("EventTicket.Domain.Entities.AppUser", "User")
@@ -560,6 +597,8 @@ namespace EventTicket.Infrastructure.Data.Migrations
 
             modelBuilder.Entity("EventTicket.Domain.Entities.AppUser", b =>
                 {
+                    b.Navigation("Favorites");
+
                     b.Navigation("ManagedEvents");
 
                     b.Navigation("Orders");
@@ -572,6 +611,8 @@ namespace EventTicket.Infrastructure.Data.Migrations
 
             modelBuilder.Entity("EventTicket.Domain.Entities.Event", b =>
                 {
+                    b.Navigation("Favorites");
+
                     b.Navigation("TicketTypes");
                 });
 

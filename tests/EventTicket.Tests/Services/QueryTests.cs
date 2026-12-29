@@ -17,13 +17,16 @@ public class QueryTests(TestApp app) : AppTest(app)
         var user = (await CreateUserAsync()).Id;
         var ev = await CreateEventAsync(managerId: manager);
         await BuyAsync(user, ev);
+        await Call((IFavoriteService s) => s.AddAsync(user, ev.Id));
 
         var before = await CountQueriesAsync(manager, user, ev.Id);
 
         for (var i = 0; i < 4; i++)
         {
             await BuyAsync(user, ev, 2);
-            await BuyAsync(user, await CreateEventAsync(managerId: manager));
+            var another = await CreateEventAsync(managerId: manager);
+            await BuyAsync(user, another);
+            await Call((IFavoriteService s) => s.AddAsync(user, another.Id));
         }
 
         Assert.Equal(before, await CountQueriesAsync(manager, user, ev.Id));
@@ -64,10 +67,11 @@ public class QueryTests(TestApp app) : AppTest(app)
 
         return new Dictionary<string, Func<Task>>
         {
-            ["home page"] = () => Get<IEventService>().GetUpcomingAsync(6),
-            ["event search"] = () => Get<IEventService>().SearchAsync(new EventFilterViewModel()),
+            ["home page"] = () => Get<IEventService>().GetUpcomingAsync(6, userId),
+            ["event search"] = () => Get<IEventService>().SearchAsync(new EventFilterViewModel(), userId),
             ["API event list"] = () => Get<IEventService>().GetPageAsync(new EventFilterViewModel(), 50),
-            ["event details"] = () => Get<IEventService>().GetDetailsAsync(eventId),
+            ["event details"] = () => Get<IEventService>().GetDetailsAsync(eventId, userId),
+            ["my favorites"] = () => Get<IFavoriteService>().GetFavoritesAsync(userId),
             ["my tickets"] = () => Get<ITicketService>().GetMyTicketsAsync(userId),
             ["profile"] = () => Get<IProfileService>().GetProfileAsync(userId),
             ["manager dashboard"] = () => Get<IManagerEventService>().GetDashboardAsync(managerId),

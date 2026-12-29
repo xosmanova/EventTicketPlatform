@@ -15,6 +15,7 @@ public class EventCardViewModel
     public DateTime StartDate { get; init; }
     public decimal? MinPrice { get; init; }
     public bool IsSoldOut { get; init; }
+    public bool IsFavorite { get; init; }
 }
 
 public class EventFilterViewModel
@@ -65,6 +66,8 @@ public class EventDetailsViewModel
 
     /// <summary>False once the event has started.</summary>
     public bool IsOnSale { get; init; }
+
+    public bool IsFavorite { get; init; }
 
     public bool IsSoldOut => TicketTypes.All(t => t.Remaining <= 0);
 

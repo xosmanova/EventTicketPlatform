@@ -54,9 +54,9 @@ public class ErrorHandlingTests(TestApp app) : AppTest(app)
 
     private class FailingEventService : IEventService
     {
-        public Task<IReadOnlyList<EventCardViewModel>> GetUpcomingAsync(int count) => throw new InvalidOperationException(Secret);
-        public Task<EventListViewModel> SearchAsync(EventFilterViewModel filter) => throw new InvalidOperationException(Secret);
-        public Task<PagedResult<EventCardViewModel>> GetPageAsync(EventFilterViewModel filter, int pageSize) => throw new InvalidOperationException(Secret);
-        public Task<EventDetailsViewModel?> GetDetailsAsync(int id) => throw new InvalidOperationException(Secret);
+        public Task<IReadOnlyList<EventCardViewModel>> GetUpcomingAsync(int count, string? userId = null) => throw new InvalidOperationException(Secret);
+        public Task<EventListViewModel> SearchAsync(EventFilterViewModel filter, string? userId = null) => throw new InvalidOperationException(Secret);
+        public Task<PagedResult<EventCardViewModel>> GetPageAsync(EventFilterViewModel filter, int pageSize, string? userId = null) => throw new InvalidOperationException(Secret);
+        public Task<EventDetailsViewModel?> GetDetailsAsync(int id, string? userId = null) => throw new InvalidOperationException(Secret);
     }
 }

@@ -5,6 +5,7 @@ using EventTicket.Application.Dtos;
 using EventTicket.Application.Interfaces;
 using EventTicket.Domain.Constants;
 using EventTicket.Domain.Entities;
+using EventTicket.Domain.Enums;
 using EventTicket.Tests.Setup;
 using Microsoft.AspNetCore.Mvc;
 
@@ -42,6 +43,9 @@ public class ApiTests(TestApp app) : AppTest(app)
     [InlineData("GET", "/api/tickets/my")]
     [InlineData("POST", "/api/orders")]
     [InlineData("POST", "/api/checkin")]
+    [InlineData("GET", "/api/favorites")]
+    [InlineData("POST", "/api/favorites")]
+    [InlineData("DELETE", "/api/favorites/1")]
     public async Task Protected_endpoints_give_401_without_a_token(string method, string url)
     {
         var request = new HttpRequestMessage(new HttpMethod(method), url);
@@ -64,6 +68,41 @@ public class ApiTests(TestApp app) : AppTest(app)
         var response = await client.PostAsJsonAsync("/api/checkin", new { code = order!.TicketCodes[0] });
 
         await AssertProblemAsync(HttpStatusCode.Forbidden, response);
+    }
+
+    [Fact]
+    public async Task Favorites_can_be_added_listed_and_removed()
+    {
+        var ev = await CreateEventAsync();
+        var client = await CreateClientAsync(await CreateUserAsync());
+
+        // Repeating a request gives the same answer.
+        for (var i = 0; i < 2; i++)
+        {
+            Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsJsonAsync("/api/favorites", new { eventId = ev.Id })).StatusCode);
+        }
+
+        var favorites = await client.GetFromJsonAsync<FavoritesDto>("/api/favorites");
+        Assert.Equal(ev.Id, Assert.Single(favorites!.Upcoming).Id);
+        Assert.Empty(favorites.Past);
+
+        for (var i = 0; i < 2; i++)
+        {
+            Assert.Equal(HttpStatusCode.NoContent, (await client.DeleteAsync($"/api/favorites/{ev.Id}")).StatusCode);
+        }
+
+        Assert.Empty((await client.GetFromJsonAsync<FavoritesDto>("/api/favorites"))!.Upcoming);
+    }
+
+    [Fact]
+    public async Task Adding_a_favorite_needs_a_public_event()
+    {
+        var pending = await CreateEventAsync(status: EventStatus.Pending);
+        var client = await CreateClientAsync(await CreateUserAsync());
+
+        await AssertProblemAsync(HttpStatusCode.NotFound, await client.PostAsJsonAsync("/api/favorites", new { eventId = pending.Id }));
+        await AssertProblemAsync(HttpStatusCode.NotFound, await client.PostAsJsonAsync("/api/favorites", new { eventId = int.MaxValue }));
+        await AssertProblemAsync(HttpStatusCode.BadRequest, await client.PostAsJsonAsync("/api/favorites", new { }));
     }
 
     [Fact]
