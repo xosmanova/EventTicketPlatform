@@ -47,6 +47,14 @@ dotnet ef database drop --project src/EventTicket.Infrastructure --startup-proje
 
 The `dotnet ef` commands need the EF Core tool: `dotnet tool install --global dotnet-ef --version 10.0.16`.
 
+## Public address
+
+Links that are used outside the website (shared links, their preview images and calendar files) start with the `App:BaseUrl` setting. In Development it is `http://localhost:5227`. Everywhere else it is required, for example as an environment variable:
+
+```
+App__BaseUrl=https://example.com
+```
+
 ## API
 
 The REST API is under `/api`. In Development its documentation is at `/scalar`, and the OpenAPI document at `/openapi/v1.json`.

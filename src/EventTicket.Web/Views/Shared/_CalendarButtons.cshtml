@@ -1,6 +1,7 @@
 @model CalendarEventViewModel
+@inject AppUrls AppUrls
 @{
-    var eventUrl = Url.Action("Details", "Events", new { area = "", id = Model.EventId }, Context.Request.Scheme)!;
+    var eventUrl = AppUrls.ToAbsolute(Url.Action("Details", "Events", new { area = "", id = Model.EventId })!);
 }
 
 <div class="d-flex flex-wrap gap-2">

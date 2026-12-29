@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace EventTicket.Web.Controllers;
 
 public class EventsController(
-    IEventService eventService, IOrderService orderService, ICalendarService calendarService) : Controller
+    IEventService eventService, IOrderService orderService, ICalendarService calendarService, AppUrls appUrls) : Controller
 {
     /// <summary>Null for anonymous visitors.</summary>
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -60,7 +60,7 @@ public class EventsController(
     [HttpGet]
     public async Task<IActionResult> Calendar(int id)
     {
-        var eventUrl = Url.Action(nameof(Details), "Events", new { id }, Request.Scheme)!;
+        var eventUrl = appUrls.ToAbsolute(Url.Action(nameof(Details), new { id })!);
         var ics = await calendarService.GetIcsAsync(id, User.FindFirstValue(ClaimTypes.NameIdentifier), eventUrl);
         return ics is null
             ? NotFound()

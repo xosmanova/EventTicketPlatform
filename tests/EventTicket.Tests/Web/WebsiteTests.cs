@@ -76,7 +76,7 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
         Assert.Equal("text/calendar", response.Content.Headers.ContentType!.MediaType);
         Assert.Equal("attachment", response.Content.Headers.ContentDisposition!.DispositionType);
         Assert.Equal($"event-{ev.Id}.ics", response.Content.Headers.ContentDisposition.FileName);
-        Assert.Contains($"URL:http://localhost/Events/Details/{ev.Id}\r\n", await response.Content.ReadAsStringAsync());
+        Assert.Contains($"URL:{TestApp.BaseUrl}/Events/Details/{ev.Id}\r\n", await response.Content.ReadAsStringAsync());
     }
 
     [Fact]

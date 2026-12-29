@@ -23,6 +23,8 @@ public class TestApp : WebApplicationFactory<Program>, IAsyncLifetime
 
     private readonly string _connectionString = GetConnectionString();
 
+    public const string BaseUrl = "https://tickets.example.com";
+
     public QueryCounter Queries { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -30,6 +32,7 @@ public class TestApp : WebApplicationFactory<Program>, IAsyncLifetime
         // Not Development, so there is no demo data and errors are handled as in production.
         builder.UseEnvironment("Testing");
         builder.UseSetting("ConnectionStrings:DefaultConnection", _connectionString);
+        builder.UseSetting("App:BaseUrl", BaseUrl);
         builder.UseSetting("Jwt:Key", $"{Guid.NewGuid()}{Guid.NewGuid()}");
         builder.UseSetting("Serilog:MinimumLevel:Default", "Fatal");
         builder.UseSetting(

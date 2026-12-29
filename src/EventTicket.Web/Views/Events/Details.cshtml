@@ -1,4 +1,5 @@
 @model EventDetailsViewModel
+@inject AppUrls AppUrls
 @{
     ViewData["Title"] = Model.Title;
     var isLoggedIn = User.Identity?.IsAuthenticated == true;
@@ -6,6 +7,18 @@
     var location = CalendarEventViewModel.FormatLocation(Model.VenueName, Model.VenueAddress, Model.VenueCity);
     var hasMap = Model.VenueLatitude.HasValue && Model.VenueLongitude.HasValue;
     var sameDay = Model.StartDate.Date == Model.EndDate.Date;
+
+    // This page only opens for approved events, so only those can be shared.
+    var share = new ShareViewModel(
+        Model.Title,
+        TextSummary.Shorten(Model.Description, 200),
+        AppUrls.ToAbsolute(Url.Action("Details", "Events", new { id = Model.Id })!),
+        string.IsNullOrEmpty(Model.ImageUrl) ? null : AppUrls.ToAbsolute(Model.ImageUrl));
+}
+
+@section Head {
+    <partial name="_ShareMetaTags" model="share" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
 }
 
 <div class="row g-4">
@@ -37,6 +50,8 @@
         </dl>
 
         <partial name="_CalendarButtons" model="new CalendarEventViewModel(Model.Id, Model.Title, Model.StartDate, Model.EndDate, location)" />
+
+        <partial name="_ShareButtons" model="share" />
 
         @if (hasMap)
         {
@@ -103,6 +118,7 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/share.js" asp-append-version="true"></script>
     @if (hasMap)
     {
         <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
