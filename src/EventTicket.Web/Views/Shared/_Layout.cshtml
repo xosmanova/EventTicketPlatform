@@ -3,6 +3,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @* Not deferred and before the styles, so the page is never painted in the wrong theme. *@
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     <title>@ViewData["Title"] - EventTicket</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
@@ -11,9 +13,12 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-md bg-white border-bottom">
+        <nav class="navbar navbar-expand-md bg-body border-bottom">
             <div class="container">
                 <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">Event<span class="text-primary">Ticket</span></a>
+                <div class="ms-auto ms-md-2 me-2 me-md-0 order-md-last">
+                    <partial name="_ThemeToggle" />
+                </div>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -47,7 +52,7 @@
         @RenderBody()
     </main>
 
-    <footer class="bg-white border-top py-4 mt-4">
+    <footer class="bg-body border-top py-4 mt-4">
         <div class="container d-flex flex-wrap justify-content-between gap-2 text-secondary small">
             <span>&copy; @DateTime.UtcNow.Year EventTicket. Events across Azerbaijan.</span>
             <a class="link-secondary" asp-area="" asp-controller="Events" asp-action="Index">Browse events</a>
