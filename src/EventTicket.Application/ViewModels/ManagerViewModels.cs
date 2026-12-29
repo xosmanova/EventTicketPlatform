@@ -90,7 +90,9 @@ public class ManagerTicketTypeViewModel
     public decimal Price { get; init; }
     public int Quantity { get; init; }
     public int SoldCount { get; init; }
-    public decimal Revenue => Price * SoldCount;
+
+    /// <summary>What buyers paid for the sold tickets, after discounts.</summary>
+    public decimal Revenue { get; init; }
 }
 
 public class EventTicketTypesViewModel

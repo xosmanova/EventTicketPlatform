@@ -23,6 +23,13 @@ internal static class OrderRefunds
                 t => t.SoldCount,
                 t => t.SoldCount - t.Tickets.Count(k => paidOrderIds.Contains(k.OrderId))));
 
+        // Gives the uses back. UsedCount only includes paid orders, so this must run first too.
+        await db.DiscountCodes
+            .Where(d => d.Orders.Any(o => paidOrderIds.Contains(o.Id)))
+            .ExecuteUpdateAsync(s => s.SetProperty(
+                d => d.UsedCount,
+                d => d.UsedCount - d.Orders.Count(o => paidOrderIds.Contains(o.Id))));
+
         return await orders
             .Where(o => o.Status == OrderStatus.Paid)
             .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, OrderStatus.Refunded));

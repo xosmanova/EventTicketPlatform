@@ -51,15 +51,9 @@ public class AdminEventService(AppDbContext db, TimeProvider timeProvider) : IAd
                 RejectionReason = e.RejectionReason,
                 CanCancel = e.Status != EventStatus.Cancelled && e.EndDate > now,
                 TicketTypes = e.TicketTypes
+                    .AsQueryable()
                     .OrderBy(t => t.Price)
-                    .Select(t => new ManagerTicketTypeViewModel
-                    {
-                        Id = t.Id,
-                        Name = t.Name,
-                        Price = t.Price,
-                        Quantity = t.Quantity,
-                        SoldCount = t.SoldCount
-                    })
+                    .Select(TicketTypeProjections.WithSales)
                     .ToList()
             })
             .SingleOrDefaultAsync();

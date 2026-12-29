@@ -73,15 +73,38 @@ public abstract class AppTest(TestApp app)
     }
 
     protected Task<Application.Common.OperationResult<OrderConfirmationDto>> TryBuyAsync(
-        string userId, TestEvent ev, int quantity = 1) =>
-        Call((IOrderService orders) => orders.BuyTicketsAsync(userId, ev.Id, ev.TicketTypeId, quantity));
+        string userId, TestEvent ev, int quantity = 1, string? code = null) =>
+        Call((IOrderService orders) => orders.BuyTicketsAsync(userId, ev.Id, ev.TicketTypeId, quantity, code));
 
-    protected async Task<OrderConfirmationDto> BuyAsync(string userId, TestEvent ev, int quantity = 1)
+    protected async Task<OrderConfirmationDto> BuyAsync(string userId, TestEvent ev, int quantity = 1, string? code = null)
     {
-        var result = await TryBuyAsync(userId, ev, quantity);
+        var result = await TryBuyAsync(userId, ev, quantity, code);
         Assert.True(result.Succeeded, string.Join(" ", result.Errors));
         return result.Value!;
     }
+
+    /// <summary>Adds a discount code to the event. By default it gives 25% off, works now and has 100 uses.</summary>
+    protected Task<int> CreateCodeAsync(TestEvent ev, string code = "SAVE", Action<DiscountCode>? change = null) =>
+        Db(async db =>
+        {
+            var discountCode = new DiscountCode
+            {
+                EventId = ev.Id,
+                Code = code,
+                Type = DiscountType.Percentage,
+                Value = 25,
+                MaxUses = 100,
+                ValidFrom = DateTime.UtcNow.AddDays(-1),
+                ValidUntil = DateTime.UtcNow.AddDays(1)
+            };
+            change?.Invoke(discountCode);
+            db.DiscountCodes.Add(discountCode);
+            await db.SaveChangesAsync();
+            return discountCode.Id;
+        });
+
+    protected Task<int> UsedCountAsync(int discountCodeId) =>
+        Db(db => db.DiscountCodes.Where(d => d.Id == discountCodeId).Select(d => d.UsedCount).SingleAsync());
 
     protected Task<int> SoldCountAsync(TestEvent ev) =>
         Db(db => db.TicketTypes.Where(t => t.EventId == ev.Id).SumAsync(t => t.SoldCount));

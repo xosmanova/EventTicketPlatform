@@ -22,6 +22,11 @@ public class ManagerOwnershipTests(TestApp app) : AppTest(app)
         Assert.Null(await Call((IManagerTicketTypeService s) => s.GetForEditAsync(other, ev.TicketTypeId)));
         Assert.Null(await Call((ISalesService s) => s.GetEventSalesAsync(other, ev.Id, 1)));
 
+        var codeId = await CreateCodeAsync(ev);
+        Assert.Null(await Call((IDiscountCodeService s) => s.GetForEventAsync(other, ev.Id)));
+        Assert.Null(await Call((IDiscountCodeService s) => s.GetNewAsync(other, ev.Id)));
+        Assert.Null(await Call((IDiscountCodeService s) => s.GetForEditAsync(other, codeId)));
+
         Assert.Single(await Call((IManagerEventService s) => s.GetEventsAsync(ev.ManagerId)));
     }
 
@@ -39,6 +44,13 @@ public class ManagerOwnershipTests(TestApp app) : AppTest(app)
         Assert.True((await Call((IManagerTicketTypeService s) => s.CreateAsync(other, ev.Id, type))).IsNotFound);
         Assert.True((await Call((IManagerTicketTypeService s) => s.UpdateAsync(other, ev.TicketTypeId, type))).IsNotFound);
         Assert.True((await Call((IManagerTicketTypeService s) => s.DeleteAsync(other, ev.TicketTypeId))).IsNotFound);
+
+        var codeId = await CreateCodeAsync(ev);
+        var code = (await Call((IDiscountCodeService s) => s.GetForEditAsync(ev.ManagerId, codeId)))!.Form;
+        Assert.True((await Call((IDiscountCodeService s) => s.CreateAsync(other, ev.Id, code))).IsNotFound);
+        Assert.True((await Call((IDiscountCodeService s) => s.UpdateAsync(other, codeId, code))).IsNotFound);
+        Assert.True((await Call((IDiscountCodeService s) => s.SetActiveAsync(other, codeId, false))).IsNotFound);
+        Assert.True(await Db(db => db.DiscountCodes.Where(d => d.Id == codeId).Select(d => d.IsActive).SingleAsync()));
 
         var stored = await Db(db => db.Events.AsNoTracking().Include(e => e.TicketTypes).SingleAsync(e => e.Id == ev.Id));
         Assert.Equal(ev.Title, stored.Title);

@@ -1,0 +1,8 @@
+@model IReadOnlyList<OrderDiscountViewModel>
+@foreach (var order in Model)
+{
+    <div class="small">
+        Order #@order.OrderId: code <strong>@order.Code</strong> saved @order.Discount.ToString("N2") AZN,
+        @order.Paid.ToString("N2") AZN paid
+    </div>
+}

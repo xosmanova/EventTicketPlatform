@@ -11,6 +11,9 @@ public class TicketConfiguration : IEntityTypeConfiguration<Ticket>
         builder.Property(t => t.Code).IsRequired().HasMaxLength(64);
         builder.HasIndex(t => t.Code).IsUnique();
 
+        builder.Property(t => t.UnitPrice).HasPrecision(18, 2);
+        builder.Property(t => t.DiscountAmount).HasPrecision(18, 2);
+
         builder.HasOne(t => t.Order)
             .WithMany(o => o.Tickets)
             .HasForeignKey(t => t.OrderId)

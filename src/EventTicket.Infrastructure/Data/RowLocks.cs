@@ -4,7 +4,7 @@ namespace EventTicket.Infrastructure.Data;
 
 /// <summary>
 /// Locks that make related changes wait for each other until the current transaction ends.
-/// Buying, refunding, cancelling and changing ticket types all lock the event first. A venue lock
+/// Buying, refunding, cancelling and changing ticket types or discount codes all lock the event first. A venue lock
 /// is only taken after the event lock, so two transactions can never wait for each other.
 /// </summary>
 internal static class RowLocks

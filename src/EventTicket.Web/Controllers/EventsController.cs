@@ -33,7 +33,8 @@ public class EventsController(
     {
         if (ModelState.IsValid)
         {
-            var result = await orderService.BuyTicketsAsync(CurrentUserId!, id, purchase.TicketTypeId!.Value, purchase.Quantity);
+            var result = await orderService.BuyTicketsAsync(
+                CurrentUserId!, id, purchase.TicketTypeId!.Value, purchase.Quantity, purchase.DiscountCode);
             if (result.Succeeded)
             {
                 TempData["Success"] = "Your purchase is complete. Your tickets are below.";
@@ -54,6 +55,22 @@ public class EventsController(
 
         model.Purchase = purchase;
         return View(model);
+    }
+
+    /// <summary>Called by discount.js to show the price before buying. Takes the same form fields as the purchase.</summary>
+    [HttpPost]
+    [Authorize]
+    public async Task<IActionResult> Price(int id, [Bind(Prefix = "Purchase")] BuyTicketsViewModel purchase)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(new { error = ModelState.Values.SelectMany(v => v.Errors).First().ErrorMessage });
+        }
+
+        var result = await orderService.GetPriceAsync(
+            id, purchase.TicketTypeId!.Value, purchase.Quantity, purchase.DiscountCode);
+
+        return result.Succeeded ? Ok(result.Value) : BadRequest(new { error = result.Errors[0] });
     }
 
     /// <summary>Downloads the event as a calendar file.</summary>

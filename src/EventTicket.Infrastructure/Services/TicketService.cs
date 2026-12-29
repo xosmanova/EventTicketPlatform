@@ -23,7 +23,10 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
                 t.IsCheckedIn,
                 IsRefunded = t.Order.Status == OrderStatus.Refunded,
                 TicketTypeName = t.TicketType.Name,
-                t.TicketType.Price,
+                t.OrderId,
+                t.UnitPrice,
+                t.DiscountAmount,
+                DiscountCode = (string?)t.Order.DiscountCode!.Code,
                 t.TicketType.EventId,
                 t.TicketType.Event.Title,
                 t.TicketType.Event.StartDate,
@@ -55,10 +58,12 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
                     {
                         Code = t.Code,
                         TicketTypeName = t.TicketTypeName,
-                        Price = t.Price,
+                        UnitPrice = t.UnitPrice,
+                        DiscountAmount = t.DiscountAmount,
                         IsCheckedIn = t.IsCheckedIn,
                         QrCodeDataUri = qrCodeService.GenerateDataUri(t.Code)
-                    }).ToList()
+                    }).ToList(),
+                    Discounts = GetDiscounts(group.Select(t => (t.OrderId, t.DiscountCode, t.UnitPrice, t.DiscountAmount)))
                 };
             })
             .ToList();
@@ -77,9 +82,10 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
                     City = ev.City,
                     IsEventCancelled = ev.IsEventCancelled,
                     Lines = group
-                        .GroupBy(t => new { t.TicketTypeName, t.Price, t.IsRefunded })
-                        .Select(g => new InvalidTicketLine(g.Key.TicketTypeName, g.Key.Price, g.Count(), g.Key.IsRefunded))
-                        .ToList()
+                        .GroupBy(t => new { t.TicketTypeName, PaidPrice = t.UnitPrice - t.DiscountAmount, t.IsRefunded })
+                        .Select(g => new InvalidTicketLine(g.Key.TicketTypeName, g.Key.PaidPrice, g.Count(), g.Key.IsRefunded))
+                        .ToList(),
+                    Discounts = GetDiscounts(group.Select(t => (t.OrderId, t.DiscountCode, t.UnitPrice, t.DiscountAmount)))
                 };
             });
 
@@ -93,4 +99,14 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
             InvalidTickets = invalidEvents.OrderByDescending(e => e.StartDate).ToList()
         };
     }
+
+    /// <summary>One line for every order that was bought with a discount code.</summary>
+    private static List<OrderDiscountViewModel> GetDiscounts(
+        IEnumerable<(int OrderId, string? Code, decimal UnitPrice, decimal Discount)> tickets) =>
+        tickets
+            .Where(t => t.Code is not null)
+            .GroupBy(t => (t.OrderId, t.Code))
+            .Select(order => new OrderDiscountViewModel(
+                order.Key.OrderId, order.Key.Code!, order.Sum(t => t.Discount), order.Sum(t => t.UnitPrice - t.Discount)))
+            .ToList();
 }

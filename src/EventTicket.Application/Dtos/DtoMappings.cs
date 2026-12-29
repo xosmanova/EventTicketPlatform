@@ -36,10 +36,10 @@ public static class DtoMappings
     public static MyTicketsDto ToDto(this MyTicketsViewModel tickets) => new(
         tickets.ValidTickets.Select(e => new EventTicketsDto(
             e.EventId, e.Title, BakuTime.WithOffset(e.StartDate), e.VenueName, e.City, e.IsPast,
-            e.Tickets.Select(t => new TicketDto(t.Code, t.TicketTypeName, t.Price, t.IsCheckedIn)).ToList())).ToList(),
+            e.Tickets.Select(t => new TicketDto(t.Code, t.TicketTypeName, t.PaidPrice, t.DiscountAmount, t.IsCheckedIn)).ToList())).ToList(),
         tickets.InvalidTickets.Select(e => new InvalidEventTicketsDto(
             e.Title, BakuTime.WithOffset(e.StartDate), e.VenueName, e.City, e.IsEventCancelled,
-            e.Lines.Select(l => new InvalidTicketsDto(l.TicketTypeName, l.Price, l.Count, l.IsRefunded)).ToList())).ToList());
+            e.Lines.Select(l => new InvalidTicketsDto(l.TicketTypeName, l.PaidPrice, l.Count, l.IsRefunded)).ToList())).ToList());
 
     /// <summary>Returns null when the result has no ticket details, because the ticket is not the manager's.</summary>
     public static CheckedInTicketDto? ToDto(this CheckInResultViewModel result) =>

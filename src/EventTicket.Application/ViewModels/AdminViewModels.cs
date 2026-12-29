@@ -144,7 +144,12 @@ public class AdminOrderDetailsViewModel
     public decimal TotalPrice { get; init; }
     public OrderStatus Status { get; init; }
     public DateTime CreatedAt { get; init; }
+
+    /// <summary>Null when the order was bought without a discount code.</summary>
+    public string? DiscountCode { get; init; }
+
     public required IReadOnlyList<AdminOrderTicketViewModel> Tickets { get; init; }
+    public decimal Discount => Tickets.Sum(t => t.DiscountAmount);
 }
 
 public class AdminOrderTicketViewModel
@@ -152,7 +157,9 @@ public class AdminOrderTicketViewModel
     public int EventId { get; init; }
     public required string EventTitle { get; init; }
     public required string TicketTypeName { get; init; }
-    public decimal Price { get; init; }
+    public decimal UnitPrice { get; init; }
+    public decimal DiscountAmount { get; init; }
+    public decimal PaidPrice => UnitPrice - DiscountAmount;
     public required string Code { get; init; }
     public DateTime? CheckedInAt { get; init; }
 }

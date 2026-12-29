@@ -181,6 +181,7 @@ internal static class DemoData
                     order.Tickets.Add(new Ticket
                     {
                         TicketType = ticketType,
+                        UnitPrice = ticketType.Price,
                         Code = Guid.NewGuid().ToString("N"),
                         IsCheckedIn = checkedIn,
                         CheckedInAt = checkedIn ? ev.StartDate.AddMinutes(-20) : null

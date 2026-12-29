@@ -23,7 +23,9 @@ public class AdminDashboardService(AppDbContext db, TimeProvider timeProvider) :
             UserCount = await db.Users.CountAsync(),
             // SoldCount only counts tickets of paid orders.
             TicketsSold = await db.TicketTypes.SumAsync(t => t.SoldCount),
-            Revenue = await db.TicketTypes.SumAsync(t => t.SoldCount * t.Price),
+            Revenue = await db.Tickets
+                .Where(t => t.Order.Status == OrderStatus.Paid)
+                .SumAsync(t => t.UnitPrice - t.DiscountAmount),
             EventsByStatus = Enum.GetValues<EventStatus>()
                 .Select(status => new EventStatusCount(status, statusCounts.GetValueOrDefault(status)))
                 .ToList(),
