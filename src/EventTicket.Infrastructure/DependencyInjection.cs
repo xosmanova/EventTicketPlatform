@@ -36,6 +36,7 @@ public static class DependencyInjection
         services.AddScoped<IAccountService, AccountService>();
         services.AddScoped<IApiAuthService, ApiAuthService>();
         services.AddScoped<IEventService, EventService>();
+        services.AddScoped<ICalendarService, CalendarService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<ITicketService, TicketService>();
 

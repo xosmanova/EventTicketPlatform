@@ -27,6 +27,10 @@
             }
         </div>
         <div class="card-body">
+            <div class="mb-3">
+                <partial name="_CalendarButtons" model="new CalendarEventViewModel(item.EventId, item.Title, item.StartDate, item.EndDate,
+                    CalendarEventViewModel.FormatLocation(item.VenueName, item.Address, item.City))" />
+            </div>
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
                 @foreach (var ticket in item.Tickets)
                 {

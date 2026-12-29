@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using System.Text;
 using EventTicket.Application.Interfaces;
 using EventTicket.Application.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -6,7 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EventTicket.Web.Controllers;
 
-public class EventsController(IEventService eventService, IOrderService orderService) : Controller
+public class EventsController(
+    IEventService eventService, IOrderService orderService, ICalendarService calendarService) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(EventFilterViewModel filter)
@@ -50,5 +52,16 @@ public class EventsController(IEventService eventService, IOrderService orderSer
 
         model.Purchase = purchase;
         return View(model);
+    }
+
+    /// <summary>Downloads the event as a calendar file.</summary>
+    [HttpGet]
+    public async Task<IActionResult> Calendar(int id)
+    {
+        var eventUrl = Url.Action(nameof(Details), "Events", new { id }, Request.Scheme)!;
+        var ics = await calendarService.GetIcsAsync(id, User.FindFirstValue(ClaimTypes.NameIdentifier), eventUrl);
+        return ics is null
+            ? NotFound()
+            : File(Encoding.UTF8.GetBytes(ics), "text/calendar; charset=utf-8", $"event-{id}.ics");
     }
 }
