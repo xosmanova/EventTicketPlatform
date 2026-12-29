@@ -34,7 +34,9 @@ public class VenueService(AppDbContext db, TimeProvider timeProvider) : IVenueSe
                 Name = v.Name,
                 City = v.City,
                 Address = v.Address,
-                Capacity = v.Capacity
+                Capacity = v.Capacity,
+                Latitude = v.Latitude,
+                Longitude = v.Longitude
             })
             .SingleOrDefaultAsync();
 
@@ -132,5 +134,7 @@ public class VenueService(AppDbContext db, TimeProvider timeProvider) : IVenueSe
         venue.City = form.City.Trim();
         venue.Address = form.Address.Trim();
         venue.Capacity = form.Capacity!.Value;
+        venue.Latitude = form.Latitude;
+        venue.Longitude = form.Longitude;
     }
 }

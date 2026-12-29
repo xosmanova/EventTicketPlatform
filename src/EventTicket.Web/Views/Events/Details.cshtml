@@ -3,6 +3,8 @@
     ViewData["Title"] = Model.Title;
     var isLoggedIn = User.Identity?.IsAuthenticated == true;
     var canBuy = Model.IsOnSale && !Model.IsSoldOut;
+    var location = CalendarEventViewModel.FormatLocation(Model.VenueName, Model.VenueAddress, Model.VenueCity);
+    var hasMap = Model.VenueLatitude.HasValue && Model.VenueLongitude.HasValue;
     var sameDay = Model.StartDate.Date == Model.EndDate.Date;
 }
 
@@ -28,12 +30,19 @@
             <dt class="col-sm-3">Venue</dt>
             <dd class="col-sm-9">
                 @Model.VenueName<br />
-                <span class="text-secondary">@Model.VenueAddress, @Model.VenueCity</span>
+                <span class="text-secondary">@Model.VenueAddress, @Model.VenueCity</span><br />
+                <a href="@GoogleMaps.DirectionsUrl(Model.VenueLatitude, Model.VenueLongitude, location)" target="_blank" rel="noopener"
+                   aria-label="Get directions to @Model.VenueName in Google Maps (opens in a new tab)">Get directions</a>
             </dd>
         </dl>
 
-        <partial name="_CalendarButtons" model="new CalendarEventViewModel(Model.Id, Model.Title, Model.StartDate, Model.EndDate,
-            CalendarEventViewModel.FormatLocation(Model.VenueName, Model.VenueAddress, Model.VenueCity))" />
+        <partial name="_CalendarButtons" model="new CalendarEventViewModel(Model.Id, Model.Title, Model.StartDate, Model.EndDate, location)" />
+
+        @if (hasMap)
+        {
+            <div id="venue-map" class="venue-map rounded-3 border mt-4" role="region" aria-label="Map of @Model.VenueName"
+                 data-latitude="@Model.VenueLatitude" data-longitude="@Model.VenueLongitude" data-name="@Model.VenueName"></div>
+        }
     </div>
 
     <div class="col-lg-5">
@@ -94,4 +103,10 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    @if (hasMap)
+    {
+        <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+        <script src="~/lib/leaflet/leaflet.js"></script>
+        <script src="~/js/venue-map.js" asp-append-version="true"></script>
+    }
 }

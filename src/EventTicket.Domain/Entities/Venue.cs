@@ -8,5 +8,9 @@ public class Venue
     public string Address { get; set; } = string.Empty;
     public int Capacity { get; set; }
 
+    /// <summary>In degrees. The latitude and longitude are either both set or both null.</summary>
+    public decimal? Latitude { get; set; }
+    public decimal? Longitude { get; set; }
+
     public ICollection<Event> Events { get; set; } = new List<Event>();
 }

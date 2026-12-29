@@ -91,6 +91,8 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
                 VenueName = e.Venue.Name,
                 VenueCity = e.Venue.City,
                 VenueAddress = e.Venue.Address,
+                VenueLatitude = e.Venue.Latitude,
+                VenueLongitude = e.Venue.Longitude,
                 IsOnSale = e.StartDate > now,
                 IsFavorite = userId != null && e.Favorites.Any(f => f.UserId == userId),
                 TicketTypes = e.TicketTypes

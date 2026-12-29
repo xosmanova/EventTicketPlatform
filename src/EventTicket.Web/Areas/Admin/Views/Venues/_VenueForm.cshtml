@@ -23,6 +23,20 @@
             <input asp-for="Capacity" type="number" min="1" class="form-control" />
             <span asp-validation-for="Capacity" class="text-danger small"></span>
         </div>
+        @* Without a format, decimals are shown with only 2 digits, which would move the venue. *@
+        <div class="col-md-6">
+            <label asp-for="Latitude" class="form-label"></label>
+            <input asp-for="Latitude" asp-format="{0:0.######}" type="number" step="any" class="form-control" aria-describedby="coordinatesHelp" />
+            <span asp-validation-for="Latitude" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Longitude" class="form-label"></label>
+            <input asp-for="Longitude" asp-format="{0:0.######}" type="number" step="any" class="form-control" aria-describedby="coordinatesHelp" />
+            <span asp-validation-for="Longitude" class="text-danger small"></span>
+        </div>
+        <div class="col-12 mt-1">
+            <div id="coordinatesHelp" class="form-text">Optional. Shows a map on the event page, for example 40.368441 and 49.832779.</div>
+        </div>
     </div>
     <div class="d-flex gap-2">
         <button type="submit" class="btn btn-primary">Save</button>

@@ -155,6 +155,44 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
     }
 
     [Fact]
+    public async Task Admins_set_the_coordinates_that_the_event_page_shows_on_a_map()
+    {
+        var ev = await CreateEventAsync();
+        var admin = await LoginAsync(await CreateUserAsync(RoleNames.Admin));
+        var editUrl = $"/Admin/Venues/Edit/{ev.VenueId}";
+
+        var withoutMap = await GetEventPageAsync();
+        Assert.DoesNotContain("venue-map", withoutMap);
+        Assert.DoesNotContain("leaflet", withoutMap);
+        Assert.Contains("https://www.google.com/maps/dir/?api=1&amp;destination=Venue%20", withoutMap);
+
+        Assert.Contains("The venue was saved.", await SaveAsync("40.368441", "49.832779"));
+        var withMap = await GetEventPageAsync();
+        Assert.Contains("data-latitude=\"40.368441\" data-longitude=\"49.832779\"", withMap);
+        Assert.Contains("leaflet.js", withMap);
+        Assert.Contains("destination=40.368441%2C49.832779", withMap);
+
+        // The form must show every digit, or saving it again would move the venue.
+        var form = await admin.GetStringAsync(editUrl);
+        Assert.Contains("value=\"40.368441\"", form);
+        Assert.Contains("value=\"49.832779\"", form);
+
+        Assert.Contains("The field Latitude must be between -90 and 90.", await SaveAsync("91", "49.8"));
+        Assert.Contains("Enter both the latitude and the longitude", await SaveAsync("40.4", ""));
+
+        Assert.Contains("The venue was saved.", await SaveAsync("", ""));
+        Assert.DoesNotContain("venue-map", await GetEventPageAsync());
+
+        Task<string> GetEventPageAsync() => App.CreateClient().GetStringAsync($"/Events/Details/{ev.Id}");
+
+        Task<string> SaveAsync(string latitude, string longitude) => PostAsync(admin, editUrl, new()
+        {
+            ["Name"] = $"Venue {ev.VenueId}", ["City"] = "Baku", ["Address"] = "Street 1", ["Capacity"] = "1000",
+            ["Latitude"] = latitude, ["Longitude"] = longitude
+        });
+    }
+
+    [Fact]
     public async Task Pages_of_other_roles_are_refused()
     {
         var client = await LoginAsync(await CreateUserAsync(RoleNames.Manager));
