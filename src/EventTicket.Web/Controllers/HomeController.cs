@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Security.Claims;
 using EventTicket.Application.Interfaces;
 using EventTicket.Web.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +12,8 @@ public class HomeController(IEventService eventService) : Controller
 
     public async Task<IActionResult> Index()
     {
-        return View(await eventService.GetUpcomingAsync(UpcomingEventCount));
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return View(await eventService.GetUpcomingAsync(UpcomingEventCount, userId));
     }
 
     public IActionResult Privacy()

@@ -27,6 +27,7 @@
 - TicketType (Id, EventId, Name, Price, Quantity, SoldCount)
 - Order (Id, UserId, TotalPrice, Status [Pending, Paid, Cancelled, Refunded], CreatedAt)
 - Ticket (Id, OrderId, TicketTypeId, Code (unique, used for QR), IsCheckedIn, CheckedInAt)
+- Favorite (UserId, EventId, CreatedAt; the key is UserId + EventId)
 
 ## Conventions
 - Use async/await everywhere for DB calls.

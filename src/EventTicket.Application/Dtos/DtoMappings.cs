@@ -11,12 +11,17 @@ public static class DtoMappings
         // The service moves page numbers that are too high to the last page. API clients get an empty page
         // instead, so a client that reads until there are no more items stops.
         var isPastLastPage = query.Page > list.TotalPages;
-        var items = isPastLastPage ? [] : list.Items.Select(e => new EventSummaryDto(
-            e.Id, e.Title, e.ImageUrl, e.CategoryName, e.VenueName, e.City,
-            BakuTime.WithOffset(e.StartDate), e.MinPrice, e.IsSoldOut)).ToList();
+        var items = isPastLastPage ? [] : list.Items.Select(ToDto).ToList();
 
         return new PagedDto<EventSummaryDto>(items, query.Page, query.PageSize, list.TotalCount, list.TotalPages);
     }
+
+    public static EventSummaryDto ToDto(this EventCardViewModel ev) => new(
+        ev.Id, ev.Title, ev.ImageUrl, ev.CategoryName, ev.VenueName, ev.City,
+        BakuTime.WithOffset(ev.StartDate), ev.MinPrice, ev.IsSoldOut);
+
+    public static FavoritesDto ToDto(this FavoritesViewModel favorites) => new(
+        favorites.Upcoming.Select(ToDto).ToList(), favorites.Past.Select(ToDto).ToList());
 
     public static EventDetailsDto ToDto(this EventDetailsViewModel ev) => new(
         ev.Id, ev.Title, ev.Description, ev.ImageUrl, ev.CategoryName, ev.VenueName, ev.VenueCity, ev.VenueAddress,

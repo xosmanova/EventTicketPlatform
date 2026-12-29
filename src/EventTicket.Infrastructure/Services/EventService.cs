@@ -1,4 +1,3 @@
-using System.Linq.Expressions;
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
 using EventTicket.Application.ViewModels;
@@ -13,29 +12,16 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
 {
     private const int PageSize = 6;
 
-    private static readonly Expression<Func<Event, EventCardViewModel>> ToCard = e => new EventCardViewModel
-    {
-        Id = e.Id,
-        Title = e.Title,
-        ImageUrl = e.ImageUrl,
-        CategoryName = e.Category.Name,
-        VenueName = e.Venue.Name,
-        City = e.Venue.City,
-        StartDate = e.StartDate.AddHours(BakuTime.UtcOffsetHours),
-        MinPrice = e.TicketTypes.Min(t => (decimal?)t.Price),
-        IsSoldOut = !e.TicketTypes.Any(t => t.SoldCount < t.Quantity)
-    };
-
-    public async Task<IReadOnlyList<EventCardViewModel>> GetUpcomingAsync(int count) =>
+    public async Task<IReadOnlyList<EventCardViewModel>> GetUpcomingAsync(int count, string? userId = null) =>
         await UpcomingApproved()
             .OrderBy(e => e.StartDate).ThenBy(e => e.Id)
             .Take(count)
-            .Select(ToCard)
+            .Select(EventCards.ToCard(userId))
             .ToListAsync();
 
-    public async Task<EventListViewModel> SearchAsync(EventFilterViewModel filter)
+    public async Task<EventListViewModel> SearchAsync(EventFilterViewModel filter, string? userId = null)
     {
-        var page = await GetPageAsync(filter, PageSize);
+        var page = await GetPageAsync(filter, PageSize, userId);
         filter.PageNumber = page.PageNumber;
 
         return new EventListViewModel
@@ -52,7 +38,8 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
         };
     }
 
-    public Task<PagedResult<EventCardViewModel>> GetPageAsync(EventFilterViewModel filter, int pageSize)
+    public Task<PagedResult<EventCardViewModel>> GetPageAsync(
+        EventFilterViewModel filter, int pageSize, string? userId = null)
     {
         var query = UpcomingApproved();
 
@@ -82,11 +69,11 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
 
         return query
             .OrderBy(e => e.StartDate).ThenBy(e => e.Id)
-            .Select(ToCard)
+            .Select(EventCards.ToCard(userId))
             .ToPagedResultAsync(filter.PageNumber, pageSize);
     }
 
-    public async Task<EventDetailsViewModel?> GetDetailsAsync(int id)
+    public async Task<EventDetailsViewModel?> GetDetailsAsync(int id, string? userId = null)
     {
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
@@ -105,6 +92,7 @@ public class EventService(AppDbContext db, TimeProvider timeProvider) : IEventSe
                 VenueCity = e.Venue.City,
                 VenueAddress = e.Venue.Address,
                 IsOnSale = e.StartDate > now,
+                IsFavorite = userId != null && e.Favorites.Any(f => f.UserId == userId),
                 TicketTypes = e.TicketTypes
                     .OrderBy(t => t.Price)
                     .Select(t => new TicketTypeViewModel

@@ -57,6 +57,46 @@ body {
   box-shadow: 0 .5rem 1.25rem rgba(49, 46, 129, .15);
 }
 
+.favorite-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: #dc2626;
+  background-color: #fff;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 50%;
+}
+
+.favorite-button:hover {
+  background-color: #fef2f2;
+}
+
+.favorite-button svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.favorite-button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* On cards the button lies on the image, above the link that covers the whole card. */
+.event-card > .favorite-button,
+.event-card > .favorite-form {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  z-index: 2;
+}
+
 .event-description {
   white-space: pre-line;
 }
