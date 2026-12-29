@@ -2,6 +2,15 @@
 @{
     ViewData["Title"] = "Orders";
     var filter = (OrderFilterViewModel)ViewData["Filter"]!;
+
+    string? ExportUrl(ExportFormat format) => Url.Action("Export", new
+    {
+        search = filter.Search,
+        status = filter.Status,
+        from = filter.From?.ToString("yyyy-MM-dd"),
+        to = filter.To?.ToString("yyyy-MM-dd"),
+        format
+    });
 }
 
 <h1 class="h2 mb-3">Orders</h1>
@@ -43,7 +52,10 @@
 }
 else
 {
-    <p class="text-secondary">@Model.TotalCount.ToString("N0") @(Model.TotalCount == 1 ? "order" : "orders")</p>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <span class="text-secondary">@Model.TotalCount.ToString("N0") @(Model.TotalCount == 1 ? "order" : "orders")</span>
+        <partial name="_ExportButtons" model="(ExportUrl(ExportFormat.Xlsx), ExportUrl(ExportFormat.Csv))" />
+    </div>
     <div class="card">
         <div class="table-responsive">
             <table class="table align-middle mb-0">

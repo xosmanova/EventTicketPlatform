@@ -48,6 +48,7 @@ public static class DependencyInjection
         services.AddScoped<IManagerTicketTypeService, ManagerTicketTypeService>();
         services.AddScoped<IDiscountCodeService, DiscountCodeService>();
         services.AddScoped<IManagerReviewService, ManagerReviewService>();
+        services.AddScoped<IExportService, ExportService>();
         services.AddScoped<ISalesService, SalesService>();
         services.AddScoped<ICheckInService, CheckInService>();
         services.AddScoped<IEventCancellationService, EventCancellationService>();

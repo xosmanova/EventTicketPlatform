@@ -1,6 +1,8 @@
 @model EventSalesViewModel
 @{
     ViewData["Title"] = $"Sales: {Model.EventTitle}";
+
+    string? ExportUrl(ExportFormat format) => Url.Action("ExportAttendees", new { id = Model.EventId, format });
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
@@ -53,9 +55,15 @@
 </div>
 
 <div class="card">
-    <div class="card-header bg-body d-flex justify-content-between align-items-center">
-        <h2 class="h5 mb-0">Attendees</h2>
-        <span class="text-secondary small">@Model.CheckedInCount of @Model.TicketsSold checked in</span>
+    <div class="card-header bg-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h2 class="h5 mb-0">Attendees</h2>
+            <span class="text-secondary small">@Model.CheckedInCount of @Model.TicketsSold checked in</span>
+        </div>
+        @if (Model.Attendees.Count > 0)
+        {
+            <partial name="_ExportButtons" model="(ExportUrl(ExportFormat.Xlsx), ExportUrl(ExportFormat.Csv))" />
+        }
     </div>
     @if (Model.Attendees.Count == 0)
     {

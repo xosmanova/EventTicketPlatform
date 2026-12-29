@@ -10,38 +10,9 @@ public class AdminOrderService(AppDbContext db) : IAdminOrderService
 {
     private const int PageSize = 20;
 
-    public Task<PagedResult<AdminOrderViewModel>> GetOrdersAsync(OrderFilterViewModel filter)
-    {
-        var orders = db.Orders.AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(filter.Search))
-        {
-            var search = filter.Search.Trim();
-            int? orderId = int.TryParse(search.TrimStart('#'), out var number) ? number : null;
-            orders = orders.Where(o =>
-                o.Id == orderId || o.User.FullName.Contains(search) || o.User.Email!.Contains(search));
-        }
-
-        if (filter.Status is { } status)
-        {
-            orders = orders.Where(o => o.Status == status);
-        }
-
-        // The first and last supported dates are skipped because converting them to UTC would overflow.
-        if (filter.From is { } from && from > DateOnly.MinValue)
-        {
-            var start = BakuTime.StartOfDayUtc(from);
-            orders = orders.Where(o => o.CreatedAt >= start);
-        }
-
-        if (filter.To is { } to && to < DateOnly.MaxValue)
-        {
-            var end = BakuTime.StartOfDayUtc(to.AddDays(1));
-            orders = orders.Where(o => o.CreatedAt < end);
-        }
-
-        return orders
-            .OrderByDescending(o => o.CreatedAt).ThenByDescending(o => o.Id)
+    public Task<PagedResult<AdminOrderViewModel>> GetOrdersAsync(OrderFilterViewModel filter) =>
+        db.Orders
+            .Filter(filter)
             .Select(o => new AdminOrderViewModel
             {
                 Id = o.Id,
@@ -54,7 +25,6 @@ public class AdminOrderService(AppDbContext db) : IAdminOrderService
                 CreatedAt = o.CreatedAt.AddHours(BakuTime.UtcOffsetHours)
             })
             .ToPagedResultAsync(filter.PageNumber, PageSize);
-    }
 
     public async Task<AdminOrderDetailsViewModel?> GetDetailsAsync(int orderId) =>
         await db.Orders

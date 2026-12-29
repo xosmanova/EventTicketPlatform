@@ -1,10 +1,14 @@
+using EventTicket.Application.Exports;
 using EventTicket.Application.Interfaces;
 using EventTicket.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventTicket.Web.Areas.Admin.Controllers;
 
-public class EventsController(IAdminEventService eventService, IEventCancellationService cancellationService)
+public class EventsController(
+    IAdminEventService eventService,
+    IEventCancellationService cancellationService,
+    IExportService exportService)
     : AdminControllerBase
 {
     [HttpGet]
@@ -15,6 +19,14 @@ public class EventsController(IAdminEventService eventService, IEventCancellatio
     {
         ViewData["Status"] = status;
         return View(await eventService.GetEventsAsync(status, pageNumber));
+    }
+
+    /// <summary>Takes the same filter as the list.</summary>
+    [HttpGet]
+    public async Task<IActionResult> Export(EventStatus? status, ExportFormat format)
+    {
+        var file = await exportService.ExportEventsAsync(status, format);
+        return File(file.Content, file.ContentType, file.FileName);
     }
 
     [HttpGet]
