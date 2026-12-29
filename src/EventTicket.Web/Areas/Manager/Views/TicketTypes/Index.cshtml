@@ -62,7 +62,7 @@
             </table>
         </div>
     }
-    <div class="card-footer bg-white text-secondary small">
+    <div class="card-footer bg-body text-secondary small">
         @Model.TicketTypes.Sum(t => t.Quantity) of at most @Model.VenueCapacity tickets, the capacity of @Model.VenueName.
     </div>
 </div>

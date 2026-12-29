@@ -27,7 +27,7 @@
         {
             <img src="@Model.ImageUrl" class="event-image w-100 rounded-3 mb-4" alt="" />
         }
-        <span class="badge text-bg-light border mb-2">@Model.CategoryName</span>
+        <span class="badge bg-body-tertiary text-body border mb-2">@Model.CategoryName</span>
         <div class="d-flex justify-content-between align-items-start gap-3">
             <h1 class="h2">@Model.Title</h1>
             <partial name="_FavoriteButton" model="new FavoriteButtonViewModel(Model.Id, Model.Title, Model.IsFavorite)" />

@@ -193,6 +193,24 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
     }
 
     [Fact]
+    public async Task Every_layout_sets_the_theme_before_the_styles_and_has_the_theme_button()
+    {
+        var manager = await LoginAsync(await CreateUserAsync(RoleNames.Manager));
+        var admin = await LoginAsync(await CreateUserAsync(RoleNames.Admin));
+
+        foreach (var (client, url) in new[] { (App.CreateClient(), "/"), (App.CreateClient(), "/missing"), (manager, "/Manager"), (admin, "/Admin") })
+        {
+            var page = await (await client.GetAsync(url)).Content.ReadAsStringAsync();
+
+            // Without defer or async, so the browser runs it before it paints the page.
+            var script = Regex.Match(page, """<script src="/js/theme\.js[^"]*"></script>""");
+            Assert.True(script.Success);
+            Assert.InRange(script.Index, 0, page.IndexOf("rel=\"stylesheet\"", StringComparison.Ordinal));
+            Assert.Single(Regex.Matches(page, "data-theme-toggle"));
+        }
+    }
+
+    [Fact]
     public async Task Pages_of_other_roles_are_refused()
     {
         var client = await LoginAsync(await CreateUserAsync(RoleNames.Manager));
