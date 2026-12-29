@@ -1,12 +1,15 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
+using EventTicket.Infrastructure.Email;
 using Microsoft.EntityFrameworkCore;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class EventCancellationService(AppDbContext db, TimeProvider timeProvider) : IEventCancellationService
+public class EventCancellationService(AppDbContext db, EmailNotifications emails, TimeProvider timeProvider)
+    : IEventCancellationService
 {
     public async Task<OperationResult<int>> CancelAsync(int eventId, string? managerId)
     {
@@ -32,10 +35,23 @@ public class EventCancellationService(AppDbContext db, TimeProvider timeProvider
             return OperationResult<int>.Failure("This event is already cancelled or has ended.");
         }
 
-        var refunded = await db.RefundPaidOrdersAsync(
-            db.Orders.Where(o => o.Tickets.Any(t => t.TicketType.EventId == eventId)));
+        var orders = db.Orders.Where(o => o.Tickets.Any(t => t.TicketType.EventId == eventId));
+
+        // Must be read before the refund. The event lock keeps these exactly the orders that are refunded.
+        var paidOrders = await orders
+            .Where(o => o.Status == OrderStatus.Paid)
+            .OrderBy(o => o.Id)
+            .Select(o => new { o.Id, o.UserId, Email = o.User.Email!, o.User.FullName, o.TotalPrice })
+            .ToListAsync();
+
+        var refunded = await db.RefundPaidOrdersAsync(orders);
 
         await transaction.CommitAsync();
+        await emails.EventCancelledAsync(eventId, paidOrders
+            .GroupBy(o => o.UserId)
+            .Select(g => new CancelledEventBuyer(
+                g.First().Email, g.First().FullName, g.Select(o => o.Id).ToList(), g.Sum(o => o.TotalPrice)))
+            .ToList());
         return OperationResult<int>.Success(refunded);
     }
 }

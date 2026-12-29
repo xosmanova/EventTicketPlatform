@@ -33,6 +33,12 @@
             }
         </div>
         <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                @foreach (var orderId in item.OrderIds)
+                {
+                    <a class="btn btn-sm btn-primary" asp-action="Pdf" asp-route-id="@orderId">Download PDF<span class="fw-normal"> · Order #@orderId</span></a>
+                }
+            </div>
             <div class="mb-3">
                 <partial name="_CalendarButtons" model="new CalendarEventViewModel(item.EventId, item.Title, item.StartDate, item.EndDate,
                     CalendarEventViewModel.FormatLocation(item.VenueName, item.Address, item.City))" />

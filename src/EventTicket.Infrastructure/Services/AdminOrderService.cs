@@ -2,11 +2,12 @@ using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
 using EventTicket.Application.ViewModels;
 using EventTicket.Infrastructure.Data;
+using EventTicket.Infrastructure.Email;
 using Microsoft.EntityFrameworkCore;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class AdminOrderService(AppDbContext db) : IAdminOrderService
+public class AdminOrderService(AppDbContext db, EmailNotifications emails) : IAdminOrderService
 {
     private const int PageSize = 20;
 
@@ -84,6 +85,7 @@ public class AdminOrderService(AppDbContext db) : IAdminOrderService
         }
 
         await transaction.CommitAsync();
+        await emails.OrderRefundedAsync(orderId);
         return OperationResult.Success();
     }
 }

@@ -1,3 +1,4 @@
+using EventTicket.Application.Interfaces;
 using EventTicket.Infrastructure.Data;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -27,19 +28,26 @@ public class TestApp : WebApplicationFactory<Program>, IAsyncLifetime
 
     public QueryCounter Queries { get; } = new();
 
+    public FakeEmailSender Emails { get; } = new();
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         // Not Development, so there is no demo data and errors are handled as in production.
         builder.UseEnvironment("Testing");
         builder.UseSetting("ConnectionStrings:DefaultConnection", _connectionString);
         builder.UseSetting("App:BaseUrl", BaseUrl);
+        builder.UseSetting("Email:Host", "smtp.example.com");
+        builder.UseSetting("Email:FromAddress", "no-reply@example.com");
         builder.UseSetting("Jwt:Key", $"{Guid.NewGuid()}{Guid.NewGuid()}");
         builder.UseSetting("Serilog:MinimumLevel:Default", "Fatal");
         builder.UseSetting(
             "Serilog:WriteTo:File:Args:path", Path.Combine(Path.GetTempPath(), "eventticket-tests", "test-.log"));
 
         builder.ConfigureTestServices(services =>
-            services.ConfigureDbContext<AppDbContext>(options => options.AddInterceptors(Queries)));
+        {
+            services.ConfigureDbContext<AppDbContext>(options => options.AddInterceptors(Queries));
+            services.AddSingleton<IEmailSender>(Emails);
+        });
     }
 
     public async Task InitializeAsync()

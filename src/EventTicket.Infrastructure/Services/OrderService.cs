@@ -5,11 +5,12 @@ using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
+using EventTicket.Infrastructure.Email;
 using Microsoft.EntityFrameworkCore;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class OrderService(AppDbContext db, TimeProvider timeProvider) : IOrderService
+public class OrderService(AppDbContext db, EmailNotifications emails, TimeProvider timeProvider) : IOrderService
 {
     private const string NotOnSaleMessage = "These tickets are not on sale.";
 
@@ -48,6 +49,14 @@ public class OrderService(AppDbContext db, TimeProvider timeProvider) : IOrderSe
         if (quantity is < 1 or > BuyTicketsViewModel.MaxTicketsPerOrder)
         {
             return OperationResult<OrderConfirmationDto>.Failure(QuantityMessage);
+        }
+
+        if (!await db.Users.AnyAsync(u => u.Id == userId && u.EmailConfirmed))
+        {
+            return new OperationResult<OrderConfirmationDto>(null, ["Confirm your email address before you buy tickets."])
+            {
+                IsForbidden = true
+            };
         }
 
         var now = timeProvider.GetUtcNow().UtcDateTime;
@@ -113,6 +122,7 @@ public class OrderService(AppDbContext db, TimeProvider timeProvider) : IOrderSe
         db.Orders.Add(order);
         await db.SaveChangesAsync();
         await transaction.CommitAsync();
+        await emails.OrderPaidAsync(order.Id);
 
         return OperationResult<OrderConfirmationDto>.Success(new OrderConfirmationDto(
             order.Id, order.TotalPrice, orderPrice.Discount, order.Tickets.Select(t => t.Code).ToList()));

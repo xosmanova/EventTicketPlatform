@@ -1,0 +1,20 @@
+@model OperationResult
+@{
+    ViewData["Title"] = Model.Succeeded ? "Email confirmed" : "Email not confirmed";
+}
+
+<div class="auth-card card mx-auto">
+    <div class="card-body p-4 text-center">
+        <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+        @if (Model.Succeeded)
+        {
+            <p>Thank you. You can buy tickets now.</p>
+            <a class="btn btn-primary" asp-controller="Events" asp-action="Index">Browse events</a>
+        }
+        else
+        {
+            <p>@Model.Errors[0] You can ask for a new one on your profile page.</p>
+            <a class="btn btn-primary" asp-controller="Profile" asp-action="Index">Go to my profile</a>
+        }
+    </div>
+</div>

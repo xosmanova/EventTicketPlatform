@@ -11,7 +11,8 @@ public interface IOrderService
 
     /// <summary>Buys tickets of one type. Never sells more than the available quantity
     /// and never uses a discount code more often than allowed. A code that cannot be used makes the purchase fail.
-    /// The result is "not found" when the ticket type does not exist or is not on sale.</summary>
+    /// The result is "not found" when the ticket type does not exist or is not on sale,
+    /// and "forbidden" when the user has not confirmed their email address.</summary>
     Task<OperationResult<OrderConfirmationDto>> BuyTicketsAsync(
         string userId, int eventId, int ticketTypeId, int quantity, string? discountCode = null);
 }

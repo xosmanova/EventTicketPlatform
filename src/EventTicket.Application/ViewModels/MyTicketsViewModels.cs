@@ -27,6 +27,9 @@ public class MyEventTicketsViewModel
 
     /// <summary>True when the event has ended and is public. The user may already have written the review.</summary>
     public bool CanReview { get; init; }
+
+    /// <summary>The orders the tickets were bought with. Each has its own PDF file.</summary>
+    public required IReadOnlyList<int> OrderIds { get; init; }
     public required IReadOnlyList<MyTicketViewModel> Tickets { get; init; }
     public required IReadOnlyList<OrderDiscountViewModel> Discounts { get; init; }
 }

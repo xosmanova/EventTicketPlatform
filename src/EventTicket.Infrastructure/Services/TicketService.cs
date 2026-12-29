@@ -56,6 +56,7 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
                     City = ev.City,
                     IsPast = ev.EndDate <= now,
                     CanReview = ev.EndDate <= now && ev.IsEventApproved,
+                    OrderIds = group.Select(t => t.OrderId).Distinct().ToList(),
                     Tickets = group.Select(t => new MyTicketViewModel
                     {
                         Code = t.Code,

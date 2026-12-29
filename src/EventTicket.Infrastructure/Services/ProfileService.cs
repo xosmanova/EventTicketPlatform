@@ -17,7 +17,7 @@ public class ProfileService(
     {
         var user = await db.Users
             .Where(u => u.Id == userId)
-            .Select(u => new { u.Email, u.FullName })
+            .Select(u => new { u.Email, u.EmailConfirmed, u.FullName })
             .SingleOrDefaultAsync();
 
         if (user is null)
@@ -41,6 +41,7 @@ public class ProfileService(
         return new ProfileViewModel
         {
             Email = user.Email,
+            IsEmailConfirmed = user.EmailConfirmed,
             Form = new ProfileFormViewModel { FullName = user.FullName },
             Orders = orders
         };

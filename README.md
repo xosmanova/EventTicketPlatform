@@ -55,6 +55,26 @@ Links that are used outside the website (shared links, their preview images and 
 App__BaseUrl=https://example.com
 ```
 
+## Email
+
+The app sends emails for registration, forgotten passwords, orders, refunds, cancelled events and event approvals. New users have to confirm their email address before they can buy tickets. The demo users are already confirmed.
+
+In Development, emails go to [smtp4dev](https://github.com/rnwood/smtp4dev) on `localhost:25`, so nothing is really sent. Read them in its web page, for example at `http://localhost:5000`. Everywhere else, set the SMTP server with environment variables:
+
+```
+Email__Host=smtp.example.com
+Email__Port=587
+Email__User=<user>
+Email__Password=<password>
+Email__FromAddress=no-reply@example.com
+```
+
+The connection must be encrypted unless `Email__UseSsl=false` is set. Leave out the user and password for a server without a login.
+
+Emails wait in memory and are sent in the background. A failed email is tried again after 10 seconds, 1 minute and 5 minutes; after that it is logged as an error and given up. When the app stops, it first sends the emails that are waiting (for up to 30 seconds), but emails that are waiting for another try are lost.
+
+Ticket PDFs are made with QuestPDF under its Community license, which is free for individuals and companies with a yearly revenue under 1 million USD. Others need a [paid license](https://www.questpdf.com/pricing).
+
 ## API
 
 The REST API is under `/api`. In Development its documentation is at `/scalar`, and the OpenAPI document at `/openapi/v1.json`.

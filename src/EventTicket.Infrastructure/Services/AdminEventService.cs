@@ -4,11 +4,13 @@ using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
+using EventTicket.Infrastructure.Email;
 using Microsoft.EntityFrameworkCore;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class AdminEventService(AppDbContext db, TimeProvider timeProvider) : IAdminEventService
+public class AdminEventService(AppDbContext db, EmailNotifications emails, TimeProvider timeProvider)
+    : IAdminEventService
 {
     private const int PageSize = 20;
     private const int MaxReasonLength = 1000;
@@ -68,9 +70,13 @@ public class AdminEventService(AppDbContext db, TimeProvider timeProvider) : IAd
                 .SetProperty(e => e.Status, EventStatus.Approved)
                 .SetProperty(e => e.RejectionReason, (string?)null));
 
-        return updated > 0
-            ? OperationResult.Success()
-            : await GetFailureAsync(eventId, "Only pending events that have not started yet can be approved.");
+        if (updated == 0)
+        {
+            return await GetFailureAsync(eventId, "Only pending events that have not started yet can be approved.");
+        }
+
+        await emails.EventApprovedAsync(eventId);
+        return OperationResult.Success();
     }
 
     public async Task<OperationResult> RejectAsync(int eventId, string? reason)
@@ -87,9 +93,13 @@ public class AdminEventService(AppDbContext db, TimeProvider timeProvider) : IAd
                 .SetProperty(e => e.Status, EventStatus.Rejected)
                 .SetProperty(e => e.RejectionReason, reason));
 
-        return updated > 0
-            ? OperationResult.Success()
-            : await GetFailureAsync(eventId, "Only pending events can be rejected.");
+        if (updated == 0)
+        {
+            return await GetFailureAsync(eventId, "Only pending events can be rejected.");
+        }
+
+        await emails.EventRejectedAsync(eventId, reason);
+        return OperationResult.Success();
     }
 
     private async Task<OperationResult> GetFailureAsync(int eventId, string message) =>

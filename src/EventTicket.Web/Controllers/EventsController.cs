@@ -12,6 +12,7 @@ public class EventsController(
     IOrderService orderService,
     IReviewService reviewService,
     ICalendarService calendarService,
+    IAccountService accountService,
     AppUrls appUrls) : Controller
 {
     private const int ReviewsPerPage = 10;
@@ -44,7 +45,7 @@ public class EventsController(
                 CurrentUserId!, id, purchase.TicketTypeId!.Value, purchase.Quantity, purchase.DiscountCode);
             if (result.Succeeded)
             {
-                TempData["Success"] = "Your purchase is complete. Your tickets are below.";
+                TempData["Success"] = "Your purchase is complete. Your tickets are below, and we also emailed them to you.";
                 return RedirectToAction("Index", "Tickets");
             }
 
@@ -96,6 +97,7 @@ public class EventsController(
         var model = await eventService.GetDetailsAsync(id, CurrentUserId);
         if (model is not null)
         {
+            model.MustConfirmEmail = CurrentUserId is { } userId && !await accountService.IsEmailConfirmedAsync(userId);
             model.Reviews = await reviewService.GetForEventAsync(id, reviewsPage, ReviewsPerPage, CurrentUserId);
         }
 

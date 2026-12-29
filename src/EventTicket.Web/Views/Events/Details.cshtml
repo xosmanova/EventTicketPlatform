@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = Model.Title;
     var isLoggedIn = User.Identity?.IsAuthenticated == true;
-    var canBuy = Model.IsOnSale && !Model.IsSoldOut;
+    var showForm = isLoggedIn && !Model.MustConfirmEmail && Model.IsOnSale && !Model.IsSoldOut;
     var location = CalendarEventViewModel.FormatLocation(Model.VenueName, Model.VenueAddress, Model.VenueCity);
     var hasMap = Model.VenueLatitude.HasValue && Model.VenueLongitude.HasValue;
     var sameDay = Model.StartDate.Date == Model.EndDate.Date;
@@ -83,7 +83,7 @@
                     {
                         var available = Model.IsOnSale && type.Remaining > 0;
                         <label class="list-group-item d-flex align-items-center gap-3 @(available ? "" : "disabled")">
-                            @if (isLoggedIn && canBuy)
+                            @if (showForm)
                             {
                                 <input class="form-check-input mt-0" type="radio" asp-for="Purchase.TicketTypeId" id="type-@type.Id" value="@type.Id" disabled="@(!available)" />
                             }
@@ -111,6 +111,12 @@
                 else if (!isLoggedIn)
                 {
                     <a class="btn btn-primary w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">Log in to buy tickets</a>
+                }
+                else if (Model.MustConfirmEmail)
+                {
+                    <p>Confirm your email address to buy tickets. We sent you an email with a link.</p>
+                    <button type="submit" class="btn btn-outline-primary w-100" asp-controller="Account" asp-action="ResendConfirmation"
+                            asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">Resend confirmation email</button>
                 }
                 else
                 {
@@ -150,7 +156,7 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    @if (isLoggedIn && canBuy)
+    @if (showForm)
     {
         <script src="~/js/discount.js" asp-append-version="true"></script>
     }
