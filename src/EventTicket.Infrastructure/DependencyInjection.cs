@@ -3,6 +3,8 @@ using EventTicket.Domain.Entities;
 using EventTicket.Infrastructure.Authentication;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Data.Seed;
+using EventTicket.Infrastructure.Email;
+using EventTicket.Infrastructure.Pdf;
 using EventTicket.Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -29,6 +31,8 @@ public static class DependencyInjection
 
         services.AddJwtAuthentication(configuration);
 
+        services.AddEmail(configuration);
+
         services.AddScoped<DbSeeder>();
 
         services.AddSingleton(TimeProvider.System);
@@ -40,6 +44,7 @@ public static class DependencyInjection
         services.AddScoped<ICalendarService, CalendarService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<ITicketService, TicketService>();
+        services.AddScoped<ITicketPdfService, TicketPdfService>();
         services.AddScoped<IFavoriteService, FavoriteService>();
         services.AddScoped<IReviewService, ReviewService>();
 

@@ -7,6 +7,9 @@ public record OperationResult(IReadOnlyList<string> Errors)
     /// <summary>The item does not exist or does not belong to the current user.</summary>
     public bool IsNotFound { get; init; }
 
+    /// <summary>The user is not allowed to do this, for example before confirming their email address.</summary>
+    public bool IsForbidden { get; init; }
+
     public static OperationResult Success() => new([]);
 
     public static OperationResult Failure(params string[] errors) => new(errors);

@@ -15,7 +15,7 @@ using Microsoft.Extensions.Options;
 
 namespace EventTicket.Tests.Web;
 
-public partial class WebsiteTests(TestApp app) : AppTest(app)
+public class WebsiteTests(TestApp app) : WebTest(app)
 {
     /// <summary>A new action that nobody protected makes this test fail, until it is added here on purpose.</summary>
     [Fact]
@@ -23,7 +23,8 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
     {
         string[] expected =
         [
-            "Account.AccessDenied", "Account.Login", "Account.Logout", "Account.Register",
+            "Account.AccessDenied", "Account.ConfirmEmail", "Account.ForgotPassword", "Account.Login", "Account.Logout",
+            "Account.Register", "Account.ResetPassword",
             "AuthApi.Login", "CategoriesApi.GetCategories", "Events.Calendar", "Events.Details", "Events.Index",
             "EventsApi.GetEvent", "EventsApi.GetEvents", "Home.Error", "Home.HttpStatus", "Home.Index", "Home.Privacy",
             "ReviewsApi.GetReviews", "VenuesApi.GetVenues"
@@ -491,13 +492,6 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
         let isPublic = endpoint.Metadata.GetMetadata<IAllowAnonymous>() is not null
         select (action, isPublic ? [] : endpoint.Metadata.GetOrderedMetadata<IAuthorizeData>());
 
-    private async Task<HttpClient> LoginAsync(AppUser user, string password = Password)
-    {
-        var client = App.CreateClient();
-        await PostAsync(client, "/Account/Login", new() { ["Email"] = user.Email!, ["Password"] = password });
-        return client;
-    }
-
     private static async Task<HttpResponseMessage> SetFavoriteAsync(HttpClient client, TestEvent ev, bool isFavorite)
     {
         var page = await client.GetStringAsync($"/Events/Details/{ev.Id}");
@@ -507,25 +501,4 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
             ["__RequestVerificationToken"] = AntiforgeryToken().Match(page).Groups[1].Value
         }));
     }
-
-    /// <summary>Sends a form together with the antiforgery token of its page.</summary>
-    private static Task<string> PostAsync(HttpClient client, string url, Dictionary<string, string> form) =>
-        PostAsync(client, url, url, form);
-
-    /// <summary>Sends a form of one page to another address.</summary>
-    private static async Task<string> PostAsync(
-        HttpClient client, string pageUrl, string url, Dictionary<string, string> form,
-        HttpStatusCode expected = HttpStatusCode.OK)
-    {
-        var token = AntiforgeryToken().Match(await client.GetStringAsync(pageUrl)).Groups[1].Value;
-        Assert.NotEmpty(token);
-        form["__RequestVerificationToken"] = token;
-
-        var response = await client.PostAsync(url, new FormUrlEncodedContent(form));
-        Assert.Equal(expected, response.StatusCode);
-        return await response.Content.ReadAsStringAsync();
-    }
-
-    [GeneratedRegex("""name="__RequestVerificationToken" type="hidden" value="([^"]+)""")]
-    private static partial Regex AntiforgeryToken();
 }

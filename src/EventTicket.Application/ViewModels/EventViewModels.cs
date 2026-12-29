@@ -81,6 +81,9 @@ public class EventDetailsViewModel
 
     public BuyTicketsViewModel Purchase { get; set; } = new();
 
+    /// <summary>Set by the controller of the event page. The user has to confirm their email address before buying.</summary>
+    public bool MustConfirmEmail { get; set; }
+
     /// <summary>Set by the controller of the event page. The API has a separate address for reviews.</summary>
     public EventReviewsViewModel? Reviews { get; set; }
 }

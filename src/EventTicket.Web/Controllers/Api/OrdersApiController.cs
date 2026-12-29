@@ -15,6 +15,7 @@ public class OrdersApiController(IOrderService orderService) : ApiControllerBase
     [ProducesResponseType<OrderConfirmationDto>(StatusCodes.Status201Created)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden, Description = "The user has not confirmed their email address.")]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, Description = "The ticket type does not exist or is not on sale.")]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, Description = "Not enough tickets are left, or the discount code cannot be used.")]
     public async Task<ActionResult<OrderConfirmationDto>> CreateOrder(CreateOrderDto request)
@@ -29,6 +30,11 @@ public class OrdersApiController(IOrderService orderService) : ApiControllerBase
 
         return Problem(
             detail: result.Errors[0],
-            statusCode: result.IsNotFound ? StatusCodes.Status404NotFound : StatusCodes.Status409Conflict);
+            statusCode: result switch
+            {
+                { IsForbidden: true } => StatusCodes.Status403Forbidden,
+                { IsNotFound: true } => StatusCodes.Status404NotFound,
+                _ => StatusCodes.Status409Conflict
+            });
     }
 }

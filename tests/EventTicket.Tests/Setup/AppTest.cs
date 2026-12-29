@@ -1,4 +1,5 @@
 using EventTicket.Application.Dtos;
+using EventTicket.Application.Emails;
 using EventTicket.Application.Interfaces;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Constants;
@@ -32,11 +33,11 @@ public abstract class AppTest(TestApp app)
     protected static Task<TResult[]> AtOnce<TResult>(int times, Func<int, Task<TResult>> action) =>
         Task.WhenAll(Enumerable.Range(0, times).Select(i => Task.Run(() => action(i))));
 
-    protected Task<AppUser> CreateUserAsync(string role = RoleNames.User) =>
+    protected Task<AppUser> CreateUserAsync(string role = RoleNames.User, bool confirmed = true) =>
         Call(async (UserManager<AppUser> users) =>
         {
             var email = $"{Guid.NewGuid():N}@example.com";
-            var user = new AppUser { UserName = email, Email = email, FullName = "Test User" };
+            var user = new AppUser { UserName = email, Email = email, FullName = "Test User", EmailConfirmed = confirmed };
             Assert.True((await users.CreateAsync(user, Password)).Succeeded);
             Assert.True((await users.AddToRoleAsync(user, role)).Succeeded);
             return user;
@@ -129,6 +130,17 @@ public abstract class AppTest(TestApp app)
         var result = await TryReviewAsync(userId, ev, rating, comment);
         Assert.True(result.Succeeded, string.Join(" ", result.Errors));
         return result.Value!.Id;
+    }
+
+    /// <summary>All emails that were queued for this address so far.</summary>
+    protected async Task<IReadOnlyList<EmailMessage>> EmailsToAsync(string? address)
+    {
+        // Emails are sent in order, so everything queued before this one has arrived when it arrives.
+        var marker = new EmailMessage($"{Guid.NewGuid():N}@marker", "Marker", "", "");
+        App.Services.GetRequiredService<IEmailQueue>().Enqueue(marker);
+        await App.Emails.WaitForAsync(marker);
+
+        return App.Emails.Sent.Where(e => e.To == address).ToList();
     }
 
     protected Task<int> UsedCountAsync(int discountCodeId) =>

@@ -1,4 +1,5 @@
 using EventTicket.Application;
+using EventTicket.Application.Interfaces;
 using EventTicket.Infrastructure;
 using EventTicket.Web;
 using EventTicket.Web.Filters;
@@ -19,6 +20,7 @@ builder.Services.AddControllersWithViews(options =>
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddAppUrls(builder.Configuration);
+builder.Services.AddSingleton<IAppLinks, AppLinks>();
 builder.Services.AddProblemDetails();
 builder.Services.AddApiDocumentation();
 

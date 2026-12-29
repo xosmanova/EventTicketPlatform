@@ -6,6 +6,7 @@ namespace EventTicket.Application.ViewModels;
 public class ProfileViewModel
 {
     public string? Email { get; init; }
+    public bool IsEmailConfirmed { get; init; }
     public required ProfileFormViewModel Form { get; init; }
 
     /// <summary>Always empty: passwords are never sent back to the page.</summary>

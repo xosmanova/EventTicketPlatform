@@ -1,0 +1,37 @@
+namespace EventTicket.Application.ViewModels;
+
+// Used for emails and the ticket PDF. All dates are in Azerbaijan time.
+
+public class OrderSummaryViewModel
+{
+    public int OrderId { get; init; }
+    public DateTime CreatedAt { get; init; }
+    public required string CustomerName { get; init; }
+    public required string CustomerEmail { get; init; }
+    public required string EventTitle { get; init; }
+    public DateTime StartDate { get; init; }
+    public DateTime EndDate { get; init; }
+    public required string VenueName { get; init; }
+    public required string Address { get; init; }
+    public required string City { get; init; }
+
+    /// <summary>What the buyer paid, after the discount.</summary>
+    public decimal TotalPrice { get; init; }
+
+    /// <summary>Null when the order was bought without a discount code.</summary>
+    public string? DiscountCode { get; init; }
+
+    public decimal Discount => Tickets.Sum(t => t.DiscountAmount);
+    public required IReadOnlyList<OrderSummaryTicket> Tickets { get; init; }
+}
+
+public record OrderSummaryTicket(string Code, string TicketTypeName, decimal UnitPrice, decimal DiscountAmount)
+{
+    public decimal PaidPrice => UnitPrice - DiscountAmount;
+}
+
+public record EventSummary(
+    int Id, string Title, DateTime StartDate, string VenueName, string City, string ManagerName, string ManagerEmail);
+
+/// <summary>Someone who had paid orders for an event when it was cancelled.</summary>
+public record CancelledEventBuyer(string Email, string Name, IReadOnlyList<int> OrderIds, decimal Refunded);

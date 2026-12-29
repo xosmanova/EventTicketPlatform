@@ -11,11 +11,11 @@
 ## Architecture (Clean Architecture)
 - EventTicket.Domain: entities, enums. No project dependencies; the only allowed NuGet package is Microsoft.Extensions.Identity.Stores, so AppUser can inherit from IdentityUser.
 - EventTicket.Application: services, interfaces, DTOs, ViewModels, validators. Depends on Domain.
-- EventTicket.Infrastructure: AppDbContext, EF configurations, migrations, seed data, email, QR, repositories. Depends on Application.
+- EventTicket.Infrastructure: AppDbContext, EF configurations, migrations, seed data, email, QR, PDF, repositories. Depends on Application.
 - EventTicket.Web: MVC controllers, Views, Areas (Admin, Manager), API controllers under Controllers/Api. Depends on Application and Infrastructure (only for DI registration).
 
 ## Roles
-- User: browses events, buys tickets, sees "My Tickets" with QR codes, reviews past events they had a paid ticket for.
+- User: browses events, buys tickets, sees "My Tickets" with QR codes and a PDF per order, reviews past events they had a paid ticket for.
 - Manager: creates/edits own events and ticket types, sees sales stats, checks tickets in by QR code, replies to reviews.
 - Admin: approves/rejects events, manages users, roles, categories, venues, sees all orders and a dashboard, hides reviews.
 
@@ -38,6 +38,8 @@
 - Use Fluent API configurations (IEntityTypeConfiguration), not data annotations, for DB mapping.
 - Money uses decimal(18,2). Currency is AZN.
 - Revenue is the sum of UnitPrice - DiscountAmount over tickets of paid orders, never TicketType.Price.
+- Emails: services call EmailNotifications after the transaction is committed; it never throws. Texts are in Application/Emails/EmailTemplates and are built from EmailBlocks, which create the HTML and the plain text and do the encoding. Links come from IAppLinks. Never call IEmailSender directly; emails go through the queue.
+- Only users with a confirmed email address can buy tickets. OrderService checks this for the website and the API.
 - Exports go through ExportTable, whose CSV and Excel writers escape text that a spreadsheet would run as a formula.
 - UI uses Bootstrap 5, clean and modern, responsive.
 - Secrets never go in committed appsettings files; use dotnet user-secrets locally and environment variables in Docker/production.
