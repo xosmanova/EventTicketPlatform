@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
@@ -25,7 +26,7 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
             "Account.AccessDenied", "Account.Login", "Account.Logout", "Account.Register",
             "AuthApi.Login", "CategoriesApi.GetCategories", "Events.Calendar", "Events.Details", "Events.Index",
             "EventsApi.GetEvent", "EventsApi.GetEvents", "Home.Error", "Home.HttpStatus", "Home.Index", "Home.Privacy",
-            "VenuesApi.GetVenues"
+            "ReviewsApi.GetReviews", "VenuesApi.GetVenues"
         ];
 
         var actual = Actions()
@@ -264,6 +265,74 @@ public partial class WebsiteTests(TestApp app) : AppTest(app)
         {
             ["Purchase.TicketTypeId"] = $"{ev.TicketTypeId}", ["Purchase.Quantity"] = "2", ["Purchase.DiscountCode"] = code
         };
+    }
+
+    [Fact]
+    public async Task Text_of_reviews_and_replies_is_encoded_on_every_page()
+    {
+        const string attack = "<script>alert('x')</script><img src=x onerror=alert(1)>";
+        const string encoded = "&lt;script&gt;alert(&#x27;x&#x27;)&lt;/script&gt;&lt;img src=x onerror=alert(1)&gt;";
+        var author = await CreateUserAsync();
+        var manager = await CreateUserAsync(RoleNames.Manager);
+        var ev = await CreatePastEventAsync(author);
+        await Db(db => db.Events.Where(e => e.Id == ev.Id).ExecuteUpdateAsync(s => s.SetProperty(e => e.ManagerId, manager.Id)));
+        await Db(db => db.Users.Where(u => u.Id == author.Id).ExecuteUpdateAsync(s => s.SetProperty(u => u.FullName, "<b>Eve</b> <i>")));
+        var user = await LoginAsync(author);
+        var edit = $"/Reviews/Edit/{ev.Id}";
+        Assert.Contains($"href=\"{edit}\"", await user.GetStringAsync("/Tickets"));
+
+        AssertEncoded(await PostAsync(user, edit, new() { ["Form.Rating"] = "2", ["Form.Comment"] = attack }), 1);
+        AssertEncoded(await user.GetStringAsync(edit), 1);
+
+        var managerClient = await LoginAsync(manager);
+        var id = await Db(db => db.Reviews.Where(r => r.EventId == ev.Id).Select(r => r.Id).SingleAsync());
+        // The reply is shown once as text and once in the form that edits it.
+        AssertEncoded(await PostAsync(managerClient, "/Manager/Reviews", $"/Manager/Reviews/Reply/{id}", new() { ["reply"] = attack }), 3);
+
+        AssertEncoded(await App.CreateClient().GetStringAsync($"/Events/Details/{ev.Id}"), 2);
+        var admin = await LoginAsync(await CreateUserAsync(RoleNames.Admin));
+        AssertEncoded(await admin.GetStringAsync("/Admin/Reviews"), 2);
+
+        static void AssertEncoded(string page, int times)
+        {
+            Assert.Equal(times, Regex.Count(page, Regex.Escape(encoded)));
+            Assert.DoesNotContain("<script>alert", page);
+            Assert.DoesNotContain("<img src=x", page);
+            Assert.DoesNotContain("<b>Eve", page);
+        }
+    }
+
+    [Fact]
+    public async Task Reviews_are_written_edited_hidden_and_deleted_on_the_website()
+    {
+        var author = await CreateUserAsync();
+        var ev = await CreatePastEventAsync(author);
+        var user = await LoginAsync(author);
+        var edit = $"/Reviews/Edit/{ev.Id}";
+        var details = $"/Events/Details/{ev.Id}";
+        Assert.Contains("Write a review", await user.GetStringAsync(details));
+        Assert.DoesNotContain("Write a review", await App.CreateClient().GetStringAsync(details));
+
+        Assert.Matches("""data-valmsg-for="Form.Rating"[^>]*>Choose a rating\.""", await PostAsync(user, edit, new() { ["Form.Comment"] = "x" }));
+        Assert.Contains("Your review was saved.", await PostAsync(user, edit, new() { ["Form.Rating"] = "3", ["Form.Comment"] = "First text" }));
+        var changed = await PostAsync(user, edit, new() { ["Form.Rating"] = "4", ["Form.Comment"] = "Second text" });
+        Assert.Contains("Second text", changed);
+        Assert.DoesNotContain("First text", changed);
+        Assert.Contains("4.0 (1 review)", changed);
+
+        var admin = await LoginAsync(await CreateUserAsync(RoleNames.Admin));
+        var id = await Db(db => db.Reviews.Where(r => r.EventId == ev.Id).Select(r => r.Id).SingleAsync());
+        Assert.Contains("The review was hidden.", await PostAsync(admin, "/Admin/Reviews", $"/Admin/Reviews/Hide/{id}", []));
+        Assert.DoesNotContain("Second text", await App.CreateClient().GetStringAsync(details));
+        Assert.Contains("An administrator has hidden your review.", await user.GetStringAsync(details));
+        Assert.Contains("visible again", await PostAsync(admin, "/Admin/Reviews", $"/Admin/Reviews/Unhide/{id}", []));
+
+        Assert.Contains("Your review was deleted.", await PostAsync(user, details, $"/Reviews/Delete/{ev.Id}", []));
+        Assert.Contains("This event has no reviews yet.", await user.GetStringAsync(details));
+
+        // Without a ticket, the page explains why there is no form.
+        var stranger = await LoginAsync(await CreateUserAsync());
+        Assert.Contains("Only people who had a ticket", await stranger.GetStringAsync(edit));
     }
 
     [Fact]

@@ -15,6 +15,8 @@
   --app-image-bg: #e0e7ff;
   --app-card-shadow: rgba(49, 46, 129, .15);
   --app-heart: #dc2626;
+  --app-star: #d97706;
+  --app-star-empty: #ced4da;
   --app-chart-bar: #4338ca;
   --app-chart-bar-hover: #312e81;
 }
@@ -35,6 +37,8 @@
   --app-image-bg: #2d2f4a;
   --app-card-shadow: rgba(0, 0, 0, .6);
   --app-heart: #f87171;
+  --app-star: #fbbf24;
+  --app-star-empty: #495057;
   --app-chart-bar: #818cf8;
   --app-chart-bar-hover: #a5b4fc;
 }
@@ -181,8 +185,50 @@ body {
   z-index: 2;
 }
 
-.event-description {
+.event-description,
+.user-text {
   white-space: pre-line;
+}
+
+/* A long word without spaces must not widen the page. */
+.user-text {
+  overflow-wrap: anywhere;
+}
+
+/* Five stars, filled from the left up to --rating. */
+.stars {
+  display: inline-block;
+  color: transparent;
+  white-space: nowrap;
+  background: linear-gradient(90deg, var(--app-star) calc(var(--rating) * 20%), var(--app-star-empty) 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.stars::before {
+  content: "★★★★★";
+}
+
+.rating-label {
+  width: 2rem;
+}
+
+.rating-count {
+  min-width: 1.5rem;
+}
+
+.rating-bar {
+  --bs-progress-height: .5rem;
+  --bs-progress-bar-bg: var(--app-star);
+}
+
+.review-reply {
+  padding-left: 1rem;
+  border-left: 3px solid var(--app-accent);
+}
+
+.review-cell {
+  min-width: 16rem;
 }
 
 /* Isolated, because Leaflet uses high z-index values that would cover the menus. */

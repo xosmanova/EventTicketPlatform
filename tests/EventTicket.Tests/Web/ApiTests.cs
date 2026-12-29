@@ -46,6 +46,7 @@ public class ApiTests(TestApp app) : AppTest(app)
     [InlineData("GET", "/api/favorites")]
     [InlineData("POST", "/api/favorites")]
     [InlineData("DELETE", "/api/favorites/1")]
+    [InlineData("POST", "/api/events/1/reviews")]
     public async Task Protected_endpoints_give_401_without_a_token(string method, string url)
     {
         var request = new HttpRequestMessage(new HttpMethod(method), url);
@@ -91,6 +92,40 @@ public class ApiTests(TestApp app) : AppTest(app)
 
         Task<HttpResponseMessage> OrderAsync(string? discountCode) => client.PostAsJsonAsync(
             "/api/orders", new { eventId = ev.Id, ticketTypeId = ev.TicketTypeId, quantity = 2, discountCode });
+    }
+
+    [Fact]
+    public async Task Reviews_can_be_written_and_listed()
+    {
+        var user = await CreateUserAsync();
+        var ev = await CreatePastEventAsync(user);
+        var client = await CreateClientAsync(user);
+        var url = $"/api/events/{ev.Id}/reviews";
+
+        await AssertProblemAsync(HttpStatusCode.BadRequest, await client.PostAsJsonAsync(url, new { rating = 6 }));
+        await AssertProblemAsync(HttpStatusCode.BadRequest, await client.PostAsJsonAsync(url, new { comment = "No rating" }));
+        await AssertProblemAsync(
+            HttpStatusCode.BadRequest, await client.PostAsJsonAsync(url, new { rating = 5, comment = new string('a', 1001) }));
+
+        var response = await client.PostAsJsonAsync(url, new { rating = 4, comment = "Nice" });
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.Equal("Nice", (await response.Content.ReadFromJsonAsync<ReviewDto>())!.Comment);
+        await AssertProblemAsync(HttpStatusCode.Conflict, await client.PostAsJsonAsync(url, new { rating = 5 }));
+
+        var stranger = await CreateClientAsync(await CreateUserAsync());
+        await AssertProblemAsync(HttpStatusCode.Conflict, await stranger.PostAsJsonAsync(url, new { rating = 1 }));
+        await AssertProblemAsync(
+            HttpStatusCode.NotFound, await client.PostAsJsonAsync($"/api/events/{int.MaxValue}/reviews", new { rating = 5 }));
+
+        var anonymous = App.CreateClient();
+        var list = await anonymous.GetFromJsonAsync<EventReviewsDto>(url);
+        Assert.Equal(4, list!.AverageRating);
+        Assert.Equal([(5, 0), (4, 1), (3, 0), (2, 0), (1, 0)], list.Breakdown.Select(b => (b.Rating, b.Count)));
+        var review = Assert.Single(list.Reviews.Items);
+        Assert.Equal(("Test U.", 4, "Nice"), (review.Author, review.Rating, review.Comment));
+
+        Assert.Empty((await anonymous.GetFromJsonAsync<EventReviewsDto>(url + "?page=2"))!.Reviews.Items);
+        await AssertProblemAsync(HttpStatusCode.NotFound, await anonymous.GetAsync($"/api/events/{int.MaxValue}/reviews"));
     }
 
     [Fact]

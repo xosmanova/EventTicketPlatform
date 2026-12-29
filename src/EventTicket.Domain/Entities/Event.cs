@@ -26,4 +26,5 @@ public class Event
     public ICollection<TicketType> TicketTypes { get; set; } = new List<TicketType>();
     public ICollection<DiscountCode> DiscountCodes { get; set; } = new List<DiscountCode>();
     public ICollection<Favorite> Favorites { get; set; } = new List<Favorite>();
+    public ICollection<Review> Reviews { get; set; } = new List<Review>();
 }

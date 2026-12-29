@@ -1,6 +1,7 @@
 @model (int PageNumber, int TotalPages)
 @{
     // Shows the first and last page and the pages around the current one. Keeps the other query parameters.
+    // A page can set PageFragment to the id of the list, so the browser scrolls to it.
     const int around = 2;
 
     var pages = Enumerable.Range(1, Model.TotalPages)
@@ -12,7 +13,8 @@
         var query = Context.Request.Query
             .Where(q => !q.Key.Equals("pageNumber", StringComparison.OrdinalIgnoreCase))
             .Append(new("pageNumber", number.ToString()));
-        return Context.Request.PathBase + Context.Request.Path + QueryString.Create(query);
+        var fragment = ViewData["PageFragment"] is string id ? $"#{id}" : "";
+        return Context.Request.PathBase + Context.Request.Path + QueryString.Create(query) + fragment;
     }
 }
 

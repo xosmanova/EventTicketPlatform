@@ -41,11 +41,13 @@ public static class DependencyInjection
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<ITicketService, TicketService>();
         services.AddScoped<IFavoriteService, FavoriteService>();
+        services.AddScoped<IReviewService, ReviewService>();
 
         services.AddSingleton<IFileStorage, LocalFileStorage>();
         services.AddScoped<IManagerEventService, ManagerEventService>();
         services.AddScoped<IManagerTicketTypeService, ManagerTicketTypeService>();
         services.AddScoped<IDiscountCodeService, DiscountCodeService>();
+        services.AddScoped<IManagerReviewService, ManagerReviewService>();
         services.AddScoped<ISalesService, SalesService>();
         services.AddScoped<ICheckInService, CheckInService>();
         services.AddScoped<IEventCancellationService, EventCancellationService>();
@@ -54,6 +56,7 @@ public static class DependencyInjection
         services.AddScoped<IAdminEventService, AdminEventService>();
         services.AddScoped<IAdminUserService, AdminUserService>();
         services.AddScoped<IAdminOrderService, AdminOrderService>();
+        services.AddScoped<IAdminReviewService, AdminReviewService>();
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<IVenueService, VenueService>();
 

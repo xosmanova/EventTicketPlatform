@@ -23,7 +23,13 @@
             </div>
             @if (item.IsPast)
             {
-                <span class="badge text-bg-secondary">Past event</span>
+                <div class="d-flex align-items-center gap-2">
+                    @if (item.CanReview)
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-controller="Reviews" asp-action="Edit" asp-route-id="@item.EventId">Review this event</a>
+                    }
+                    <span class="badge text-bg-secondary">Past event</span>
+                </div>
             }
         </div>
         <div class="card-body">

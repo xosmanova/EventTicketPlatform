@@ -24,6 +24,9 @@ public class MyEventTicketsViewModel
     public required string Address { get; init; }
     public required string City { get; init; }
     public bool IsPast { get; init; }
+
+    /// <summary>True when the event has ended and is public. The user may already have written the review.</summary>
+    public bool CanReview { get; init; }
     public required IReadOnlyList<MyTicketViewModel> Tickets { get; init; }
     public required IReadOnlyList<OrderDiscountViewModel> Discounts { get; init; }
 }
