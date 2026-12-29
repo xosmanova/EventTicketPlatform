@@ -32,6 +32,13 @@
             <h1 class="h2">@Model.Title</h1>
             <partial name="_FavoriteButton" model="new FavoriteButtonViewModel(Model.Id, Model.Title, Model.IsFavorite)" />
         </div>
+        @if (Model.Reviews?.AverageRating is { } rating)
+        {
+            <p class="mb-2">
+                <partial name="_Stars" model="rating" />
+                <a href="#reviews">@rating.ToString("0.0") (@Model.Reviews.Count @(Model.Reviews.Count == 1 ? "review" : "reviews"))</a>
+            </p>
+        }
         <p class="event-description">@Model.Description</p>
 
         <dl class="row">
@@ -57,6 +64,11 @@
         {
             <div id="venue-map" class="venue-map rounded-3 border mt-4" role="region" aria-label="Map of @Model.VenueName"
                  data-latitude="@Model.VenueLatitude" data-longitude="@Model.VenueLongitude" data-name="@Model.VenueName"></div>
+        }
+
+        @if (Model.Reviews is { HasEnded: true })
+        {
+            <partial name="_Reviews" />
         }
     </div>
 

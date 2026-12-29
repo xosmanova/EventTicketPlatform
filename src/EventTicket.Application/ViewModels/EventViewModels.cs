@@ -17,6 +17,9 @@ public class EventCardViewModel
     public decimal? MinPrice { get; init; }
     public bool IsSoldOut { get; init; }
     public bool IsFavorite { get; init; }
+
+    /// <summary>Null when the event has no visible reviews, so also for every upcoming event.</summary>
+    public double? AverageRating { get; init; }
 }
 
 public class EventFilterViewModel
@@ -77,6 +80,9 @@ public class EventDetailsViewModel
     public bool IsSoldOut => TicketTypes.All(t => t.Remaining <= 0);
 
     public BuyTicketsViewModel Purchase { get; set; } = new();
+
+    /// <summary>Set by the controller of the event page. The API has a separate address for reviews.</summary>
+    public EventReviewsViewModel? Reviews { get; set; }
 }
 
 public class BuyTicketsViewModel

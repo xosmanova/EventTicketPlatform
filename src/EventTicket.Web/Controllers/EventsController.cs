@@ -8,8 +8,14 @@ using Microsoft.AspNetCore.Mvc;
 namespace EventTicket.Web.Controllers;
 
 public class EventsController(
-    IEventService eventService, IOrderService orderService, ICalendarService calendarService, AppUrls appUrls) : Controller
+    IEventService eventService,
+    IOrderService orderService,
+    IReviewService reviewService,
+    ICalendarService calendarService,
+    AppUrls appUrls) : Controller
 {
+    private const int ReviewsPerPage = 10;
+
     /// <summary>Null for anonymous visitors.</summary>
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -19,10 +25,11 @@ public class EventsController(
         return View(await eventService.SearchAsync(filter, CurrentUserId));
     }
 
+    /// <param name="pageNumber">The page of the reviews.</param>
     [HttpGet]
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(int id, int pageNumber = 1)
     {
-        var model = await eventService.GetDetailsAsync(id, CurrentUserId);
+        var model = await GetPageAsync(id, pageNumber);
         return model is null ? NotFound() : View(model);
     }
 
@@ -47,7 +54,7 @@ public class EventsController(
             }
         }
 
-        var model = await eventService.GetDetailsAsync(id, CurrentUserId);
+        var model = await GetPageAsync(id, reviewsPage: 1);
         if (model is null)
         {
             return NotFound();
@@ -82,5 +89,16 @@ public class EventsController(
         return ics is null
             ? NotFound()
             : File(Encoding.UTF8.GetBytes(ics), "text/calendar; charset=utf-8", $"event-{id}.ics");
+    }
+
+    private async Task<EventDetailsViewModel?> GetPageAsync(int id, int reviewsPage)
+    {
+        var model = await eventService.GetDetailsAsync(id, CurrentUserId);
+        if (model is not null)
+        {
+            model.Reviews = await reviewService.GetForEventAsync(id, reviewsPage, ReviewsPerPage, CurrentUserId);
+        }
+
+        return model;
     }
 }

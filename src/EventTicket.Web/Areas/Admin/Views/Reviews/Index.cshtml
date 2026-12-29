@@ -1,0 +1,65 @@
+@model PagedResult<PanelReviewViewModel>
+@{
+    ViewData["Title"] = "Reviews";
+    var filter = (bool?)ViewData["IsHidden"];
+    (string Name, bool? Value)[] filters = [("All", null), ("Visible", false), ("Hidden", true)];
+}
+
+<h1 class="h2 mb-3">Reviews</h1>
+
+<ul class="nav nav-pills panel-nav mb-3">
+    @foreach (var (name, value) in filters)
+    {
+        <li class="nav-item"><a class="nav-link @(filter == value ? "active" : "")" href="@Url.Action("Index", new { isHidden = value })">@name</a></li>
+    }
+</ul>
+
+@if (Model.TotalCount == 0)
+{
+    <p class="text-secondary">No reviews found.</p>
+}
+else
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Review</th>
+                        <th scope="col">Event</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Status</th>
+                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var review in Model.Items)
+                    {
+                        <tr>
+                            <td class="review-cell">
+                                <span class="fw-semibold">@review.AuthorName</span> <partial name="_Stars" model="(double)review.Rating" />
+                                @if (review.Comment is not null)
+                                {
+                                    <div class="user-text">@review.Comment</div>
+                                }
+                                @if (review.ManagerReply is not null)
+                                {
+                                    <div class="review-reply small mt-2"><span class="fw-semibold">Reply:</span> <span class="user-text">@review.ManagerReply</span></div>
+                                }
+                            </td>
+                            <td><a asp-controller="Events" asp-action="Details" asp-route-id="@review.EventId">@review.EventTitle</a></td>
+                            <td class="text-nowrap">@review.CreatedAt.ToString("d MMM yyyy")</td>
+                            <td><span class="badge @(review.IsHidden ? "text-bg-secondary" : "text-bg-success")">@(review.IsHidden ? "Hidden" : "Visible")</span></td>
+                            <td class="text-end">
+                                <form asp-action="@(review.IsHidden ? "Unhide" : "Hide")" asp-route-id="@review.Id" asp-route-isHidden="@filter" asp-route-pageNumber="@Model.PageNumber" method="post">
+                                    <button type="submit" class="btn btn-sm @(review.IsHidden ? "btn-outline-secondary" : "btn-outline-danger")">@(review.IsHidden ? "Unhide" : "Hide")</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <partial name="_Pagination" model="(Model.PageNumber, Model.TotalPages)" />
+}

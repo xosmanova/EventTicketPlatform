@@ -19,6 +19,10 @@
             <a class="stretched-link text-reset text-decoration-none" asp-area="" asp-controller="Events" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a>
         </h3>
         <p class="text-secondary small">@Model.VenueName, @Model.City</p>
+        @if (Model.AverageRating is { } rating)
+        {
+            <div class="small mb-2"><partial name="_Stars" model="rating" /> <span aria-hidden="true">@rating.ToString("0.0")</span></div>
+        }
         <div class="mt-auto fw-semibold">
             @if (Model.MinPrice is not { } price)
             {

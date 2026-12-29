@@ -1,5 +1,6 @@
 using EventTicket.Application.Dtos;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Constants;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
@@ -102,6 +103,33 @@ public abstract class AppTest(TestApp app)
             await db.SaveChangesAsync();
             return discountCode.Id;
         });
+
+    /// <summary>Creates an event that has ended and for which the given users have a paid ticket.</summary>
+    protected async Task<TestEvent> CreatePastEventAsync(params AppUser[] buyers)
+    {
+        var ev = await CreateEventAsync();
+        foreach (var buyer in buyers)
+        {
+            await BuyAsync(buyer.Id, ev);
+        }
+
+        // Tickets can only be bought before the event, so it moves to the past afterwards.
+        await Db(db => db.Events.Where(e => e.Id == ev.Id).ExecuteUpdateAsync(s => s
+            .SetProperty(e => e.StartDate, DateTime.UtcNow.AddDays(-2))
+            .SetProperty(e => e.EndDate, DateTime.UtcNow.AddDays(-1))));
+        return ev;
+    }
+
+    protected Task<Application.Common.OperationResult<ReviewViewModel>> TryReviewAsync(
+        string userId, TestEvent ev, int rating = 5, string? comment = "Good") =>
+        Call((IReviewService s) => s.CreateAsync(userId, ev.Id, new ReviewFormViewModel { Rating = rating, Comment = comment }));
+
+    protected async Task<int> ReviewAsync(string userId, TestEvent ev, int rating = 5, string? comment = "Good")
+    {
+        var result = await TryReviewAsync(userId, ev, rating, comment);
+        Assert.True(result.Succeeded, string.Join(" ", result.Errors));
+        return result.Value!.Id;
+    }
 
     protected Task<int> UsedCountAsync(int discountCodeId) =>
         Db(db => db.DiscountCodes.Where(d => d.Id == discountCodeId).Select(d => d.UsedCount).SingleAsync());

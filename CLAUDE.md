@@ -15,9 +15,9 @@
 - EventTicket.Web: MVC controllers, Views, Areas (Admin, Manager), API controllers under Controllers/Api. Depends on Application and Infrastructure (only for DI registration).
 
 ## Roles
-- User: browses events, buys tickets, sees "My Tickets" with QR codes.
-- Manager: creates/edits own events and ticket types, sees sales stats, checks tickets in by QR code.
-- Admin: approves/rejects events, manages users, roles, categories, venues, sees all orders and a dashboard.
+- User: browses events, buys tickets, sees "My Tickets" with QR codes, reviews past events they had a paid ticket for.
+- Manager: creates/edits own events and ticket types, sees sales stats, checks tickets in by QR code, replies to reviews.
+- Admin: approves/rejects events, manages users, roles, categories, venues, sees all orders and a dashboard, hides reviews.
 
 ## Entities
 - AppUser : IdentityUser (FullName, CreatedAt)
@@ -29,6 +29,7 @@
 - Order (Id, UserId, TotalPrice (paid, after the discount), DiscountCodeId, Status [Pending, Paid, Cancelled, Refunded], CreatedAt)
 - Ticket (Id, OrderId, TicketTypeId, UnitPrice, DiscountAmount, Code (unique, used for QR), IsCheckedIn, CheckedInAt)
 - Favorite (UserId, EventId, CreatedAt; the key is UserId + EventId)
+- Review (Id, EventId, UserId, Rating (1-5), Comment, CreatedAt, IsHidden, ManagerReply, RepliedAt; unique per EventId + UserId). Hidden reviews are never public and do not count in the average.
 
 ## Conventions
 - Use async/await everywhere for DB calls.

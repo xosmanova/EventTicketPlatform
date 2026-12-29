@@ -1,6 +1,7 @@
 using EventTicket.Application.Interfaces;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Constants;
+using EventTicket.Domain.Entities;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Tests.Setup;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,6 +20,8 @@ public class QueryTests(TestApp app) : AppTest(app)
         await BuyAsync(user, ev);
         await Call((IFavoriteService s) => s.AddAsync(user, ev.Id));
 
+        // Reviews cannot be written for a future event, so they are added directly.
+        await AddReviewAsync();
         var before = await CountQueriesAsync(manager, user, ev.Id);
 
         for (var i = 0; i < 4; i++)
@@ -27,10 +30,21 @@ public class QueryTests(TestApp app) : AppTest(app)
             var another = await CreateEventAsync(managerId: manager);
             await BuyAsync(user, another);
             await Call((IFavoriteService s) => s.AddAsync(user, another.Id));
+            await AddReviewAsync();
         }
 
         Assert.Equal(before, await CountQueriesAsync(manager, user, ev.Id));
         Assert.All(before.Values, count => Assert.InRange(count, 1, 5));
+
+        async Task AddReviewAsync()
+        {
+            var author = (await CreateUserAsync()).Id;
+            await Db(db =>
+            {
+                db.Reviews.Add(new Review { EventId = ev.Id, UserId = author, Rating = 4 });
+                return db.SaveChangesAsync();
+            });
+        }
     }
 
     [Fact]
@@ -71,6 +85,9 @@ public class QueryTests(TestApp app) : AppTest(app)
             ["event search"] = () => Get<IEventService>().SearchAsync(new EventFilterViewModel(), userId),
             ["API event list"] = () => Get<IEventService>().GetPageAsync(new EventFilterViewModel(), 50),
             ["event details"] = () => Get<IEventService>().GetDetailsAsync(eventId, userId),
+            ["event reviews"] = () => Get<IReviewService>().GetForEventAsync(eventId, 1, 10, userId),
+            ["manager reviews"] = () => Get<IManagerReviewService>().GetReviewsAsync(managerId, null, 1),
+            ["admin reviews"] = () => Get<IAdminReviewService>().GetReviewsAsync(null, 1),
             ["my favorites"] = () => Get<IFavoriteService>().GetFavoritesAsync(userId),
             ["my tickets"] = () => Get<ITicketService>().GetMyTicketsAsync(userId),
             ["profile"] = () => Get<IProfileService>().GetProfileAsync(userId),

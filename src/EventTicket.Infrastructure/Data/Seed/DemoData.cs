@@ -192,4 +192,34 @@ internal static class DemoData
             return order;
         }
     }
+
+    /// <summary>Every author has a paid ticket for the event in <see cref="CreateOrders"/>.</summary>
+    public static List<Review> CreateReviews(IReadOnlyList<Event> events, IReadOnlyList<AppUser> customers)
+    {
+        return
+        [
+            NewReview(0, "Autumn Jazz Night", 5, "Wonderful evening! The mugham part was the highlight for me."),
+            NewReview(1, "Autumn Jazz Night", 4, "Great music and a good view from the VIP seats, but the queue at the entrance was long.",
+                "Thank you, Elvin! We will open more entrances next time."),
+            NewReview(2, "Baku Developer Day", 4, "The cloud workshop was very practical. I would like more time for questions."),
+            NewReview(3, "Baku Developer Day", 2, "Interesting talks, but the hall was too hot and the schedule ran late.",
+                "We are sorry about that. We have passed your comment on to the venue."),
+            NewReview(4, "Sumgait Boxing Evening", 5, comment: null),
+        ];
+
+        Review NewReview(int customer, string eventTitle, int rating, string? comment, string? reply = null)
+        {
+            var ev = events.Single(e => e.Title == eventTitle);
+            return new Review
+            {
+                Event = ev,
+                User = customers[customer],
+                Rating = rating,
+                Comment = comment,
+                CreatedAt = ev.EndDate.AddDays(1).AddHours(customer),
+                ManagerReply = reply,
+                RepliedAt = reply is null ? null : ev.EndDate.AddDays(2)
+            };
+        }
+    }
 }

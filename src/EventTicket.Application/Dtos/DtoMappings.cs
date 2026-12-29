@@ -28,6 +28,22 @@ public static class DtoMappings
         BakuTime.WithOffset(ev.StartDate), BakuTime.WithOffset(ev.EndDate), ev.IsOnSale,
         ev.TicketTypes.Select(t => new TicketTypeDto(t.Id, t.Name, t.Price, t.Remaining)).ToList());
 
+    public static EventReviewsDto ToDto(this EventReviewsViewModel reviews, ReviewQueryDto query)
+    {
+        // As with events, a page after the last one is empty.
+        var list = reviews.Reviews;
+        var items = query.Page > list.TotalPages ? [] : list.Items.Select(ToDto).ToList();
+
+        return new EventReviewsDto(
+            reviews.AverageRating,
+            reviews.Breakdown,
+            new PagedDto<ReviewDto>(items, query.Page, query.PageSize, list.TotalCount, list.TotalPages));
+    }
+
+    public static ReviewDto ToDto(this ReviewViewModel review) => new(
+        review.Id, review.AuthorName, review.Rating, review.Comment, BakuTime.WithOffset(review.CreatedAt),
+        review.ManagerReply, review.RepliedAt is { } repliedAt ? BakuTime.WithOffset(repliedAt) : null);
+
     public static CategoryDto ToDto(this CategoryViewModel category) => new(category.Id, category.Name);
 
     public static VenueDto ToDto(this VenueViewModel venue) =>

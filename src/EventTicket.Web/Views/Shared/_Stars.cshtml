@@ -1,0 +1,5 @@
+@model double
+@{
+    var text = Model.ToString("0.#");
+}
+<span class="stars" style="--rating: @text" role="img" aria-label="@text out of 5 stars"></span>

@@ -19,6 +19,7 @@ internal static class EventCards
         StartDate = e.StartDate.AddHours(BakuTime.UtcOffsetHours),
         MinPrice = e.TicketTypes.Min(t => (decimal?)t.Price),
         IsSoldOut = !e.TicketTypes.Any(t => t.SoldCount < t.Quantity),
-        IsFavorite = userId != null && e.Favorites.Any(f => f.UserId == userId)
+        IsFavorite = userId != null && e.Favorites.Any(f => f.UserId == userId),
+        AverageRating = e.Reviews.Where(r => !r.IsHidden).Average(r => (double?)r.Rating)
     };
 }
