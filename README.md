@@ -91,6 +91,17 @@ Open pages are updated through SignalR:
 
 Pages reconnect on their own and then read the current numbers again. Messages are not stored, so someone without an open page does not get them later. A reverse proxy has to allow WebSockets. The app has to run as a single instance; several instances would need a SignalR backplane such as Redis.
 
+## Reserved seating
+
+A venue can have a seating plan with sections, rows and seats (Admin → Venues). For an event at such a venue, the manager can choose reserved seating and set the ticket type of every row. All other events have general admission.
+
+- Buyers choose their seats on a live map. A seat is held for 10 minutes, and one user can hold up to 10 seats.
+- The primary key of the table `SoldSeats` (event and seat) guarantees that a seat is sold only once per event. A refund frees it.
+- Seats that are sold for an event that has not ended cannot be renamed or removed from the plan.
+- The API shows the seats of tickets, but seats can only be bought on the website.
+
+The demo data has one such event, "Chamber Music Evening". It is only added to an empty database, so an existing development database does not get it.
+
 ## API
 
 The REST API is under `/api`. In Development its documentation is at `/scalar`, and the OpenAPI document at `/openapi/v1.json`.

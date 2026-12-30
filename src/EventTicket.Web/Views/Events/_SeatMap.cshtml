@@ -71,16 +71,21 @@
                             }
                         </div>
                     </div>
+                    @if (canSelect)
+                    {
+                        <div class="seat-bar">
+                            <div id="seat-time" hidden>@L["Held for you for another"] <strong id="seat-countdown" class="text-nowrap" role="timer"></strong></div>
+                            <div id="seat-message" class="small" role="status"></div>
+                        </div>
+                    }
                 </div>
                 @if (canSelect)
                 {
                     <div class="col-lg-4">
                         <div class="seat-summary">
                             <h3 class="h5">@L["Your seats"]</h3>
-                            <div id="seat-message" class="small mb-2" role="status"></div>
                             <p id="seat-none" class="text-secondary">@L["No seats selected yet."]</p>
                             <div id="seat-selection" hidden>
-                                <p class="mb-2">@L["Held for you for another"] <strong id="seat-countdown" class="text-nowrap" role="timer"></strong></p>
                                 <ul id="seat-list" class="list-group mb-3"></ul>
                                 <p class="d-flex justify-content-between"><span>@L["Price"]</span> <strong id="seat-total"></strong></p>
                             </div>

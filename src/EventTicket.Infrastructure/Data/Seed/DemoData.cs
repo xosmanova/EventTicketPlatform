@@ -8,6 +8,8 @@ namespace EventTicket.Infrastructure.Data.Seed;
 /// <summary>Builds the demo entities. Dates are relative to today so the data never goes stale.</summary>
 internal static class DemoData
 {
+    private const string ReservedSeatingEvent = "Chamber Music Evening";
+
     public static List<(AppUser User, string Role)> CreateUsers(DateTime today)
     {
         return
@@ -48,6 +50,13 @@ internal static class DemoData
         var sumgaitSports = new Venue { Name = "Sumgait Sports Palace", City = "Sumgait", Address = "Sulh Street 7", Capacity = 3000, Latitude = 40.589854m, Longitude = 49.677094m };
         var shekiCenter = new Venue { Name = "Sheki Cultural Center", City = "Sheki", Address = "M. F. Akhundzade Avenue 32", Capacity = 400, Latitude = 41.200392m, Longitude = 47.187187m };
 
+        // The only venue with a seating plan.
+        var chamberHall = new Venue
+        {
+            Name = "Khazar Chamber Hall", City = "Baku", Address = "Nizami Street 95", Capacity = 120,
+            SeatSections = [NewSection("Parterre", 1, rows: 6, seats: 14), NewSection("Balcony", 2, rows: 2, seats: 12)]
+        };
+
         var (first, second) = (managers[0], managers[1]);
 
         return
@@ -86,6 +95,11 @@ internal static class DemoData
                 kids, cityTheatre, second, startsInDays: 9, hour: 12, durationHours: 1, EventStatus.Approved,
                 [Type("Child", 8, 300), Type("Adult", 12, 250)]),
 
+            // The rows of its ticket types are in CreateSeatRows, and the quantities are the seats in these rows.
+            NewEvent(ReservedSeatingEvent, "String quartets by Gara Garayev, Fikrat Amirov and Shostakovich. Choose your own seats.",
+                concert, chamberHall, first, startsInDays: 21, hour: 19, durationHours: 2, EventStatus.Approved,
+                [Type("Balcony", 20, 24), Type("Standard", 35, 56), Type("VIP", 60, 28)], hasReservedSeating: true),
+
             // Waiting for admin approval
             NewEvent("Comedy Evening in Ganja", "Two one-act comedies by a touring theatre company.",
                 theatre, ganjaHall, first, startsInDays: 50, hour: 19, durationHours: 2, EventStatus.Pending,
@@ -107,12 +121,26 @@ internal static class DemoData
                 [Type("Standard", 18, 300), Type("VIP", 45, 40)]),
         ];
 
+        static SeatSection NewSection(string name, int position, int rows, int seats) => new()
+        {
+            Name = name,
+            Position = position,
+            Rows = Enumerable.Range(1, rows)
+                .Select(row => new SeatRow
+                {
+                    Name = $"{row}",
+                    Position = row,
+                    Seats = Enumerable.Range(1, seats).Select(number => new Seat { Number = number }).ToList()
+                })
+                .ToList()
+        };
+
         static TicketType Type(string name, decimal price, int quantity) =>
             new() { Name = name, Price = price, Quantity = quantity };
 
         Event NewEvent(string title, string description, Category category, Venue venue, AppUser manager,
             int startsInDays, int hour, int durationHours, EventStatus status, List<TicketType> ticketTypes,
-            string? rejectionReason = null)
+            string? rejectionReason = null, bool hasReservedSeating = false)
         {
             var start = today.AddDays(startsInDays).AddHours(hour - BakuTime.UtcOffsetHours);
             return new Event
@@ -128,9 +156,25 @@ internal static class DemoData
                 Category = category,
                 Venue = venue,
                 Manager = manager,
+                HasReservedSeating = hasReservedSeating,
                 TicketTypes = ticketTypes
             };
         }
+    }
+
+    /// <summary>VIP is in the first two rows of the parterre, Standard behind it, and the balcony has its own type.</summary>
+    public static List<EventSeatRow> CreateSeatRows(IReadOnlyList<Event> events)
+    {
+        var ev = events.Single(e => e.Title == ReservedSeatingEvent);
+        return ev.Venue.SeatSections
+            .SelectMany(s => s.Rows, (section, row) => new EventSeatRow
+            {
+                Event = ev,
+                SeatRow = row,
+                TicketType = ev.TicketTypes.Single(t =>
+                    t.Name == (section.Name == "Balcony" ? "Balcony" : row.Position <= 2 ? "VIP" : "Standard"))
+            })
+            .ToList();
     }
 
     public static List<Order> CreateOrders(IReadOnlyList<Event> events, IReadOnlyList<AppUser> customers, DateTime today)
@@ -149,10 +193,27 @@ internal static class DemoData
             NewOrder(1, "The Merchant's Daughter", 6, OrderStatus.Paid, checkedIn: false, ("Standard", 2)),
             NewOrder(2, "Puppet Tales for Children", 5, OrderStatus.Paid, checkedIn: false, ("Child", 2), ("Adult", 1)),
             NewOrder(3, "Startup Summit Azerbaijan", 3, OrderStatus.Paid, checkedIn: false, ("Business", 1)),
+            WithSeats(NewOrder(2, ReservedSeatingEvent, 4, OrderStatus.Paid, checkedIn: false, ("VIP", 2)), "Parterre", row: 1, firstSeat: 7),
+            WithSeats(NewOrder(3, ReservedSeatingEvent, 2, OrderStatus.Paid, checkedIn: false, ("Standard", 3)), "Parterre", row: 4, firstSeat: 5),
             NewOrder(4, "Winter Futsal Cup Final", 1, OrderStatus.Pending, checkedIn: false, ("Standard", 3)),
             NewOrder(1, "Symphony Under the Stars", 8, OrderStatus.Cancelled, checkedIn: false, ("VIP", 1)),
             NewOrder(0, "Acoustic Evening in Sheki", 14, OrderStatus.Refunded, checkedIn: false, ("Standard", 2)),
         ];
+
+        // Gives the tickets seats next to each other. The row must be one of their ticket type.
+        Order WithSeats(Order order, string sectionName, int row, int firstSeat)
+        {
+            foreach (var (index, ticket) in order.Tickets.Index())
+            {
+                var ev = events.Single(e => e.TicketTypes.Contains(ticket.TicketType));
+                var seatRow = ev.Venue.SeatSections.Single(s => s.Name == sectionName).Rows.Single(r => r.Position == row);
+                var seat = seatRow.Seats.Single(s => s.Number == firstSeat + index);
+                (ticket.SeatSection, ticket.SeatRow, ticket.SeatNumber) = (sectionName, seatRow.Name, seat.Number);
+                ticket.SoldSeat = new SoldSeat { Event = ev, Seat = seat };
+            }
+
+            return order;
+        }
 
         Order NewOrder(int customer, string eventTitle, int daysAgo, OrderStatus status, bool checkedIn,
             params (string TypeName, int Count)[] items)

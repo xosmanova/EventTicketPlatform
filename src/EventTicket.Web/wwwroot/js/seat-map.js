@@ -78,6 +78,7 @@
         const seats = [...mine.values()];
         document.getElementById('seat-none').hidden = seats.length > 0;
         document.getElementById('seat-selection').hidden = seats.length === 0;
+        document.getElementById('seat-time').hidden = seats.length === 0;
         document.getElementById('seat-total').textContent = formatAzn(seats.reduce((sum, seat) => sum + seat.price, 0));
 
         list.replaceChildren(...seats.map(seat => {
