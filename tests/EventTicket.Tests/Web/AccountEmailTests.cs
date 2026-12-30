@@ -169,9 +169,16 @@ public class AccountEmailTests(TestApp app) : WebTest(app)
     {
         var unknown = $"{Guid.NewGuid():N}@example.com";
 
-        Assert.Equal(await ForgotAsync((await CreateUserAsync()).Email!), await ForgotAsync(unknown));
+        Assert.Equal(WithoutToken(await ForgotAsync((await CreateUserAsync()).Email!)), WithoutToken(await ForgotAsync(unknown)));
 
         Assert.Empty(await EmailsToAsync(unknown));
+
+        // The antiforgery token of the language switcher is random.
+        static string WithoutToken(string page)
+        {
+            Assert.Matches(AntiforgeryToken(), page);
+            return AntiforgeryToken().Replace(page, "");
+        }
     }
 
     [Fact]

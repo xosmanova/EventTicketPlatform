@@ -1,6 +1,8 @@
 using EventTicket.Application.Interfaces;
+using EventTicket.Domain.Constants;
 using EventTicket.Infrastructure.Data;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.SqlClient;
@@ -48,6 +50,17 @@ public class TestApp : WebApplicationFactory<Program>, IAsyncLifetime
             services.ConfigureDbContext<AppDbContext>(options => options.AddInterceptors(Queries));
             services.AddSingleton<IEmailSender>(Emails);
         });
+    }
+
+    /// <summary>
+    /// Clients use English, because most tests compare English texts. LocalizationTests checks the other languages.
+    /// </summary>
+    protected override void ConfigureClient(HttpClient client)
+    {
+        base.ConfigureClient(client);
+        var culture = CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(Languages.English));
+        client.DefaultRequestHeaders.Add("Cookie", $"{CookieRequestCultureProvider.DefaultCookieName}={culture}");
+        client.DefaultRequestHeaders.Add("Accept-Language", Languages.English);
     }
 
     public async Task InitializeAsync()

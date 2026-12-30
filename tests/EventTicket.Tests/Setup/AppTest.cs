@@ -1,3 +1,4 @@
+using EventTicket.Application.Common;
 using EventTicket.Application.Dtos;
 using EventTicket.Application.Emails;
 using EventTicket.Application.Interfaces;
@@ -14,11 +15,21 @@ namespace EventTicket.Tests.Setup;
 
 /// <summary>Base class for tests that use the database. Every test creates its own users and events.</summary>
 [Collection(AppCollection.Name)]
-public abstract class AppTest(TestApp app)
+public abstract class AppTest : IDisposable
 {
+    private readonly IDisposable _language = CurrentLanguage.Use(Languages.English);
+
+    protected AppTest(TestApp app) => App = app;
+
     protected const string Password = "Test-password-1";
 
-    protected TestApp App { get; } = app;
+    protected TestApp App { get; }
+
+    public void Dispose()
+    {
+        _language.Dispose();
+        GC.SuppressFinalize(this);
+    }
 
     /// <summary>Calls a service in its own scope, like a separate web request.</summary>
     protected async Task<TResult> Call<TService, TResult>(Func<TService, Task<TResult>> action) where TService : notnull
@@ -33,11 +44,15 @@ public abstract class AppTest(TestApp app)
     protected static Task<TResult[]> AtOnce<TResult>(int times, Func<int, Task<TResult>> action) =>
         Task.WhenAll(Enumerable.Range(0, times).Select(i => Task.Run(() => action(i))));
 
-    protected Task<AppUser> CreateUserAsync(string role = RoleNames.User, bool confirmed = true) =>
+    protected Task<AppUser> CreateUserAsync(
+        string role = RoleNames.User, bool confirmed = true, string language = Languages.English) =>
         Call(async (UserManager<AppUser> users) =>
         {
             var email = $"{Guid.NewGuid():N}@example.com";
-            var user = new AppUser { UserName = email, Email = email, FullName = "Test User", EmailConfirmed = confirmed };
+            var user = new AppUser
+            {
+                UserName = email, Email = email, FullName = "Test User", EmailConfirmed = confirmed, PreferredLanguage = language
+            };
             Assert.True((await users.CreateAsync(user, Password)).Succeeded);
             Assert.True((await users.AddToRoleAsync(user, role)).Succeeded);
             return user;
@@ -74,7 +89,7 @@ public abstract class AppTest(TestApp app)
         });
     }
 
-    protected Task<Application.Common.OperationResult<OrderConfirmationDto>> TryBuyAsync(
+    protected Task<OperationResult<OrderConfirmationDto>> TryBuyAsync(
         string userId, TestEvent ev, int quantity = 1, string? code = null) =>
         Call((IOrderService orders) => orders.BuyTicketsAsync(userId, ev.Id, ev.TicketTypeId, quantity, code));
 
@@ -121,7 +136,7 @@ public abstract class AppTest(TestApp app)
         return ev;
     }
 
-    protected Task<Application.Common.OperationResult<ReviewViewModel>> TryReviewAsync(
+    protected Task<OperationResult<ReviewViewModel>> TryReviewAsync(
         string userId, TestEvent ev, int rating = 5, string? comment = "Good") =>
         Call((IReviewService s) => s.CreateAsync(userId, ev.Id, new ReviewFormViewModel { Rating = rating, Comment = comment }));
 
