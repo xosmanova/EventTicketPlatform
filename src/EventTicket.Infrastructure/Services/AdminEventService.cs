@@ -14,6 +14,7 @@ namespace EventTicket.Infrastructure.Services;
 public class AdminEventService(
     AppDbContext db,
     EmailNotifications emails,
+    IRealtimeNotifier realtime,
     TimeProvider timeProvider,
     IStringLocalizer<Texts> texts)
     : IAdminEventService
@@ -27,6 +28,9 @@ public class AdminEventService(
         ToPageAsync(
             db.Events.Where(e => e.Status == EventStatus.Pending).OrderBy(e => e.StartDate).ThenBy(e => e.Id),
             pageNumber);
+
+    public Task<int> GetPendingCountAsync(CancellationToken cancellationToken) =>
+        db.Events.CountAsync(e => e.Status == EventStatus.Pending, cancellationToken);
 
     public Task<PagedResult<AdminEventViewModel>> GetEventsAsync(EventStatus? status, int pageNumber) =>
         ToPageAsync(
@@ -81,6 +85,7 @@ public class AdminEventService(
             return await GetFailureAsync(eventId, texts["Only pending events that have not started yet can be approved."]);
         }
 
+        realtime.EventApproved(eventId);
         await emails.EventApprovedAsync(eventId);
         return OperationResult.Success();
     }
@@ -104,6 +109,7 @@ public class AdminEventService(
             return await GetFailureAsync(eventId, texts["Only pending events can be rejected."]);
         }
 
+        realtime.EventRejected(eventId, reason);
         await emails.EventRejectedAsync(eventId, reason);
         return OperationResult.Success();
     }

@@ -15,6 +15,7 @@ namespace EventTicket.Infrastructure.Services;
 public class OrderService(
     AppDbContext db,
     EmailNotifications emails,
+    IRealtimeNotifier realtime,
     TimeProvider timeProvider,
     IStringLocalizer<Texts> texts) : IOrderService
 {
@@ -128,6 +129,7 @@ public class OrderService(
         db.Orders.Add(order);
         await db.SaveChangesAsync();
         await transaction.CommitAsync();
+        realtime.TicketsChanged(eventId);
         await emails.OrderPaidAsync(order.Id);
 
         return OperationResult<OrderConfirmationDto>.Success(new OrderConfirmationDto(

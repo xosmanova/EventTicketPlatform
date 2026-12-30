@@ -105,6 +105,9 @@
   <data name="An admin has to approve the event before it appears on the site." xml:space="preserve">
     <value>Мероприятие появится на сайте после одобрения администратором.</value>
   </data>
+  <data name="An administrator cancelled your event. All paid orders were refunded." xml:space="preserve">
+    <value>Администратор отменил ваше мероприятие. Деньги за все оплаченные заказы возвращены.</value>
+  </data>
   <data name="An administrator has hidden this review, so it cannot be deleted." xml:space="preserve">
     <value>Администратор скрыл этот отзыв, поэтому его нельзя удалить.</value>
   </data>
@@ -198,6 +201,9 @@
   <data name="Change the role of {0}? This logs them out." xml:space="preserve">
     <value>Изменить роль пользователя {0}? Его сеанс будет завершён.</value>
   </data>
+  <data name="Changed event waiting for approval" xml:space="preserve">
+    <value>Изменённое мероприятие ожидает одобрения</value>
+  </data>
   <data name="Check in" xml:space="preserve">
     <value>Отметить вход</value>
   </data>
@@ -242,6 +248,9 @@
   </data>
   <data name="Clear" xml:space="preserve">
     <value>Сбросить</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрыть</value>
   </data>
   <data name="Code" xml:space="preserve">
     <value>Код</value>
@@ -296,6 +305,9 @@
   </data>
   <data name="Current event image" xml:space="preserve">
     <value>Текущее изображение мероприятия</value>
+  </data>
+  <data name="Current events" xml:space="preserve">
+    <value>Текущие мероприятия</value>
   </data>
   <data name="Current password" xml:space="preserve">
     <value>Текущий пароль</value>
@@ -650,6 +662,9 @@
   </data>
   <data name="Name" xml:space="preserve">
     <value>Название</value>
+  </data>
+  <data name="New event waiting for approval" xml:space="preserve">
+    <value>Новое мероприятие ожидает одобрения</value>
   </data>
   <data name="New password" xml:space="preserve">
     <value>Новый пароль</value>
@@ -1109,6 +1124,9 @@
   </data>
   <data name="The maximum cannot be lower than the {0} times the code was already used." xml:space="preserve">
     <value>Максимум не может быть меньше числа уже сделанных использований ({0}).</value>
+  </data>
+  <data name="The numbers have changed. Reload the page to update the list." xml:space="preserve">
+    <value>Данные изменились. Обновите страницу, чтобы увидеть актуальный список.</value>
   </data>
   <data name="The order was refunded and its tickets are no longer valid." xml:space="preserve">
     <value>Деньги за заказ возвращены, его билеты больше не действительны.</value>

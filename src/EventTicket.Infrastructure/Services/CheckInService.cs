@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class CheckInService(AppDbContext db, TimeProvider timeProvider) : ICheckInService
+public class CheckInService(AppDbContext db, IRealtimeNotifier realtime, TimeProvider timeProvider) : ICheckInService
 {
     public async Task<CheckInResultViewModel> CheckInAsync(string managerId, string code)
     {
@@ -30,6 +30,7 @@ public class CheckInService(AppDbContext db, TimeProvider timeProvider) : ICheck
             .Select(t => new
             {
                 t.CheckedInAt,
+                t.TicketType.EventId,
                 t.TicketType.Event.ManagerId,
                 EventTitle = t.TicketType.Event.Title,
                 EventStartDate = t.TicketType.Event.StartDate,
@@ -48,6 +49,11 @@ public class CheckInService(AppDbContext db, TimeProvider timeProvider) : ICheck
         if (ticket.ManagerId != managerId)
         {
             return new CheckInResultViewModel { Status = CheckInStatus.OtherManagersEvent };
+        }
+
+        if (checkedIn)
+        {
+            realtime.TicketCheckedIn(ticket.EventId);
         }
 
         return new CheckInResultViewModel

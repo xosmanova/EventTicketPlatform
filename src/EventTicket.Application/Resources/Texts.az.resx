@@ -105,6 +105,9 @@
   <data name="An admin has to approve the event before it appears on the site." xml:space="preserve">
     <value>Tədbir saytda görünməzdən əvvəl admin onu təsdiqləməlidir.</value>
   </data>
+  <data name="An administrator cancelled your event. All paid orders were refunded." xml:space="preserve">
+    <value>Administrator tədbirinizi ləğv etdi. Bütün ödənilmiş sifarişlərin pulu qaytarıldı.</value>
+  </data>
   <data name="An administrator has hidden this review, so it cannot be deleted." xml:space="preserve">
     <value>Administrator bu rəyi gizlədib, ona görə onu silmək olmaz.</value>
   </data>
@@ -198,6 +201,9 @@
   <data name="Change the role of {0}? This logs them out." xml:space="preserve">
     <value>{0} – rolu dəyişdirilsin? İstifadəçi hesabından çıxarılacaq.</value>
   </data>
+  <data name="Changed event waiting for approval" xml:space="preserve">
+    <value>Dəyişdirilmiş tədbir təsdiq gözləyir</value>
+  </data>
   <data name="Check in" xml:space="preserve">
     <value>Girişi qeyd et</value>
   </data>
@@ -242,6 +248,9 @@
   </data>
   <data name="Clear" xml:space="preserve">
     <value>Təmizlə</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Bağla</value>
   </data>
   <data name="Code" xml:space="preserve">
     <value>Kod</value>
@@ -296,6 +305,9 @@
   </data>
   <data name="Current event image" xml:space="preserve">
     <value>Tədbirin hazırkı şəkli</value>
+  </data>
+  <data name="Current events" xml:space="preserve">
+    <value>Cari tədbirlər</value>
   </data>
   <data name="Current password" xml:space="preserve">
     <value>Hazırkı şifrə</value>
@@ -650,6 +662,9 @@
   </data>
   <data name="Name" xml:space="preserve">
     <value>Ad</value>
+  </data>
+  <data name="New event waiting for approval" xml:space="preserve">
+    <value>Yeni tədbir təsdiq gözləyir</value>
   </data>
   <data name="New password" xml:space="preserve">
     <value>Yeni şifrə</value>
@@ -1109,6 +1124,9 @@
   </data>
   <data name="The maximum cannot be lower than the {0} times the code was already used." xml:space="preserve">
     <value>Maksimum say kodun indiyədək istifadə sayından ({0}) az ola bilməz.</value>
+  </data>
+  <data name="The numbers have changed. Reload the page to update the list." xml:space="preserve">
+    <value>Rəqəmlər dəyişib. Siyahını yeniləmək üçün səhifəni yeniləyin.</value>
   </data>
   <data name="The order was refunded and its tickets are no longer valid." xml:space="preserve">
     <value>Sifarişin pulu qaytarıldı və biletləri artıq etibarsızdır.</value>

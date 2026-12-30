@@ -105,6 +105,9 @@
   <data name="An admin has to approve the event before it appears on the site." xml:space="preserve">
     <value>An admin has to approve the event before it appears on the site.</value>
   </data>
+  <data name="An administrator cancelled your event. All paid orders were refunded." xml:space="preserve">
+    <value>An administrator cancelled your event. All paid orders were refunded.</value>
+  </data>
   <data name="An administrator has hidden this review, so it cannot be deleted." xml:space="preserve">
     <value>An administrator has hidden this review, so it cannot be deleted.</value>
   </data>
@@ -198,6 +201,9 @@
   <data name="Change the role of {0}? This logs them out." xml:space="preserve">
     <value>Change the role of {0}? This logs them out.</value>
   </data>
+  <data name="Changed event waiting for approval" xml:space="preserve">
+    <value>Changed event waiting for approval</value>
+  </data>
   <data name="Check in" xml:space="preserve">
     <value>Check in</value>
   </data>
@@ -242,6 +248,9 @@
   </data>
   <data name="Clear" xml:space="preserve">
     <value>Clear</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
   </data>
   <data name="Code" xml:space="preserve">
     <value>Code</value>
@@ -296,6 +305,9 @@
   </data>
   <data name="Current event image" xml:space="preserve">
     <value>Current event image</value>
+  </data>
+  <data name="Current events" xml:space="preserve">
+    <value>Current events</value>
   </data>
   <data name="Current password" xml:space="preserve">
     <value>Current password</value>
@@ -650,6 +662,9 @@
   </data>
   <data name="Name" xml:space="preserve">
     <value>Name</value>
+  </data>
+  <data name="New event waiting for approval" xml:space="preserve">
+    <value>New event waiting for approval</value>
   </data>
   <data name="New password" xml:space="preserve">
     <value>New password</value>
@@ -1109,6 +1124,9 @@
   </data>
   <data name="The maximum cannot be lower than the {0} times the code was already used." xml:space="preserve">
     <value>The maximum cannot be lower than the {0} times the code was already used.</value>
+  </data>
+  <data name="The numbers have changed. Reload the page to update the list." xml:space="preserve">
+    <value>The numbers have changed. Reload the page to update the list.</value>
   </data>
   <data name="The order was refunded and its tickets are no longer valid." xml:space="preserve">
     <value>The order was refunded and its tickets are no longer valid.</value>

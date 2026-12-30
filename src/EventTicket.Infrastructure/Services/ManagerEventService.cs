@@ -11,7 +11,13 @@ using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, TimeProvider timeProvider, IStringLocalizer<Texts> texts) : IManagerEventService
+public class ManagerEventService(
+    AppDbContext db,
+    IFileStorage fileStorage,
+    IRealtimeNotifier realtime,
+    TimeProvider timeProvider,
+    IStringLocalizer<Texts> texts)
+    : IManagerEventService
 {
     private const int DashboardEventCount = 5;
 
@@ -78,9 +84,13 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
         var ev = new Event { ManagerId = managerId, CreatedAt = UtcNow };
         var result = await SaveAsync(ev, form, image);
 
-        return result.Succeeded
-            ? OperationResult<int>.Success(ev.Id)
-            : OperationResult<int>.Failure([.. result.Errors]);
+        if (!result.Succeeded)
+        {
+            return OperationResult<int>.Failure([.. result.Errors]);
+        }
+
+        realtime.EventSubmitted(ev.Id, isNew: true);
+        return OperationResult<int>.Success(ev.Id);
     }
 
     public async Task<OperationResult> UpdateAsync(string managerId, int eventId, EventFormViewModel form, FileUpload? image)
@@ -94,9 +104,18 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
             return OperationResult.NotFound();
         }
 
-        return IsEditable(ev)
-            ? await SaveAsync(ev, form, image, transaction)
-            : OperationResult.Failure(ManagerEventRules.NotEditableMessage(texts));
+        if (!IsEditable(ev))
+        {
+            return OperationResult.Failure(ManagerEventRules.NotEditableMessage(texts));
+        }
+
+        var result = await SaveAsync(ev, form, image, transaction);
+        if (result.Succeeded)
+        {
+            realtime.EventSubmitted(eventId, isNew: false);
+        }
+
+        return result;
     }
 
     private async Task<OperationResult> SaveAsync(

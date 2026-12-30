@@ -9,7 +9,12 @@ using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider, IStringLocalizer<Texts> texts) : IManagerTicketTypeService
+public class ManagerTicketTypeService(
+    AppDbContext db,
+    IRealtimeNotifier realtime,
+    TimeProvider timeProvider,
+    IStringLocalizer<Texts> texts)
+    : IManagerTicketTypeService
 {
     public async Task<EventTicketTypesViewModel?> GetForEventAsync(string managerId, int eventId)
     {
@@ -82,6 +87,7 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
 
         await db.SaveChangesAsync();
         await transaction.CommitAsync();
+        realtime.TicketsChanged(eventId);
         return OperationResult.Success();
     }
 
@@ -123,6 +129,7 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
         if (updated > 0)
         {
             await transaction.CommitAsync();
+            realtime.TicketsChanged(eventId.Value);
             return OperationResult.Success();
         }
 
@@ -141,6 +148,10 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
     public async Task<OperationResult> DeleteAsync(string managerId, int ticketTypeId)
     {
         var editableEventIds = EditableEvents(managerId).Select(e => e.Id);
+        var eventId = await OwnTicketTypes(managerId)
+            .Where(t => t.Id == ticketTypeId)
+            .Select(t => t.EventId)
+            .SingleOrDefaultAsync();
 
         // Cancelled and refunded orders still have tickets, so those block deleting as well.
         var deleted = await db.TicketTypes
@@ -153,6 +164,7 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
 
         if (deleted > 0)
         {
+            realtime.TicketsChanged(eventId);
             return OperationResult.Success();
         }
 
