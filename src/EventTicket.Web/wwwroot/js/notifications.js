@@ -12,7 +12,7 @@
     }
 
     function showToast(notification) {
-        const toast = create('div', 'toast border-' + notification.color);
+        const toast = create('div', 'toast bg-body border-' + notification.color);
         toast.setAttribute('role', 'status');
 
         const close = create('button', 'btn-close ms-2');
