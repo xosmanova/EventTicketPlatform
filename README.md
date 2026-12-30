@@ -55,6 +55,12 @@ Links that are used outside the website (shared links, their preview images and 
 App__BaseUrl=https://example.com
 ```
 
+## Languages
+
+The website, emails, ticket PDFs and API messages are in Azerbaijani (default), English and Russian. Visitors choose a language in the navigation bar; for users who are logged in, the choice is also saved on their profile and used for their emails and PDFs. The API follows the `Accept-Language` header.
+
+The texts are in `src/EventTicket.Application/Resources/Texts.<language>.resx`. A new text needs an entry in all three files, otherwise a test fails.
+
 ## Email
 
 The app sends emails for registration, forgotten passwords, orders, refunds, cancelled events and event approvals. New users have to confirm their email address before they can buy tickets. The demo users are already confirmed.
