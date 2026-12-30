@@ -1,0 +1,23 @@
+@model EventDetailsViewModel
+@* The script discount.js needs the form around it. *@
+
+<div class="mb-3" id="discount" data-error="@L["The code could not be checked. Try again."]" data-url="@Url.Action("Price", Model.HasReservedSeating ? "Seats" : "Events", new { id = Model.Id })"
+     data-login-url="@Url.Action("Login", "Account", new { returnUrl = Url.Action("Details", new { id = Model.Id }) })">
+    <label asp-for="Purchase.DiscountCode" class="form-label"></label>
+    <div class="input-group">
+        <input asp-for="Purchase.DiscountCode" class="form-control text-uppercase" placeholder="@L["Optional"]" autocomplete="off" aria-describedby="discount-message" />
+        <button type="button" class="btn btn-outline-secondary">@L["Apply"]</button>
+    </div>
+    <span asp-validation-for="Purchase.DiscountCode" class="text-danger small"></span>
+    <div id="discount-message" class="text-danger small" role="alert"></div>
+    <div role="status">
+        <dl id="discount-summary" class="row mt-3 mb-0" hidden>
+            <dt class="col-6 fw-normal">@L["Price"]</dt>
+            <dd class="col-6 text-end mb-1" data-price="subtotal"></dd>
+            <dt class="col-6 fw-normal">@L["Discount"]</dt>
+            <dd class="col-6 text-end mb-1" data-price="discount"></dd>
+            <dt class="col-6">@L["Total"]</dt>
+            <dd class="col-6 text-end fw-semibold mb-0" data-price="total"></dd>
+        </dl>
+    </div>
+</div>

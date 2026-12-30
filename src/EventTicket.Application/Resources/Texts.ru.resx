@@ -192,6 +192,9 @@
   <data name="Browse events" xml:space="preserve">
     <value>Смотреть мероприятия</value>
   </data>
+  <data name="Buy seats" xml:space="preserve">
+    <value>Купить места</value>
+  </data>
   <data name="Buy tickets" xml:space="preserve">
     <value>Купить билеты</value>
   </data>
@@ -275,6 +278,9 @@
   </data>
   <data name="Choose the ticket type of every row. Rows without a ticket type are not on sale." xml:space="preserve">
     <value>Выберите тип билета для каждого ряда. Ряды без типа билета не продаются.</value>
+  </data>
+  <data name="Choose your seats" xml:space="preserve">
+    <value>Выберите места</value>
   </data>
   <data name="Choose…" xml:space="preserve">
     <value>Выберите…</value>
@@ -567,6 +573,9 @@
   <data name="Forgot your password?" xml:space="preserve">
     <value>Забыли пароль?</value>
   </data>
+  <data name="Free" xml:space="preserve">
+    <value>Свободно</value>
+  </data>
   <data name="From" xml:space="preserve">
     <value>С даты</value>
   </data>
@@ -593,6 +602,12 @@
   </data>
   <data name="Go to the home page" xml:space="preserve">
     <value>На главную</value>
+  </data>
+  <data name="Held by someone else" xml:space="preserve">
+    <value>Выбрано другим покупателем</value>
+  </data>
+  <data name="Held for you for another" xml:space="preserve">
+    <value>Забронировано за вами, осталось:</value>
   </data>
   <data name="Hello {0}," xml:space="preserve">
     <value>Здравствуйте, {0}!</value>
@@ -738,6 +753,9 @@
   <data name="No reviews found." xml:space="preserve">
     <value>Отзывы не найдены.</value>
   </data>
+  <data name="No seats selected yet." xml:space="preserve">
+    <value>Места ещё не выбраны.</value>
+  </data>
   <data name="No tickets have been sold yet." xml:space="preserve">
     <value>Билеты ещё не проданы.</value>
   </data>
@@ -761,6 +779,9 @@
   </data>
   <data name="Number of seats" xml:space="preserve">
     <value>Количество мест</value>
+  </data>
+  <data name="One minute left to buy your seats." xml:space="preserve">
+    <value>Осталась одна минута, чтобы купить места.</value>
   </data>
   <data name="One or more validation errors occurred." xml:space="preserve">
     <value>Обнаружены ошибки проверки данных.</value>
@@ -927,6 +948,9 @@
   <data name="Remember me" xml:space="preserve">
     <value>Запомнить меня</value>
   </data>
+  <data name="Remove {0}" xml:space="preserve">
+    <value>Убрать: {0}</value>
+  </data>
   <data name="Rename" xml:space="preserve">
     <value>Переименовать</value>
   </data>
@@ -1029,6 +1053,12 @@
   <data name="Search events by title" xml:space="preserve">
     <value>Поиск мероприятий по названию</value>
   </data>
+  <data name="Seat" xml:space="preserve">
+    <value>Место</value>
+  </data>
+  <data name="Seat map" xml:space="preserve">
+    <value>Схема зала</value>
+  </data>
   <data name="Seating" xml:space="preserve">
     <value>Рассадка</value>
   </data>
@@ -1056,11 +1086,20 @@
   <data name="Seats: {0}" xml:space="preserve">
     <value>Места: {0}</value>
   </data>
+  <data name="Section" xml:space="preserve">
+    <value>Сектор</value>
+  </data>
   <data name="Section name" xml:space="preserve">
     <value>Название сектора</value>
   </data>
   <data name="See all events" xml:space="preserve">
     <value>Все мероприятия</value>
+  </data>
+  <data name="Select a seat to hold it for {0} minutes. On a keyboard, move with the arrow keys and select with Enter or Space." xml:space="preserve">
+    <value>Выберите место, и оно будет забронировано на {0} минут. На клавиатуре перемещайтесь стрелками и выбирайте клавишей Enter или пробелом.</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>Выбрано</value>
   </data>
   <data name="Send link" xml:space="preserve">
     <value>Отправить ссылку</value>
@@ -1100,6 +1139,9 @@
   </data>
   <data name="Sorry, this ticket type is sold out." xml:space="preserve">
     <value>К сожалению, билеты этого типа распроданы.</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>Сцена</value>
   </data>
   <data name="Standard" xml:space="preserve">
     <value>Стандарт</value>
@@ -1278,6 +1320,9 @@
   <data name="The rows were saved." xml:space="preserve">
     <value>Ряды сохранены.</value>
   </data>
+  <data name="The seat could not be changed. Try again." xml:space="preserve">
+    <value>Не удалось изменить место. Попробуйте ещё раз.</value>
+  </data>
   <data name="The seating cannot be changed after tickets have been sold, and an event with reserved seating cannot move to another venue." xml:space="preserve">
     <value>После продажи билетов нельзя изменить рассадку, а мероприятие с местами по билетам нельзя перенести на другую площадку.</value>
   </data>
@@ -1316,6 +1361,9 @@
   </data>
   <data name="The ticket type was saved." xml:space="preserve">
     <value>Тип билета сохранён.</value>
+  </data>
+  <data name="The time is up for {0}. Select the seat again if it is still free." xml:space="preserve">
+    <value>Время истекло: {0}. Выберите место снова, если оно ещё свободно.</value>
   </data>
   <data name="The value '{0}' is not valid for {1}." xml:space="preserve">
     <value>Значение «{0}» недопустимо для поля «{1}».</value>
@@ -1740,6 +1788,9 @@
   <data name="Your review:" xml:space="preserve">
     <value>Ваш отзыв:</value>
   </data>
+  <data name="Your seats" xml:space="preserve">
+    <value>Ваши места</value>
+  </data>
   <data name="Your seats are no longer reserved for you. Choose them again on the seat map." xml:space="preserve">
     <value>Ваши места больше не забронированы за вами. Выберите их снова на схеме зала.</value>
   </data>
@@ -1775,6 +1826,15 @@
   </data>
   <data name="{0} holds {1} people, but the seating plan would have {2} seats." xml:space="preserve">
     <value>{0} вмещает {1} человек, но в схеме зала было бы {2} мест.</value>
+  </data>
+  <data name="{0} is free again." xml:space="preserve">
+    <value>{0}: место снова свободно.</value>
+  </data>
+  <data name="{0} is no longer available." xml:space="preserve">
+    <value>{0}: место больше недоступно.</value>
+  </data>
+  <data name="{0} is selected." xml:space="preserve">
+    <value>{0}: место выбрано.</value>
   </data>
   <data name="{0} left" xml:space="preserve">
     <value>Осталось: {0}</value>

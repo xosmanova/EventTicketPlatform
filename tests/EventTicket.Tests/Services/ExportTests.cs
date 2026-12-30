@@ -57,7 +57,8 @@ public class ExportTests(TestApp app) : AppTest(app)
         Assert.Equal(61 + HeaderRows, csv.Count);
         Assert.Equal(61 + HeaderRows, sheet.LastRowUsed()!.RowNumber());
         Assert.Equal(
-            ["Ticket code", "Attendee", "Email", "Ticket type", "Price paid (AZN)", "Discount code", "Order date", "Checked in", "Check-in time"],
+            ["Ticket code", "Attendee", "Email", "Ticket type", "Price paid (AZN)", "Discount code", "Order date", "Checked in", "Check-in time",
+                "Section", "Row", "Seat"],
             csv[0]);
         Assert.Equal(csv[0], sheet.Row(1).CellsUsed().Select(c => c.GetText()));
 

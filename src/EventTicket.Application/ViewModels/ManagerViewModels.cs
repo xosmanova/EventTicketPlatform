@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using EventTicket.Application.Common;
 using EventTicket.Domain.Enums;
 
 namespace EventTicket.Application.ViewModels;
@@ -148,6 +149,10 @@ public class AttendeeViewModel
     public required string FullName { get; init; }
     public string? Email { get; init; }
     public required string TicketTypeName { get; init; }
+
+    /// <summary>Null with general admission.</summary>
+    public SeatLabel? Seat { get; init; }
+
     public DateTime PurchasedAt { get; init; }
     public DateTime? CheckedInAt { get; init; }
 }
@@ -181,6 +186,7 @@ public class CheckInResultViewModel
     public string? EventTitle { get; init; }
     public DateTime? EventStartDate { get; init; }
     public string? TicketTypeName { get; init; }
+    public SeatLabel? Seat { get; init; }
     public string? AttendeeName { get; init; }
     public DateTime? CheckedInAt { get; init; }
 }

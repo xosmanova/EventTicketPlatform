@@ -17,6 +17,10 @@
         @if (Model.EventTitle is not null)
         {
             <div>@Model.AttendeeName · @Model.TicketTypeName</div>
+            @if (Model.Seat is not null)
+            {
+                <div class="fw-semibold">@L.Seat(Model.Seat)</div>
+            }
             <div>@Model.EventTitle, @Model.EventStartDate?.ToString("d MMM yyyy, HH:mm")</div>
         }
         @if (Model.Status == CheckInStatus.AlreadyUsed)

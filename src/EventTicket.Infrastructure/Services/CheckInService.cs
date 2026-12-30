@@ -60,6 +60,7 @@ public class CheckInService(AppDbContext db, IRealtimeNotifier realtime, TimePro
                 EventStatus = t.TicketType.Event.Status,
                 OrderStatus = t.Order.Status,
                 TicketTypeName = t.TicketType.Name,
+                Seat = t.SeatSection == null ? null : new SeatLabel(t.SeatSection, t.SeatRow!, t.SeatNumber!.Value),
                 AttendeeName = t.Order.User.FullName
             })
             .SingleOrDefaultAsync();
@@ -88,6 +89,7 @@ public class CheckInService(AppDbContext db, IRealtimeNotifier realtime, TimePro
             EventTitle = ticket.EventTitle,
             EventStartDate = BakuTime.FromUtc(ticket.EventStartDate),
             TicketTypeName = ticket.TicketTypeName,
+            Seat = ticket.Seat,
             AttendeeName = ticket.AttendeeName,
             CheckedInAt = ticket.CheckedInAt is { } checkedInAt ? BakuTime.FromUtc(checkedInAt) : null
         };

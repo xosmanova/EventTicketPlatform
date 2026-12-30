@@ -1,3 +1,5 @@
+using EventTicket.Application.Common;
+
 namespace EventTicket.Application.ViewModels;
 
 // Used for emails and the ticket PDF. All dates are in Azerbaijan time.
@@ -29,7 +31,9 @@ public class OrderSummaryViewModel
     public required IReadOnlyList<OrderSummaryTicket> Tickets { get; init; }
 }
 
-public record OrderSummaryTicket(string Code, string TicketTypeName, decimal UnitPrice, decimal DiscountAmount)
+/// <param name="Seat">Null with general admission.</param>
+public record OrderSummaryTicket(
+    string Code, string TicketTypeName, decimal UnitPrice, decimal DiscountAmount, SeatLabel? Seat = null)
 {
     public decimal PaidPrice => UnitPrice - DiscountAmount;
 }

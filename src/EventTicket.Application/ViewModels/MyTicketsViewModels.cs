@@ -1,3 +1,5 @@
+using EventTicket.Application.Common;
+
 namespace EventTicket.Application.ViewModels;
 
 public class MyTicketsViewModel
@@ -38,6 +40,10 @@ public class MyTicketViewModel
 {
     public required string Code { get; init; }
     public required string TicketTypeName { get; init; }
+
+    /// <summary>Null with general admission.</summary>
+    public SeatLabel? Seat { get; init; }
+
     public decimal UnitPrice { get; init; }
     public decimal DiscountAmount { get; init; }
     public decimal PaidPrice => UnitPrice - DiscountAmount;

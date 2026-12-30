@@ -132,6 +132,29 @@ public abstract class AppTest : IDisposable
         });
     }
 
+    protected Task<OperationResult<IReadOnlyList<SelectedSeatViewModel>>> HoldAsync(string userId, SeatedEvent ev, int seatId) =>
+        Call((ISeatService s) => s.HoldAsync(userId, ev.Id, seatId));
+
+    protected async Task<OrderConfirmationDto> BuyAsync(string userId, SeatedEvent ev, params int[] seatIds)
+    {
+        await HoldAllAsync(userId, ev, seatIds);
+        var result = await BuySeatsAsync(userId, ev, seatIds);
+        Assert.True(result.Succeeded, string.Join(" ", result.Errors));
+        return result.Value!;
+    }
+
+    protected async Task HoldAllAsync(string userId, SeatedEvent ev, params int[] seatIds)
+    {
+        foreach (var seatId in seatIds)
+        {
+            var result = await HoldAsync(userId, ev, seatId);
+            Assert.True(result.Succeeded, string.Join(" ", result.Errors));
+        }
+    }
+
+    protected Task<OperationResult<OrderConfirmationDto>> BuySeatsAsync(string userId, SeatedEvent ev, params int[] seatIds) =>
+        Call((IOrderService s) => s.BuySeatsAsync(userId, ev.Id, seatIds));
+
     protected Task<OperationResult<OrderConfirmationDto>> TryBuyAsync(
         string userId, TestEvent ev, int quantity = 1, string? code = null) =>
         Call((IOrderService orders) => orders.BuyTicketsAsync(userId, ev.Id, ev.TicketTypeId, quantity, code));

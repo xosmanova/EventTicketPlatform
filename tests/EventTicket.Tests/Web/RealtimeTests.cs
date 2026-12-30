@@ -75,6 +75,43 @@ public class RealtimeTests(TestApp app) : WebTest(app)
     }
 
     [Fact]
+    public async Task Seat_maps_show_held_free_and_sold_seats()
+    {
+        var ev = await CreateSeatedEventAsync();
+        var buyer = (await CreateUserAsync()).Id;
+        var seat = ev.Vip[0];
+        await using var visitor = await ConnectToEventsAsync(user: null);
+        AssertSeats([], [], await visitor.InvokeAsync<EventAvailabilityDto?>(nameof(EventHub.JoinEvent), ev.Id));
+
+        await HoldAllAsync(buyer, ev, seat);
+        AssertSeats([], [seat], await visitor.NextAsync<EventAvailabilityDto>(TicketsChanged));
+
+        await Call((ISeatService s) => s.ReleaseAsync(buyer, ev.Id, seat));
+        AssertSeats([], [], await visitor.NextAsync<EventAvailabilityDto>(TicketsChanged));
+
+        var order = await BuyAsync(buyer, ev, seat);
+        AssertSeats([], [seat], await visitor.NextAsync<EventAvailabilityDto>(TicketsChanged));
+        AssertSeats([seat], [], await visitor.NextAsync<EventAvailabilityDto>(TicketsChanged));
+
+        await Call((IAdminOrderService s) => s.RefundAsync(order.OrderId));
+        AssertSeats([], [], await visitor.NextAsync<EventAvailabilityDto>(TicketsChanged));
+
+        // The cleanup also tells the open pages.
+        await HoldAllAsync(buyer, ev, seat);
+        await visitor.NextAsync<EventAvailabilityDto>(TicketsChanged);
+        await Db(db => db.SeatHolds.Where(h => h.EventId == ev.Id)
+            .ExecuteUpdateAsync(s => s.SetProperty(h => h.ExpiresAt, DateTime.UtcNow.AddMinutes(-1))));
+        await Call((ISeatService s) => s.RemoveExpiredAsync());
+        AssertSeats([], [], await visitor.NextAsync<EventAvailabilityDto>(TicketsChanged));
+
+        static void AssertSeats(int[] sold, int[] held, EventAvailabilityDto? actual)
+        {
+            Assert.Equal(sold, actual!.Seats!.Sold);
+            Assert.Equal(held, actual.Seats.Held.Select(h => h.Id));
+        }
+    }
+
+    [Fact]
     public async Task Only_events_on_sale_can_be_followed()
     {
         var pending = await CreateEventAsync(status: EventStatus.Pending);

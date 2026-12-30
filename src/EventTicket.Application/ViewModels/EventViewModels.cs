@@ -75,6 +75,11 @@ public class EventDetailsViewModel
     /// <summary>False once the event has started.</summary>
     public bool IsOnSale { get; init; }
 
+    public bool HasReservedSeating { get; init; }
+
+    /// <summary>Set by the controller of the event page when the event has reserved seating and is on sale.</summary>
+    public SeatMapViewModel? SeatMap { get; set; }
+
     public bool IsFavorite { get; init; }
 
     public bool IsSoldOut => TicketTypes.All(t => t.Remaining <= 0);

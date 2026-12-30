@@ -11,13 +11,14 @@ public class OrdersApiController(IOrderService orderService) : ApiControllerBase
     [HttpPost]
     [EndpointSummary("Buy tickets")]
     [EndpointDescription("Buys tickets of one type. The order is paid at once, because there is no real payment yet. "
-        + "With a discount code, the order fails if the code cannot be used.")]
+        + "With a discount code, the order fails if the code cannot be used. "
+        + "Tickets for events with reserved seating can only be bought on the website.")]
     [ProducesResponseType<OrderConfirmationDto>(StatusCodes.Status201Created)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden, Description = "The user has not confirmed their email address.")]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, Description = "The ticket type does not exist or is not on sale.")]
-    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, Description = "Not enough tickets are left, or the discount code cannot be used.")]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, Description = "Not enough tickets are left, the discount code cannot be used, or the event has reserved seating.")]
     public async Task<ActionResult<OrderConfirmationDto>> CreateOrder(CreateOrderDto request)
     {
         var result = await orderService.BuyTicketsAsync(

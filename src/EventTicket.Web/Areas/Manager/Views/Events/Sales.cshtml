@@ -92,7 +92,13 @@
                         <tr>
                             <td>@attendee.FullName</td>
                             <td>@attendee.Email</td>
-                            <td>@attendee.TicketTypeName</td>
+                            <td>
+                                @attendee.TicketTypeName
+                                @if (attendee.Seat is not null)
+                                {
+                                    <div class="text-secondary small">@L.Seat(attendee.Seat)</div>
+                                }
+                            </td>
                             <td class="text-nowrap">@attendee.PurchasedAt.ToString("d MMM yyyy, HH:mm")</td>
                             <td class="text-nowrap">@(attendee.CheckedInAt?.ToString("d MMM yyyy, HH:mm") ?? "–")</td>
                         </tr>

@@ -29,7 +29,7 @@ public record SelectedSeatViewModel(int Id, string Name, string TicketTypeName, 
 
 public class BuySeatsViewModel
 {
-    [Required(ErrorMessage = "Choose at least one seat.")]
+    [MinLength(1, ErrorMessage = "Choose at least one seat.")]
     public List<int> SeatIds { get; set; } = [];
 
     [StringLength(Discounts.MaxCodeLength)]

@@ -291,29 +291,6 @@ public class SeatTests(TestApp app) : AppTest(app)
             s.UpdateRowAsync(venueId, ev.VipRowId, new SeatRowFormViewModel { Name = name, SeatCount = seats }));
     }
 
-    private Task<OperationResult<IReadOnlyList<SelectedSeatViewModel>>> HoldAsync(string userId, SeatedEvent ev, int seatId) =>
-        Call((ISeatService s) => s.HoldAsync(userId, ev.Id, seatId));
-
-    private async Task<OrderConfirmationDto> BuyAsync(string userId, SeatedEvent ev, params int[] seatIds)
-    {
-        await HoldAllAsync(userId, ev, seatIds);
-        var result = await BuySeatsAsync(userId, ev, seatIds);
-        Assert.True(result.Succeeded, string.Join(" ", result.Errors));
-        return result.Value!;
-    }
-
-    private async Task HoldAllAsync(string userId, SeatedEvent ev, params int[] seatIds)
-    {
-        foreach (var seatId in seatIds)
-        {
-            var result = await HoldAsync(userId, ev, seatId);
-            Assert.True(result.Succeeded, string.Join(" ", result.Errors));
-        }
-    }
-
-    private Task<OperationResult<OrderConfirmationDto>> BuySeatsAsync(string userId, SeatedEvent ev, params int[] seatIds) =>
-        Call((IOrderService s) => s.BuySeatsAsync(userId, ev.Id, seatIds));
-
     private Task<OperationResult> AssignAsync(SeatedEvent ev, int rowId, int? typeId) =>
         Call((IEventSeatingService s) =>
             s.AssignAsync(ev.Event.ManagerId, ev.Id, new Dictionary<int, int?> { [rowId] = typeId }));

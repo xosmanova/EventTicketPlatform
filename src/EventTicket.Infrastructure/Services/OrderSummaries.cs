@@ -27,7 +27,9 @@ internal static class OrderSummaries
             DiscountCode = order.DiscountCode!.Code,
             Tickets = order.Tickets
                 .OrderBy(t => t.Id)
-                .Select(t => new OrderSummaryTicket(t.Code, t.TicketType.Name, t.UnitPrice, t.DiscountAmount))
+                .Select(t => new OrderSummaryTicket(
+                    t.Code, t.TicketType.Name, t.UnitPrice, t.DiscountAmount,
+                    t.SeatSection == null ? null : new SeatLabel(t.SeatSection, t.SeatRow!, t.SeatNumber!.Value)))
                 .ToList()
         };
 }
