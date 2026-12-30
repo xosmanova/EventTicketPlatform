@@ -16,6 +16,7 @@ internal static class OrderSummaries
             CreatedAt = order.CreatedAt.AddHours(BakuTime.UtcOffsetHours),
             CustomerName = order.User.FullName,
             CustomerEmail = order.User.Email!,
+            Language = order.User.PreferredLanguage,
             EventTitle = ev.Title,
             StartDate = ev.StartDate.AddHours(BakuTime.UtcOffsetHours),
             EndDate = ev.EndDate.AddHours(BakuTime.UtcOffsetHours),

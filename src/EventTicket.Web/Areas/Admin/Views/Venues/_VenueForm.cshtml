@@ -35,11 +35,11 @@
             <span asp-validation-for="Longitude" class="text-danger small"></span>
         </div>
         <div class="col-12 mt-1">
-            <div id="coordinatesHelp" class="form-text">Optional. Shows a map on the event page, for example 40.368441 and 49.832779.</div>
+            <div id="coordinatesHelp" class="form-text">@L["Optional. Shows a map on the event page, for example 40.368441 and 49.832779."]</div>
         </div>
     </div>
     <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Save</button>
-        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+        <button type="submit" class="btn btn-primary">@L["Save"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">@L["Back"]</a>
     </div>
 </form>

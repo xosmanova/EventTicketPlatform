@@ -96,6 +96,7 @@ public class BuyTicketsViewModel
     public int? TicketTypeId { get; set; }
 
     [Range(1, MaxTicketsPerOrder, ErrorMessage = "You can buy between {1} and {2} tickets at a time.")]
+    [Display(Name = "Quantity")]
     public int Quantity { get; set; } = 1;
 
     [StringLength(Discounts.MaxCodeLength)]

@@ -27,7 +27,7 @@ public class WebsiteTests(TestApp app) : WebTest(app)
             "Account.Register", "Account.ResetPassword",
             "AuthApi.Login", "CategoriesApi.GetCategories", "Events.Calendar", "Events.Details", "Events.Index",
             "EventsApi.GetEvent", "EventsApi.GetEvents", "Home.Error", "Home.HttpStatus", "Home.Index", "Home.Privacy",
-            "ReviewsApi.GetReviews", "VenuesApi.GetVenues"
+            "Language.Set", "ReviewsApi.GetReviews", "VenuesApi.GetVenues"
         ];
 
         var actual = Actions()
@@ -252,13 +252,13 @@ public class WebsiteTests(TestApp app) : WebTest(app)
         Assert.Contains("value=\"NOPE\"", failed);
 
         var tickets = await PostAsync(client, details, Purchase("web25"));
-        Assert.Contains("code <strong>WEB25</strong> saved 10.00 AZN", tickets);
+        Assert.Contains("code WEB25 saved 10.00 AZN", tickets);
         Assert.Contains("30.00 AZN paid", tickets);
 
         var orderId = Regex.Match(tickets, @"Order #(\d+)").Groups[1].Value;
         var admin = await LoginAsync(await CreateUserAsync(RoleNames.Admin));
         var order = await admin.GetStringAsync($"/Admin/Orders/Details/{orderId}");
-        Assert.Contains("10.00 AZN with code <strong>WEB25</strong>", order);
+        Assert.Contains("10.00 AZN (<strong>WEB25</strong>)", order);
         Assert.Contains("40.00 AZN", order);
         Assert.Contains("30.00 AZN", order);
 

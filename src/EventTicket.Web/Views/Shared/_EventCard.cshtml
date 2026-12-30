@@ -13,7 +13,7 @@
     <div class="card-body d-flex flex-column">
         <div class="d-flex justify-content-between align-items-center mb-2 small">
             <span class="badge bg-body-tertiary text-body border">@Model.CategoryName</span>
-            <time datetime="@Model.StartDate.ToString("yyyy-MM-ddTHH:mm")+04:00">@Model.StartDate.ToString("d MMM yyyy, HH:mm")</time>
+            <time datetime="@Model.StartDate.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture)+04:00">@Model.StartDate.ToString("d MMM yyyy, HH:mm")</time>
         </div>
         <h3 class="h5 card-title">
             <a class="stretched-link text-reset text-decoration-none" asp-area="" asp-controller="Events" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a>
@@ -26,15 +26,15 @@
         <div class="mt-auto fw-semibold">
             @if (Model.MinPrice is not { } price)
             {
-                <span class="text-secondary">Tickets coming soon</span>
+                <span class="text-secondary">@L["Tickets coming soon"]</span>
             }
             else if (Model.IsSoldOut)
             {
-                <span class="text-danger">Sold out</span>
+                <span class="text-danger">@L["Sold out"]</span>
             }
             else
             {
-                <span>From @price.ToString("N2") AZN</span>
+                <span>@L["From {0}", price.ToAzn()]</span>
             }
         </div>
     </div>

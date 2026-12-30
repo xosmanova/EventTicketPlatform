@@ -11,20 +11,20 @@
     @if (Model.CanCancel)
     {
         <form asp-action="Cancel" asp-route-id="@Model.Id" method="post"
-              data-confirm="Cancel this event and refund all its paid orders? This cannot be undone.">
-            <button type="submit" class="btn btn-outline-danger">Cancel event</button>
+              data-confirm="@L["Cancel this event and refund all its paid orders? This cannot be undone."]">
+            <button type="submit" class="btn btn-outline-danger">@L["Cancel event"]</button>
         </form>
     }
 </div>
 
 @if (Model.Status == EventStatus.Rejected)
 {
-    <div class="alert alert-danger"><strong>Rejection reason:</strong> @Model.RejectionReason</div>
+    <div class="alert alert-danger"><strong>@L["Rejection reason:"]</strong> @Model.RejectionReason</div>
 }
 @if (Model.TicketsSold > 0 && Model.Status is EventStatus.Pending or EventStatus.Rejected)
 {
     <div class="alert alert-warning">
-        @Model.TicketsSold tickets were sold before this event went back for approval. Rejecting does not refund them; cancelling the event does.
+        @L["{0} tickets were sold before this event went back for approval. Rejecting does not refund them; cancelling the event does.", Model.TicketsSold]
     </div>
 }
 @if (Model.Status == EventStatus.Pending)
@@ -37,30 +37,30 @@
 <div class="card card-body mb-4">
     @if (!string.IsNullOrEmpty(Model.ImageUrl))
     {
-        <img src="@Model.ImageUrl" class="event-image event-form-image w-100 rounded-3 mb-3" alt="Event image" />
+        <img src="@Model.ImageUrl" class="event-image event-form-image w-100 rounded-3 mb-3" alt="@L["Event image"]" />
     }
     <p class="event-description">@Model.Description</p>
     <dl class="row mb-0">
-        <dt class="col-sm-3">Category</dt>
+        <dt class="col-sm-3">@L["Category"]</dt>
         <dd class="col-sm-9">@Model.CategoryName</dd>
-        <dt class="col-sm-3">Starts</dt>
+        <dt class="col-sm-3">@L["Starts"]</dt>
         <dd class="col-sm-9">@Model.StartDate.ToString("d MMM yyyy, HH:mm")</dd>
-        <dt class="col-sm-3">Ends</dt>
+        <dt class="col-sm-3">@L["Ends"]</dt>
         <dd class="col-sm-9">@Model.EndDate.ToString("d MMM yyyy, HH:mm")</dd>
-        <dt class="col-sm-3">Venue</dt>
-        <dd class="col-sm-9">@Model.VenueName, @Model.City (capacity @Model.VenueCapacity.ToString("N0"))</dd>
-        <dt class="col-sm-3">Manager</dt>
+        <dt class="col-sm-3">@L["Venue"]</dt>
+        <dd class="col-sm-9">@Model.VenueName, @Model.City (@L["capacity {0:N0}", Model.VenueCapacity])</dd>
+        <dt class="col-sm-3">@L["Manager"]</dt>
         <dd class="col-sm-9">@Model.ManagerName, @Model.ManagerEmail</dd>
-        <dt class="col-sm-3">Created</dt>
+        <dt class="col-sm-3">@L["Created"]</dt>
         <dd class="col-sm-9 mb-0">@Model.CreatedAt.ToString("d MMM yyyy, HH:mm")</dd>
     </dl>
 </div>
 
 <div class="card">
-    <div class="card-header bg-body"><h2 class="h5 mb-0">Ticket types</h2></div>
+    <div class="card-header bg-body"><h2 class="h5 mb-0">@L["Ticket types"]</h2></div>
     @if (Model.TicketTypes.Count == 0)
     {
-        <div class="card-body text-secondary">This event has no ticket types yet.</div>
+        <div class="card-body text-secondary">@L["This event has no ticket types yet."]</div>
     }
     else
     {
@@ -68,10 +68,10 @@
             <table class="table mb-0">
                 <thead>
                     <tr>
-                        <th scope="col">Type</th>
-                        <th scope="col" class="text-end">Price</th>
-                        <th scope="col" class="text-end">Sold</th>
-                        <th scope="col" class="text-end">Revenue</th>
+                        <th scope="col">@L["Type"]</th>
+                        <th scope="col" class="text-end">@L["Price"]</th>
+                        <th scope="col" class="text-end">@L["Sold"]</th>
+                        <th scope="col" class="text-end">@L["Revenue"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -79,17 +79,17 @@
                     {
                         <tr>
                             <td>@type.Name</td>
-                            <td class="text-end">@type.Price.ToString("N2") AZN</td>
+                            <td class="text-end">@type.Price.ToAzn()</td>
                             <td class="text-end">@type.SoldCount / @type.Quantity</td>
-                            <td class="text-end">@type.Revenue.ToString("N2") AZN</td>
+                            <td class="text-end">@type.Revenue.ToAzn()</td>
                         </tr>
                     }
                 </tbody>
                 <tfoot>
                     <tr class="fw-semibold">
-                        <td colspan="2">Total</td>
+                        <td colspan="2">@L["Total"]</td>
                         <td class="text-end">@Model.TicketsSold / @Model.TotalTickets</td>
-                        <td class="text-end">@Model.Revenue.ToString("N2") AZN</td>
+                        <td class="text-end">@Model.Revenue.ToAzn()</td>
                     </tr>
                 </tfoot>
             </table>

@@ -1,7 +1,12 @@
+@using System.Globalization
 @using EventTicket.Web
+@using EventTicket.Web.Localization
 @using EventTicket.Web.Models
 @using EventTicket.Application.Common
+@using EventTicket.Application.Resources
 @using EventTicket.Application.ViewModels
 @using EventTicket.Domain.Constants
 @using EventTicket.Domain.Enums
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<Texts> L
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

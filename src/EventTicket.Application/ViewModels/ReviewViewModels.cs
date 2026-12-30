@@ -46,9 +46,11 @@ public class ReviewFormViewModel
 {
     [Required(ErrorMessage = "Choose a rating.")]
     [Range(ReviewRules.MinRating, ReviewRules.MaxRating)]
+    [Display(Name = "Rating")]
     public int? Rating { get; set; }
 
     [StringLength(ReviewRules.MaxCommentLength)]
+    [Display(Name = "Comment")]
     public string? Comment { get; set; }
 }
 

@@ -59,6 +59,11 @@ public class ProfileService(
         return ToOperationResult(await userManager.UpdateAsync(user));
     }
 
+    public Task SetLanguageAsync(string userId, string language) =>
+        db.Users
+            .Where(u => u.Id == userId)
+            .ExecuteUpdateAsync(s => s.SetProperty(u => u.PreferredLanguage, language));
+
     public async Task<OperationResult> ChangePasswordAsync(string userId, ChangePasswordViewModel model)
     {
         var user = await userManager.FindByIdAsync(userId);
@@ -80,10 +85,5 @@ public class ProfileService(
     private static OperationResult ToOperationResult(IdentityResult result) =>
         result.Succeeded
             ? OperationResult.Success()
-            : OperationResult.Failure(result.Errors.Select(ToMessage).ToArray());
-
-    private static string ToMessage(IdentityError error) =>
-        error.Code == nameof(IdentityErrorDescriber.PasswordMismatch)
-            ? "The current password is incorrect."
-            : error.Description;
+            : OperationResult.Failure(result.Errors.Select(e => e.Description).ToArray());
 }

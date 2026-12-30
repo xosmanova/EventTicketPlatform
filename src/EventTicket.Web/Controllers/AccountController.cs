@@ -1,13 +1,16 @@
 using System.Security.Claims;
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
+using EventTicket.Web.Localization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Web.Controllers;
 
-public class AccountController(IAccountService accountService) : Controller
+public class AccountController(IAccountService accountService, IStringLocalizer<Texts> texts) : Controller
 {
     [HttpGet]
     public IActionResult Register(string? returnUrl = null) => ShowForm(new RegisterViewModel(), returnUrl);
@@ -17,8 +20,7 @@ public class AccountController(IAccountService accountService) : Controller
     {
         if (ModelState.IsValid && Succeeded(await accountService.RegisterAsync(model)))
         {
-            TempData["Success"] = "Your account was created. We sent you an email with a link to confirm your address. "
-                + "You can buy tickets after that.";
+            TempData["Success"] = texts["Your account was created. We sent you an email with a link to confirm your address. You can buy tickets after that."].Value;
             return RedirectToLocal(returnUrl);
         }
 
@@ -32,9 +34,14 @@ public class AccountController(IAccountService accountService) : Controller
     [HttpPost]
     public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
     {
-        if (ModelState.IsValid && Succeeded(await accountService.LoginAsync(model)))
+        if (ModelState.IsValid)
         {
-            return RedirectToLocal(returnUrl);
+            var result = await accountService.LoginAsync(model);
+            if (Succeeded(result))
+            {
+                HttpContext.SetLanguage(result.Value!);
+                return RedirectToLocal(returnUrl);
+            }
         }
 
         ViewData["ReturnUrl"] = returnUrl;
@@ -63,9 +70,14 @@ public class AccountController(IAccountService accountService) : Controller
     public async Task<IActionResult> ResendConfirmation(string? returnUrl)
     {
         var result = await accountService.ResendConfirmationAsync(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        if (result.IsNotFound)
+        {
+            return NotFound();
+        }
+
         if (result.Succeeded)
         {
-            TempData["Success"] = "We sent you a new confirmation email.";
+            TempData["Success"] = texts["We sent you a new confirmation email."].Value;
         }
         else
         {
@@ -102,7 +114,7 @@ public class AccountController(IAccountService accountService) : Controller
     {
         if (ModelState.IsValid && Succeeded(await accountService.ResetPasswordAsync(model)))
         {
-            TempData["Success"] = "Your password was changed. You can log in with it now.";
+            TempData["Success"] = texts["Your password was changed. You can log in with it now."].Value;
             return RedirectToAction(nameof(Login));
         }
 

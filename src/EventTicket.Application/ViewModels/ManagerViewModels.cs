@@ -37,9 +37,11 @@ public record EventFormOptions(IReadOnlyList<CategoryOption> Categories, IReadOn
 public class EventFormViewModel
 {
     [Required, StringLength(200)]
+    [Display(Name = "Title")]
     public string Title { get; set; } = string.Empty;
 
     [Required, StringLength(4000)]
+    [Display(Name = "Description")]
     public string Description { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Choose a category.")]
@@ -73,6 +75,7 @@ public class EventEditViewModel
 public class TicketTypeFormViewModel
 {
     [Required, StringLength(100)]
+    [Display(Name = "Name")]
     public string Name { get; set; } = string.Empty;
 
     [Required, Range(0, 100000)]
@@ -80,6 +83,7 @@ public class TicketTypeFormViewModel
     public decimal? Price { get; set; }
 
     [Required, Range(1, 100000)]
+    [Display(Name = "Quantity")]
     public int? Quantity { get; set; }
 }
 

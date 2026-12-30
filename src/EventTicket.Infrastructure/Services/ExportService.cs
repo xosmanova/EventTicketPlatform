@@ -1,15 +1,17 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Exports;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Exports;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class ExportService(AppDbContext db, TimeProvider timeProvider) : IExportService
+public class ExportService(AppDbContext db, TimeProvider timeProvider, IStringLocalizer<Texts> texts) : IExportService
 {
     public async Task<ExportFile?> ExportAttendeesAsync(string managerId, int eventId, ExportFormat format)
     {
@@ -41,16 +43,17 @@ public class ExportService(AppDbContext db, TimeProvider timeProvider) : IExport
             .ToListAsync();
 
         return CreateFile($"attendees-{title}", format, new ExportTable(
-            "Attendees",
+            texts["Attendees"],
             [
-                "Ticket code", "Attendee", "Email", "Ticket type", "Price paid (AZN)", "Discount code", "Order date",
-                "Checked in", "Check-in time"
+                texts["Ticket code"], texts["Attendee"], texts["Email"], texts["Ticket type"],
+                texts["Price paid (AZN)"], texts["Discount code"], texts["Order date"], texts["Checked in"],
+                texts["Check-in time"]
             ],
             tickets
                 .Select(t => new object?[]
                 {
                     t.Code, t.FullName, t.Email, t.TicketType, t.PricePaid, t.DiscountCode,
-                    BakuTime.FromUtc(t.OrderedAt), t.IsCheckedIn, ToBakuTime(t.CheckedInAt)
+                    BakuTime.FromUtc(t.OrderedAt), texts[t.IsCheckedIn ? "Yes" : "No"].Value, ToBakuTime(t.CheckedInAt)
                 })
                 .ToList()));
     }
@@ -75,16 +78,17 @@ public class ExportService(AppDbContext db, TimeProvider timeProvider) : IExport
             .ToListAsync();
 
         return CreateFile("orders", format, new ExportTable(
-            "Orders",
+            texts["Orders"],
             [
-                "Order", "Customer", "Email", "Event", "Tickets", "Discount (AZN)", "Discount code", "Total paid (AZN)",
-                "Status", "Order date"
+                texts["Order"], texts["Customer"], texts["Email"], texts["Event"], texts["Tickets"],
+                texts["Discount (AZN)"], texts["Discount code"], texts["Total paid (AZN)"], texts["Status"],
+                texts["Order date"]
             ],
             orders
                 .Select(o => new object?[]
                 {
                     o.Id, o.FullName, o.Email, o.EventTitle, o.TicketCount, o.Discount, o.DiscountCode, o.TotalPrice,
-                    o.Status.ToString(), BakuTime.FromUtc(o.CreatedAt)
+                    texts.Name(o.Status), BakuTime.FromUtc(o.CreatedAt)
                 })
                 .ToList()));
     }
@@ -116,16 +120,17 @@ public class ExportService(AppDbContext db, TimeProvider timeProvider) : IExport
             .ToListAsync();
 
         return CreateFile("events", format, new ExportTable(
-            "Events",
+            texts["Events"],
             [
-                "Id", "Title", "Category", "Manager", "Manager email", "Venue", "City", "Starts", "Ends", "Status",
-                "Tickets sold", "Total tickets", "Revenue (AZN)"
+                texts["Id"], texts["Title"], texts["Category"], texts["Manager"], texts["Manager email"],
+                texts["Venue"], texts["City"], texts["Starts"], texts["Ends"], texts["Status"],
+                texts["Tickets sold"], texts["Total tickets"], texts["Revenue (AZN)"]
             ],
             events
                 .Select(e => new object?[]
                 {
                     e.Id, e.Title, e.Category, e.FullName, e.Email, e.Venue, e.City, BakuTime.FromUtc(e.StartDate),
-                    BakuTime.FromUtc(e.EndDate), e.Status.ToString(), e.Sold, e.Total, e.Revenue
+                    BakuTime.FromUtc(e.EndDate), texts.Name(e.Status), e.Sold, e.Total, e.Revenue
                 })
                 .ToList()));
     }

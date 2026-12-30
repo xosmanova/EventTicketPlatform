@@ -1,6 +1,6 @@
 @model EventSalesViewModel
 @{
-    ViewData["Title"] = $"Sales: {Model.EventTitle}";
+    ViewData["Title"] = L["Sales: {0}", Model.EventTitle];
 
     string? ExportUrl(ExportFormat format) => Url.Action("ExportAttendees", new { id = Model.EventId, format });
 }
@@ -10,14 +10,14 @@
         <h1 class="h2 mb-1">@Model.EventTitle</h1>
         <div class="text-secondary">@Model.StartDate.ToString("d MMM yyyy, HH:mm") <partial name="_StatusBadge" model="Model.Status" /></div>
     </div>
-    <a class="btn btn-outline-secondary" asp-action="Index">Back to my events</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">@L["Back to my events"]</a>
 </div>
 
 <div class="card mb-4">
-    <div class="card-header bg-body"><h2 class="h5 mb-0">Sales by ticket type</h2></div>
+    <div class="card-header bg-body"><h2 class="h5 mb-0">@L["Sales by ticket type"]</h2></div>
     @if (Model.TicketTypes.Count == 0)
     {
-        <div class="card-body text-secondary">This event has no ticket types yet.</div>
+        <div class="card-body text-secondary">@L["This event has no ticket types yet."]</div>
     }
     else
     {
@@ -25,10 +25,10 @@
             <table class="table mb-0">
                 <thead>
                     <tr>
-                        <th scope="col">Type</th>
-                        <th scope="col" class="text-end">Price</th>
-                        <th scope="col" class="text-end">Sold</th>
-                        <th scope="col" class="text-end">Revenue</th>
+                        <th scope="col">@L["Type"]</th>
+                        <th scope="col" class="text-end">@L["Price"]</th>
+                        <th scope="col" class="text-end">@L["Sold"]</th>
+                        <th scope="col" class="text-end">@L["Revenue"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -36,17 +36,17 @@
                     {
                         <tr>
                             <td>@type.Name</td>
-                            <td class="text-end">@type.Price.ToString("N2") AZN</td>
+                            <td class="text-end">@type.Price.ToAzn()</td>
                             <td class="text-end">@type.SoldCount / @type.Quantity</td>
-                            <td class="text-end">@type.Revenue.ToString("N2") AZN</td>
+                            <td class="text-end">@type.Revenue.ToAzn()</td>
                         </tr>
                     }
                 </tbody>
                 <tfoot>
                     <tr class="fw-semibold">
-                        <td colspan="2">Total</td>
+                        <td colspan="2">@L["Total"]</td>
                         <td class="text-end">@Model.TicketsSold</td>
-                        <td class="text-end">@Model.Revenue.ToString("N2") AZN</td>
+                        <td class="text-end">@Model.Revenue.ToAzn()</td>
                     </tr>
                 </tfoot>
             </table>
@@ -57,8 +57,8 @@
 <div class="card">
     <div class="card-header bg-body d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div>
-            <h2 class="h5 mb-0">Attendees</h2>
-            <span class="text-secondary small">@Model.CheckedInCount of @Model.TicketsSold checked in</span>
+            <h2 class="h5 mb-0">@L["Attendees"]</h2>
+            <span class="text-secondary small">@L["{0} of {1} checked in", Model.CheckedInCount, Model.TicketsSold]</span>
         </div>
         @if (Model.Attendees.Count > 0)
         {
@@ -67,7 +67,7 @@
     </div>
     @if (Model.Attendees.Count == 0)
     {
-        <div class="card-body text-secondary">No tickets have been sold yet.</div>
+        <div class="card-body text-secondary">@L["No tickets have been sold yet."]</div>
     }
     else
     {
@@ -75,11 +75,11 @@
             <table class="table mb-0">
                 <thead>
                     <tr>
-                        <th scope="col">Name</th>
-                        <th scope="col">Email</th>
-                        <th scope="col">Ticket</th>
-                        <th scope="col">Bought</th>
-                        <th scope="col">Checked in</th>
+                        <th scope="col">@L["Name"]</th>
+                        <th scope="col">@L["Email"]</th>
+                        <th scope="col">@L["Ticket"]</th>
+                        <th scope="col">@L["Bought"]</th>
+                        <th scope="col">@L["Checked in"]</th>
                     </tr>
                 </thead>
                 <tbody>

@@ -1,13 +1,15 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class ManagerReviewService(AppDbContext db, TimeProvider timeProvider) : IManagerReviewService
+public class ManagerReviewService(AppDbContext db, TimeProvider timeProvider, IStringLocalizer<Texts> texts) : IManagerReviewService
 {
     private const int PageSize = 10;
 
@@ -31,7 +33,7 @@ public class ManagerReviewService(AppDbContext db, TimeProvider timeProvider) : 
         reply = reply?.Trim();
         if (string.IsNullOrEmpty(reply) || reply.Length > ReviewRules.MaxReplyLength)
         {
-            return OperationResult.Failure($"Enter a reply of up to {ReviewRules.MaxReplyLength} characters.");
+            return OperationResult.Failure(texts["Enter a reply of up to {0} characters.", ReviewRules.MaxReplyLength]);
         }
 
         var now = timeProvider.GetUtcNow().UtcDateTime;
@@ -47,7 +49,7 @@ public class ManagerReviewService(AppDbContext db, TimeProvider timeProvider) : 
         }
 
         return await OwnReviews(managerId).AnyAsync(r => r.Id == reviewId)
-            ? OperationResult.Failure("An administrator has hidden this review, so it cannot get a reply.")
+            ? OperationResult.Failure(texts["An administrator has hidden this review, so it cannot get a reply."])
             : OperationResult.NotFound();
     }
 

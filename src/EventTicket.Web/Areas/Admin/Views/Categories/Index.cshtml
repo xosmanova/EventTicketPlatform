@@ -1,11 +1,11 @@
 @model IReadOnlyList<CategoryViewModel>
 @{
-    ViewData["Title"] = "Categories";
+    ViewData["Title"] = L["Categories"];
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h2 mb-0">Categories</h1>
-    <a class="btn btn-primary" asp-action="Create">Add category</a>
+    <h1 class="h2 mb-0">@L["Categories"]</h1>
+    <a class="btn btn-primary" asp-action="Create">@L["Add category"]</a>
 </div>
 
 <div class="card">
@@ -13,9 +13,9 @@
         <table class="table align-middle mb-0">
             <thead>
                 <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col" class="text-end">Events</th>
-                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                    <th scope="col">@L["Name"]</th>
+                    <th scope="col" class="text-end">@L["Events"]</th>
+                    <th scope="col"><span class="visually-hidden">@L["Actions"]</span></th>
                 </tr>
             </thead>
             <tbody>

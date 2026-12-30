@@ -38,7 +38,7 @@ public class OrdersController(IAdminOrderService orderService, IExportService ex
             return NotFound();
         }
 
-        SetMessage(result, "The order was refunded and its tickets are no longer valid.");
+        SetMessage(result, L["The order was refunded and its tickets are no longer valid."]);
         return RedirectToAction(nameof(Details), new { id });
     }
 }

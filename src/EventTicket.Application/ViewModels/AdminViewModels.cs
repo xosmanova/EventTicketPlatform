@@ -79,6 +79,7 @@ public class CategoryViewModel
 public class CategoryFormViewModel
 {
     [Required, StringLength(100)]
+    [Display(Name = "Name")]
     public string Name { get; set; } = string.Empty;
 }
 
@@ -95,21 +96,27 @@ public class VenueViewModel
 public class VenueFormViewModel
 {
     [Required, StringLength(200)]
+    [Display(Name = "Name")]
     public string Name { get; set; } = string.Empty;
 
     [Required, StringLength(100)]
+    [Display(Name = "City")]
     public string City { get; set; } = string.Empty;
 
     [Required, StringLength(300)]
+    [Display(Name = "Address")]
     public string Address { get; set; } = string.Empty;
 
     [Required, Range(1, 1000000)]
+    [Display(Name = "Capacity")]
     public int? Capacity { get; set; }
 
     [Range(-90.0, 90.0)]
+    [Display(Name = "Latitude")]
     public decimal? Latitude { get; set; }
 
     [Range(-180.0, 180.0)]
+    [Display(Name = "Longitude")]
     public decimal? Longitude { get; set; }
 }
 

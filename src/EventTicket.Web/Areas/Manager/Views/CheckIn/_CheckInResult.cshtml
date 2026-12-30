@@ -4,12 +4,12 @@
 {
     var (color, title) = Model.Status switch
     {
-        CheckInStatus.CheckedIn => ("success", "Valid ticket. Checked in."),
-        CheckInStatus.NotFound => ("danger", "Invalid ticket. This code does not exist."),
-        CheckInStatus.OtherManagersEvent => ("danger", "This ticket is not for one of your events."),
-        CheckInStatus.EventCancelled => ("danger", "This event was cancelled."),
-        CheckInStatus.NotPaid => ("danger", "This ticket's order is not paid."),
-        _ => ("warning", "This ticket has already been used.")
+        CheckInStatus.CheckedIn => ("success", L["Valid ticket. Checked in."]),
+        CheckInStatus.NotFound => ("danger", L["Invalid ticket. This code does not exist."]),
+        CheckInStatus.OtherManagersEvent => ("danger", L["This ticket is not for one of your events."]),
+        CheckInStatus.EventCancelled => ("danger", L["This event was cancelled."]),
+        CheckInStatus.NotPaid => ("danger", L["This ticket's order is not paid."]),
+        _ => ("warning", L["This ticket has already been used."])
     };
 
     <div class="alert alert-@color">
@@ -21,7 +21,7 @@
         }
         @if (Model.Status == CheckInStatus.AlreadyUsed)
         {
-            <div>Checked in at @Model.CheckedInAt?.ToString("d MMM yyyy, HH:mm")</div>
+            <div>@L["Checked in at {0}", Model.CheckedInAt?.ToString("d MMM yyyy, HH:mm") ?? ""]</div>
         }
     </div>
 }

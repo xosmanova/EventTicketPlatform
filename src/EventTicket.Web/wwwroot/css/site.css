@@ -381,3 +381,29 @@ body {
   position: relative;
   height: 18rem;
 }
+
+.language-switcher {
+  display: flex;
+}
+
+.language-switcher button {
+  min-width: 2.125rem;
+  padding: .5rem .25rem;
+  color: var(--bs-secondary-color);
+  font-size: .8125rem;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-radius: var(--bs-border-radius);
+}
+
+.language-switcher button:hover {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.language-switcher button[aria-current] {
+  color: var(--app-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+}

@@ -1,25 +1,25 @@
 @model PagedResult<AdminUserViewModel>
 @{
-    ViewData["Title"] = "Users";
+    ViewData["Title"] = L["Users"];
     var search = ViewData["Search"] as string;
     var currentUserId = ViewData["CurrentUserId"] as string;
     string[] roles = [RoleNames.User, RoleNames.Manager, RoleNames.Admin];
 }
 
-<h1 class="h2 mb-3">Users</h1>
+<h1 class="h2 mb-3">@L["Users"]</h1>
 
 <form method="get" asp-action="Index" class="row g-2 mb-3">
     <div class="col-sm">
-        <input type="search" name="search" value="@search" class="form-control" placeholder="Search by name or email" aria-label="Search by name or email" />
+        <input type="search" name="search" value="@search" class="form-control" placeholder="@L["Search by name or email"]" aria-label="@L["Search by name or email"]" />
     </div>
     <div class="col-sm-auto d-grid">
-        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="submit" class="btn btn-primary">@L["Search"]</button>
     </div>
 </form>
 
 @if (Model.TotalCount == 0)
 {
-    <p class="text-secondary">No users found.</p>
+    <p class="text-secondary">@L["No users found."]</p>
 }
 else
 {
@@ -28,10 +28,10 @@ else
             <table class="table align-middle mb-0">
                 <thead>
                     <tr>
-                        <th scope="col">User</th>
-                        <th scope="col">Joined</th>
-                        <th scope="col">Role</th>
-                        <th scope="col">Account</th>
+                        <th scope="col">@L["User"]</th>
+                        <th scope="col">@L["Joined"]</th>
+                        <th scope="col">@L["Role"]</th>
+                        <th scope="col">@L["Account"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -40,43 +40,43 @@ else
                         var isCurrentUser = item.Id == currentUserId;
                         <tr>
                             <td>
-                                <div class="fw-semibold">@item.FullName @(isCurrentUser ? "(you)" : "")</div>
+                                <div class="fw-semibold">@item.FullName @(isCurrentUser ? $"({L["you"]})" : "")</div>
                                 <small class="text-secondary">@item.Email</small>
                             </td>
                             <td class="text-nowrap">@item.CreatedAt.ToString("d MMM yyyy")</td>
                             <td>
                                 @if (isCurrentUser)
                                 {
-                                    @item.Role
+                                    @L.RoleName(item.Role)
                                 }
                                 else
                                 {
                                     <form asp-action="ChangeRole" asp-route-id="@item.Id" asp-route-search="@search" method="post" class="d-flex gap-1"
-                                          data-confirm="Change the role of @item.FullName? This logs them out.">
-                                        <select name="role" class="form-select form-select-sm w-auto" aria-label="Role of @item.FullName">
+                                          data-confirm="@L["Change the role of {0}? This logs them out.", item.FullName]">
+                                        <select name="role" class="form-select form-select-sm w-auto" aria-label="@L["Role of {0}", item.FullName]">
                                             @foreach (var role in roles)
                                             {
-                                                <option value="@role" selected="@(role == item.Role)">@role</option>
+                                                <option value="@role" selected="@(role == item.Role)">@L.RoleName(role)</option>
                                             }
                                         </select>
-                                        <button type="submit" class="btn btn-sm btn-outline-primary">Change</button>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">@L["Change"]</button>
                                     </form>
                                 }
                             </td>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="badge @(item.IsLocked ? "text-bg-danger" : "text-bg-success")">@(item.IsLocked ? "Locked" : "Active")</span>
+                                    <span class="badge @(item.IsLocked ? "text-bg-danger" : "text-bg-success")">@(item.IsLocked ? L["Locked"] : L["Active"])</span>
                                     @if (item.IsLocked)
                                     {
                                         <form asp-action="Unlock" asp-route-id="@item.Id" asp-route-search="@search" method="post">
-                                            <button type="submit" class="btn btn-sm btn-outline-secondary">Unlock</button>
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary">@L["Unlock"]</button>
                                         </form>
                                     }
                                     else if (!isCurrentUser)
                                     {
                                         <form asp-action="Lock" asp-route-id="@item.Id" asp-route-search="@search" method="post"
-                                              data-confirm="Lock the account of @item.FullName? They will not be able to log in.">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger">Lock</button>
+                                              data-confirm="@L["Lock the account of {0}? They will not be able to log in.", item.FullName]">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">@L["Lock"]</button>
                                         </form>
                                     }
                                 </div>

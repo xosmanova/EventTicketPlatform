@@ -1,5 +1,6 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Constants;
 using EventTicket.Domain.Entities;
@@ -7,6 +8,7 @@ using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Email;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
@@ -15,7 +17,8 @@ public class AccountService(
     UserManager<AppUser> userManager,
     SignInManager<AppUser> signInManager,
     EmailNotifications emails,
-    EmailCooldown emailCooldown) : IAccountService
+    EmailCooldown emailCooldown,
+    IStringLocalizer<Texts> texts) : IAccountService
 {
     private const string ConfirmationEmail = "confirm";
     private const string PasswordResetEmail = "reset";
@@ -23,7 +26,13 @@ public class AccountService(
     public async Task<OperationResult> RegisterAsync(RegisterViewModel model)
     {
         var email = model.Email.Trim();
-        var user = new AppUser { UserName = email, Email = email, FullName = model.FullName.Trim() };
+        var user = new AppUser
+        {
+            UserName = email,
+            Email = email,
+            FullName = model.FullName.Trim(),
+            PreferredLanguage = CurrentLanguage.Code
+        };
 
         // One transaction, so an account can never exist without its role.
         await using (var transaction = await db.Database.BeginTransactionAsync())
@@ -36,7 +45,7 @@ public class AccountService(
 
             if (!result.Succeeded)
             {
-                return OperationResult.Failure(result.Errors.Select(ToMessage).ToArray());
+                return OperationResult.Failure(result.Errors.Select(e => e.Description).ToArray());
             }
 
             await transaction.CommitAsync();
@@ -49,19 +58,17 @@ public class AccountService(
         return OperationResult.Success();
     }
 
-    public async Task<OperationResult> LoginAsync(LoginViewModel model)
+    public async Task<OperationResult<string>> LoginAsync(LoginViewModel model)
     {
         // The user name is always the email address.
         var result = await signInManager.PasswordSignInAsync(
             model.Email.Trim(), model.Password, model.RememberMe, lockoutOnFailure: true);
 
-        if (result.Succeeded)
-        {
-            return OperationResult.Success();
-        }
-
         var user = await userManager.FindByNameAsync(model.Email.Trim());
-        return OperationResult.Failure(LoginErrors.GetMessage(result, user));
+
+        return result.Succeeded
+            ? OperationResult<string>.Success(user!.PreferredLanguage)
+            : OperationResult<string>.Failure(LoginErrors.GetMessage(texts, result, user));
     }
 
     public Task LogoutAsync() => signInManager.SignOutAsync();
@@ -79,13 +86,13 @@ public class AccountService(
 
         if (user.EmailConfirmed)
         {
-            return OperationResult.Failure("Your email address is already confirmed.");
+            return OperationResult.Failure(texts["Your email address is already confirmed."]);
         }
 
         if (!emailCooldown.TryStart(ConfirmationEmail, user.Id))
         {
             return OperationResult.Failure(
-                "We sent you an email less than a minute ago. Check your inbox and spam folder before you ask for another one.");
+                texts["We sent you an email less than a minute ago. Check your inbox and spam folder before you ask for another one."]);
         }
 
         await emails.ConfirmEmailAsync(user);
@@ -97,7 +104,7 @@ public class AccountService(
         var user = await userManager.FindByIdAsync(userId);
         return user is not null && (await userManager.ConfirmEmailAsync(user, token)).Succeeded
             ? OperationResult.Success()
-            : OperationResult.Failure("This confirmation link is not valid or has expired.");
+            : OperationResult.Failure(texts["This confirmation link is not valid or has expired."]);
     }
 
     public async Task SendPasswordResetAsync(ForgotPasswordViewModel model)
@@ -111,21 +118,17 @@ public class AccountService(
 
     public async Task<OperationResult> ResetPasswordAsync(ResetPasswordViewModel model)
     {
-        const string invalidLink = "This link is not valid or has expired. Ask for a new one.";
-
         var user = await userManager.FindByIdAsync(model.UserId);
         if (user is null)
         {
-            return OperationResult.Failure(invalidLink);
+            return OperationResult.Failure(texts["This link is not valid or has expired. Ask for a new one."]);
         }
 
         // Also ends all sessions of the user, because it changes the security stamp.
         var result = await userManager.ResetPasswordAsync(user, model.Token, model.NewPassword);
         if (!result.Succeeded)
         {
-            return OperationResult.Failure(result.Errors
-                .Select(e => e.Code == nameof(IdentityErrorDescriber.InvalidToken) ? invalidLink : e.Description)
-                .ToArray());
+            return OperationResult.Failure(result.Errors.Select(e => e.Description).ToArray());
         }
 
         // Failed attempts with the old password no longer matter. A lock set by an admin stays.
@@ -137,9 +140,4 @@ public class AccountService(
 
         return OperationResult.Success();
     }
-
-    private static string ToMessage(IdentityError error) =>
-        error.Code == nameof(IdentityErrorDescriber.DuplicateUserName)
-            ? "An account with this email already exists."
-            : error.Description;
 }

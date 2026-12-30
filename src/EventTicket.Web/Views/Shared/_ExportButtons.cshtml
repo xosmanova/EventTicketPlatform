@@ -1,5 +1,5 @@
 @model (string? ExcelUrl, string? CsvUrl)
-<div class="d-flex gap-2" role="group" aria-label="Download the whole list">
-    <a class="btn btn-sm btn-outline-secondary" href="@Model.ExcelUrl" download>Export to Excel</a>
-    <a class="btn btn-sm btn-outline-secondary" href="@Model.CsvUrl" download>Export to CSV</a>
+<div class="d-flex gap-2" role="group" aria-label="@L["Download the whole list"]">
+    <a class="btn btn-sm btn-outline-secondary" href="@Model.ExcelUrl" download>@L["Export to Excel"]</a>
+    <a class="btn btn-sm btn-outline-secondary" href="@Model.CsvUrl" download>@L["Export to CSV"]</a>
 </div>

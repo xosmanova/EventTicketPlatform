@@ -26,7 +26,7 @@ public class TicketTypesController(IManagerTicketTypeService ticketTypeService) 
 
             if (result.Succeeded)
             {
-                TempData["Success"] = "The ticket type was added.";
+                TempData["Success"] = L["The ticket type was added."].Value;
                 return RedirectToAction(nameof(Index), new { eventId });
             }
 
@@ -62,9 +62,14 @@ public class TicketTypesController(IManagerTicketTypeService ticketTypeService) 
         if (ModelState.IsValid)
         {
             var result = await ticketTypeService.UpdateAsync(ManagerId, id, form);
+            if (result.IsNotFound)
+            {
+                return NotFound();
+            }
+
             if (result.Succeeded)
             {
-                TempData["Success"] = "The ticket type was saved.";
+                TempData["Success"] = L["The ticket type was saved."].Value;
                 return RedirectToAction(nameof(Index), new { eventId = model.EventId });
             }
 
@@ -84,7 +89,7 @@ public class TicketTypesController(IManagerTicketTypeService ticketTypeService) 
             return NotFound();
         }
 
-        SetMessage(result, "The ticket type was deleted.");
+        SetMessage(result, L["The ticket type was deleted."]);
         return RedirectToAction(nameof(Index), new { eventId });
     }
 }

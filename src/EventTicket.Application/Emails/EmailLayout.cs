@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using EventTicket.Application.Common;
 
 namespace EventTicket.Application.Emails;
 
@@ -14,7 +15,8 @@ public abstract record EmailBlock
     /// <summary>Labels with their values. The last row is emphasized when it is a total.</summary>
     public record Details(IReadOnlyList<(string Label, string Value)> Rows, bool HasTotal = false) : EmailBlock;
 
-    public record Button(string Text, string Url) : EmailBlock;
+    /// <param name="LinkLabel">Stands before the address, which is also shown as text.</param>
+    public record Button(string Text, string Url, string LinkLabel) : EmailBlock;
 }
 
 /// <summary>
@@ -38,7 +40,7 @@ public static class EmailLayout
     private static string ToHtml(string title, string homeUrl, string footer, IReadOnlyList<EmailBlock> blocks) =>
         $$"""
         <!DOCTYPE html>
-        <html lang="en">
+        <html lang="{{CurrentLanguage.Code}}">
         <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -81,7 +83,7 @@ public static class EmailLayout
         EmailBlock.Button b =>
             $"""
             <p style="margin:24px 0 16px;"><a class="button" href="{Encode(b.Url)}" style="display:inline-block;padding:12px 24px;border-radius:8px;background-color:#4338ca;color:#ffffff;font-weight:600;text-align:center;text-decoration:none;">{Encode(b.Text)}</a></p>
-            <p style="margin:0 0 16px;font-size:13px;color:#5c636a;">Or open this link: <a href="{Encode(b.Url)}" style="color:#4338ca;word-break:break-all;">{Encode(b.Url)}</a></p>
+            <p style="margin:0 0 16px;font-size:13px;color:#5c636a;">{Encode(b.LinkLabel)} <a href="{Encode(b.Url)}" style="color:#4338ca;word-break:break-all;">{Encode(b.Url)}</a></p>
 
             """,
         _ => throw new ArgumentOutOfRangeException(nameof(block))

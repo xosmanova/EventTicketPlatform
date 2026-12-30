@@ -18,7 +18,7 @@ public class ReviewsController(IManagerReviewService reviewService) : ManagerCon
             return NotFound();
         }
 
-        SetMessage(result, "Your reply was saved.");
+        SetMessage(result, L["Your reply was saved."]);
         return RedirectToAction(nameof(Index), new { eventId, pageNumber });
     }
 }

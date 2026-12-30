@@ -1,14 +1,16 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class DiscountCodeService(AppDbContext db, TimeProvider timeProvider) : IDiscountCodeService
+public class DiscountCodeService(AppDbContext db, TimeProvider timeProvider, IStringLocalizer<Texts> texts) : IDiscountCodeService
 {
     private DateTime UtcNow => timeProvider.GetUtcNow().UtcDateTime;
 
@@ -156,14 +158,15 @@ public class DiscountCodeService(AppDbContext db, TimeProvider timeProvider) : I
         var code = await db.DiscountCodes.SingleAsync(d => d.Id == discountCodeId);
         if (form.MaxUses < code.UsedCount)
         {
-            return OperationResult.Failure($"The maximum cannot be lower than the {code.UsedCount} times the code was already used.");
+            return OperationResult.Failure(
+                texts["The maximum cannot be lower than the {0} times the code was already used.", code.UsedCount]);
         }
 
         // Orders show the code they were bought with.
         if (Discounts.NormalizeCode(form.Code) != code.Code
             && await db.Orders.AnyAsync(o => o.DiscountCodeId == discountCodeId))
         {
-            return OperationResult.Failure("A code that has been used cannot be renamed. Add a new code instead.");
+            return OperationResult.Failure(texts["A code that has been used cannot be renamed. Add a new code instead."]);
         }
 
         Apply(code, form);
@@ -185,7 +188,7 @@ public class DiscountCodeService(AppDbContext db, TimeProvider timeProvider) : I
 
         if (!await IsEditableAsync(eventId))
         {
-            return OperationResult.Failure(ManagerEventRules.NotEditableMessage);
+            return OperationResult.Failure(ManagerEventRules.NotEditableMessage(texts));
         }
 
         await db.DiscountCodes
@@ -200,17 +203,17 @@ public class DiscountCodeService(AppDbContext db, TimeProvider timeProvider) : I
     {
         if (!await IsEditableAsync(eventId))
         {
-            return ManagerEventRules.NotEditableMessage;
+            return ManagerEventRules.NotEditableMessage(texts);
         }
 
         if (form.TicketTypeId is { } typeId && !await db.TicketTypes.AnyAsync(t => t.Id == typeId && t.EventId == eventId))
         {
-            return "The selected ticket type does not exist.";
+            return texts["The selected ticket type does not exist."];
         }
 
         var code = Discounts.NormalizeCode(form.Code);
         return await db.DiscountCodes.AnyAsync(d => d.EventId == eventId && d.Code == code && d.Id != discountCodeId)
-            ? "This event already has a discount code with this name."
+            ? texts["This event already has a discount code with this name."].Value
             : null;
     }
 

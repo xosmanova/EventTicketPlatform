@@ -20,7 +20,7 @@ public class CategoriesController(ICategoryService categoryService) : AdminContr
             var result = await categoryService.CreateAsync(form);
             if (result.Succeeded)
             {
-                TempData["Success"] = "The category was added.";
+                TempData["Success"] = L["The category was added."].Value;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -50,7 +50,7 @@ public class CategoriesController(ICategoryService categoryService) : AdminContr
 
             if (result.Succeeded)
             {
-                TempData["Success"] = "The category was saved.";
+                TempData["Success"] = L["The category was saved."].Value;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -69,7 +69,7 @@ public class CategoriesController(ICategoryService categoryService) : AdminContr
             return NotFound();
         }
 
-        SetMessage(result, "The category was deleted.");
+        SetMessage(result, L["The category was deleted."]);
         return RedirectToAction(nameof(Index));
     }
 }

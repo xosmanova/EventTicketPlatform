@@ -6,7 +6,7 @@
     const message = document.getElementById('discount-message');
     const summary = document.getElementById('discount-summary');
     const formatAzn = value =>
-        value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' AZN';
+        value.toLocaleString(document.documentElement.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' AZN';
 
     let isApplied = false;
     let lastRequest = 0;
@@ -30,7 +30,7 @@
 
         const request = ++lastRequest;
         isApplied = true;
-        let error = 'The code could not be checked. Try again.';
+        let error = box.dataset.error;
         let price = null;
 
         try {

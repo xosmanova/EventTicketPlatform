@@ -7,12 +7,12 @@
 
 <div class="row g-4">
     <aside class="col-lg-3 col-xl-2">
-        <nav class="card card-body p-2" aria-label="Manager panel">
+        <nav class="card card-body p-2" aria-label="@L["Manager panel"]">
             <ul class="nav nav-pills panel-nav flex-lg-column">
-                <li class="nav-item"><a class="@LinkClass("Home")" asp-area="Manager" asp-controller="Home" asp-action="Index">Dashboard</a></li>
-                <li class="nav-item"><a class="@LinkClass("Events", "TicketTypes", "DiscountCodes")" asp-area="Manager" asp-controller="Events" asp-action="Index">My events</a></li>
-                <li class="nav-item"><a class="@LinkClass("CheckIn")" asp-area="Manager" asp-controller="CheckIn" asp-action="Index">Check-in</a></li>
-                <li class="nav-item"><a class="@LinkClass("Reviews")" asp-area="Manager" asp-controller="Reviews" asp-action="Index">Reviews</a></li>
+                <li class="nav-item"><a class="@LinkClass("Home")" asp-area="Manager" asp-controller="Home" asp-action="Index">@L["Dashboard"]</a></li>
+                <li class="nav-item"><a class="@LinkClass("Events", "TicketTypes", "DiscountCodes")" asp-area="Manager" asp-controller="Events" asp-action="Index">@L["My events"]</a></li>
+                <li class="nav-item"><a class="@LinkClass("CheckIn")" asp-area="Manager" asp-controller="CheckIn" asp-action="Index">@L["Check-in"]</a></li>
+                <li class="nav-item"><a class="@LinkClass("Reviews")" asp-area="Manager" asp-controller="Reviews" asp-action="Index">@L["Reviews"]</a></li>
             </ul>
         </nav>
     </aside>

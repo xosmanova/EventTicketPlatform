@@ -32,9 +32,14 @@ public class DiscountCodesController(IDiscountCodeService discountCodeService) :
         if (ModelState.IsValid)
         {
             var result = await discountCodeService.CreateAsync(ManagerId, eventId, form);
+            if (result.IsNotFound)
+            {
+                return NotFound();
+            }
+
             if (result.Succeeded)
             {
-                TempData["Success"] = "The discount code was added.";
+                TempData["Success"] = L["The discount code was added."].Value;
                 return RedirectToAction(nameof(Index), new { eventId });
             }
 
@@ -64,9 +69,14 @@ public class DiscountCodesController(IDiscountCodeService discountCodeService) :
         if (ModelState.IsValid)
         {
             var result = await discountCodeService.UpdateAsync(ManagerId, id, form);
+            if (result.IsNotFound)
+            {
+                return NotFound();
+            }
+
             if (result.Succeeded)
             {
-                TempData["Success"] = "The discount code was saved.";
+                TempData["Success"] = L["The discount code was saved."].Value;
                 return RedirectToAction(nameof(Index), new { eventId = model.EventId });
             }
 
@@ -86,7 +96,7 @@ public class DiscountCodesController(IDiscountCodeService discountCodeService) :
             return NotFound();
         }
 
-        SetMessage(result, isActive ? "The discount code was activated." : "The discount code was deactivated.");
+        SetMessage(result, isActive ? L["The discount code was activated."] : L["The discount code was deactivated."]);
         return RedirectToAction(nameof(Index), new { eventId });
     }
 }

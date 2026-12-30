@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@CurrentLanguage.Code">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,20 +16,21 @@
         <nav class="navbar navbar-expand-md bg-body border-bottom">
             <div class="container">
                 <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">Event<span class="text-primary">Ticket</span></a>
-                <div class="ms-auto ms-md-2 me-2 me-md-0 order-md-last">
+                <div class="d-flex align-items-center ms-auto ms-md-2 me-2 me-md-0 order-md-last">
+                    <partial name="_LanguageSwitcher" />
                     <partial name="_ThemeToggle" />
                 </div>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        aria-controls="mainNav" aria-expanded="false" aria-label="@L["Toggle navigation"]">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Events" asp-action="Index">Events</a>
+                            <a class="nav-link" asp-area="" asp-controller="Events" asp-action="Index">@L["Events"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Tickets" asp-action="Index">My Tickets</a>
+                            <a class="nav-link" asp-area="" asp-controller="Tickets" asp-action="Index">@L["My Tickets"]</a>
                         </li>
                     </ul>
                     <partial name="_UserMenu" />
@@ -54,8 +55,8 @@
 
     <footer class="bg-body border-top py-4 mt-4">
         <div class="container d-flex flex-wrap justify-content-between gap-2 text-secondary small">
-            <span>&copy; @DateTime.UtcNow.Year EventTicket. Events across Azerbaijan.</span>
-            <a class="link-secondary" asp-area="" asp-controller="Events" asp-action="Index">Browse events</a>
+            <span>&copy; @DateTime.UtcNow.Year EventTicket. @L["Events across Azerbaijan."]</span>
+            <a class="link-secondary" asp-area="" asp-controller="Events" asp-action="Index">@L["Browse events"]</a>
         </div>
     </footer>
 

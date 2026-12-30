@@ -1,14 +1,16 @@
 using System.Security.Claims;
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Web.Controllers;
 
 [Authorize]
-public class ProfileController(IProfileService profileService) : Controller
+public class ProfileController(IProfileService profileService, IStringLocalizer<Texts> texts) : Controller
 {
     private string CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -20,7 +22,7 @@ public class ProfileController(IProfileService profileService) : Controller
     {
         if (ModelState.IsValid && Succeeded(await profileService.UpdateAsync(CurrentUserId, form)))
         {
-            TempData["Success"] = "Your profile was saved.";
+            TempData["Success"] = texts["Your profile was saved."].Value;
             return RedirectToAction(nameof(Index));
         }
 
@@ -36,7 +38,7 @@ public class ProfileController(IProfileService profileService) : Controller
     {
         if (ModelState.IsValid && Succeeded(await profileService.ChangePasswordAsync(CurrentUserId, password)))
         {
-            TempData["Success"] = "Your password was changed.";
+            TempData["Success"] = texts["Your password was changed."].Value;
             return RedirectToAction(nameof(Index));
         }
 

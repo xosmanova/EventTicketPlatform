@@ -25,11 +25,11 @@ public class EmailNotifications(
 {
     public Task ConfirmEmailAsync(AppUser user) => TryAsync(async () =>
         queue.Enqueue(templates.ConfirmEmail(
-            user.Email!, user.Id, await userManager.GenerateEmailConfirmationTokenAsync(user))));
+            user.Email!, user.PreferredLanguage, user.Id, await userManager.GenerateEmailConfirmationTokenAsync(user))));
 
     public Task ResetPasswordAsync(AppUser user) => TryAsync(async () =>
         queue.Enqueue(templates.ResetPassword(
-            user.Email!, user.Id, await userManager.GeneratePasswordResetTokenAsync(user))));
+            user.Email!, user.PreferredLanguage, user.Id, await userManager.GeneratePasswordResetTokenAsync(user))));
 
     public Task OrderPaidAsync(int orderId) => TryAsync(async () =>
     {
@@ -81,6 +81,6 @@ public class EmailNotifications(
             .Where(e => e.Id == eventId)
             .Select(e => new EventSummary(
                 e.Id, e.Title, e.StartDate.AddHours(BakuTime.UtcOffsetHours), e.Venue.Name, e.Venue.City,
-                e.Manager.FullName, e.Manager.Email!))
+                e.Manager.FullName, e.Manager.Email!, e.Manager.PreferredLanguage))
             .SingleAsync();
 }

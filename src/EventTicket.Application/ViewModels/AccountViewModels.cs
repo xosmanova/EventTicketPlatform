@@ -9,10 +9,12 @@ public class RegisterViewModel
     public string FullName { get; set; } = string.Empty;
 
     [Required, EmailAddress, StringLength(256)]
+    [Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
 
     [Required, StringLength(100, MinimumLength = 6, ErrorMessage = "The password must be between {2} and {1} characters long.")]
     [DataType(DataType.Password)]
+    [Display(Name = "Password")]
     public string Password { get; set; } = string.Empty;
 
     [Required, DataType(DataType.Password)]
@@ -24,6 +26,7 @@ public class RegisterViewModel
 public class ForgotPasswordViewModel
 {
     [Required, EmailAddress, StringLength(256)]
+    [Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
 }
 
@@ -50,9 +53,11 @@ public class ResetPasswordViewModel
 public class LoginViewModel
 {
     [Required, EmailAddress]
+    [Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
 
     [Required, DataType(DataType.Password)]
+    [Display(Name = "Password")]
     public string Password { get; set; } = string.Empty;
 
     [Display(Name = "Remember me")]

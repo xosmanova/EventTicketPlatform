@@ -1,9 +1,9 @@
 @model ProfileViewModel
 @{
-    ViewData["Title"] = "Profile";
+    ViewData["Title"] = L["Profile"];
 }
 
-<h1 class="h2 mb-3">Profile</h1>
+<h1 class="h2 mb-3">@L["Profile"]</h1>
 
 <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
@@ -11,15 +11,15 @@
     <div class="col-lg-6">
         <section class="card h-100">
             <div class="card-body p-4">
-                <h2 class="h5 mb-3">Your details</h2>
+                <h2 class="h5 mb-3">@L["Your details"]</h2>
                 <form asp-action="Index" method="post">
                     <div class="mb-3">
-                        <label class="form-label" for="email">Email</label>
+                        <label class="form-label" for="email">@L["Email"]</label>
                         <input type="email" class="form-control" id="email" value="@Model.Email" disabled />
                         @if (!Model.IsEmailConfirmed)
                         {
-                            <div class="form-text text-danger">Not confirmed yet. You cannot buy tickets before that.</div>
-                            <button type="submit" form="resend-confirmation" class="btn btn-sm btn-outline-primary mt-2">Resend confirmation email</button>
+                            <div class="form-text text-danger">@L["Not confirmed yet. You cannot buy tickets before that."]</div>
+                            <button type="submit" form="resend-confirmation" class="btn btn-sm btn-outline-primary mt-2">@L["Resend confirmation email"]</button>
                         }
                     </div>
                     <div class="mb-3">
@@ -27,7 +27,7 @@
                         <input asp-for="Form.FullName" class="form-control" autocomplete="name" />
                         <span asp-validation-for="Form.FullName" class="text-danger small"></span>
                     </div>
-                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="submit" class="btn btn-primary">@L["Save"]</button>
                 </form>
                 @if (!Model.IsEmailConfirmed)
                 {
@@ -39,7 +39,7 @@
     <div class="col-lg-6">
         <section class="card h-100">
             <div class="card-body p-4">
-                <h2 class="h5 mb-3">Change password</h2>
+                <h2 class="h5 mb-3">@L["Change password"]</h2>
                 <form asp-action="ChangePassword" method="post">
                     <div class="mb-3">
                         <label asp-for="Password.CurrentPassword" class="form-label"></label>
@@ -49,7 +49,7 @@
                     <div class="mb-3">
                         <label asp-for="Password.NewPassword" class="form-label"></label>
                         <input asp-for="Password.NewPassword" class="form-control" autocomplete="new-password" aria-describedby="passwordHelp" />
-                        <div id="passwordHelp" class="form-text">At least 6 characters, with an uppercase letter, a lowercase letter, a digit and a symbol.</div>
+                        <div id="passwordHelp" class="form-text">@L["At least 6 characters, with an uppercase letter, a lowercase letter, a digit and a symbol."]</div>
                         <span asp-validation-for="Password.NewPassword" class="text-danger small"></span>
                     </div>
                     <div class="mb-3">
@@ -57,18 +57,18 @@
                         <input asp-for="Password.ConfirmPassword" class="form-control" autocomplete="new-password" />
                         <span asp-validation-for="Password.ConfirmPassword" class="text-danger small"></span>
                     </div>
-                    <button type="submit" class="btn btn-primary">Change password</button>
+                    <button type="submit" class="btn btn-primary">@L["Change password"]</button>
                 </form>
             </div>
         </section>
     </div>
 </div>
 
-<h2 class="h4 mb-3">Order history</h2>
+<h2 class="h4 mb-3">@L["Order history"]</h2>
 
 @if (Model.Orders.Count == 0)
 {
-    <p class="text-secondary">You have no orders yet. <a asp-controller="Events" asp-action="Index">Browse events</a></p>
+    <p class="text-secondary">@L["You have no orders yet."] <a asp-controller="Events" asp-action="Index">@L["Browse events"]</a></p>
 }
 else
 {
@@ -77,11 +77,11 @@ else
             <table class="table align-middle mb-0">
                 <thead>
                     <tr>
-                        <th scope="col">Order</th>
-                        <th scope="col">Event</th>
-                        <th scope="col">Date</th>
-                        <th scope="col" class="text-end">Total</th>
-                        <th scope="col">Status</th>
+                        <th scope="col">@L["Order"]</th>
+                        <th scope="col">@L["Event"]</th>
+                        <th scope="col">@L["Date"]</th>
+                        <th scope="col" class="text-end">@L["Total"]</th>
+                        <th scope="col">@L["Status"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -96,7 +96,7 @@ else
                                 }
                             </td>
                             <td class="text-nowrap">@order.CreatedAt.ToString("d MMM yyyy, HH:mm")</td>
-                            <td class="text-end text-nowrap">@order.TotalPrice.ToString("N2") AZN</td>
+                            <td class="text-end text-nowrap">@order.TotalPrice.ToAzn()</td>
                             <td><partial name="_OrderStatusBadge" model="order.Status" /></td>
                         </tr>
                     }

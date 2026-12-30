@@ -9,30 +9,30 @@
     ];
 }
 
-<section id="share" class="mt-4" aria-labelledby="share-heading" data-title="@Model.Title" data-url="@Model.Url">
-    <h2 id="share-heading" class="h6">Share this event</h2>
+<section id="share" class="mt-4" aria-labelledby="share-heading" data-title="@Model.Title" data-url="@Model.Url" data-copy-prompt="@L["Copy this link:"]">
+    <h2 id="share-heading" class="h6">@L["Share this event"]</h2>
     <div class="d-flex flex-wrap align-items-center gap-2">
         @* share.js shows this button instead of the networks on phones that have a share sheet. *@
         <button type="button" id="share-native" class="btn btn-primary share-action" hidden>
-            <i class="bi bi-share-fill me-1" aria-hidden="true"></i> Share
+            <i class="bi bi-share-fill me-1" aria-hidden="true"></i> @L["Share"]
         </button>
         <div id="share-networks" class="share-networks">
             @foreach (var network in networks)
             {
                 <a class="share-button share-@network.Icon" href="@network.Url" target="_blank" rel="noopener"
-                   title="@network.Name" aria-label="Share on @network.Name (opens in a new tab)">
+                   title="@network.Name" aria-label="@L["Share on {0} (opens in a new tab)", network.Name]">
                     <i class="bi bi-@network.Icon" aria-hidden="true"></i>
                 </a>
             }
         </div>
         <button type="button" id="share-copy" class="btn btn-outline-secondary share-action">
-            <i class="bi bi-link-45deg me-1" aria-hidden="true"></i> Copy link
+            <i class="bi bi-link-45deg me-1" aria-hidden="true"></i> @L["Copy link"]
         </button>
     </div>
 </section>
 
 <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
     <div id="share-toast" class="toast w-auto text-bg-dark" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2000">
-        <div class="toast-body"><i class="bi bi-check-lg me-1" aria-hidden="true"></i> Link copied</div>
+        <div class="toast-body"><i class="bi bi-check-lg me-1" aria-hidden="true"></i> @L["Link copied"]</div>
     </div>
 </div>

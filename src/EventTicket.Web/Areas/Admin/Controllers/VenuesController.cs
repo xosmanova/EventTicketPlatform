@@ -20,7 +20,7 @@ public class VenuesController(IVenueService venueService) : AdminControllerBase
             var result = await venueService.CreateAsync(form);
             if (result.Succeeded)
             {
-                TempData["Success"] = "The venue was added.";
+                TempData["Success"] = L["The venue was added."].Value;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -50,7 +50,7 @@ public class VenuesController(IVenueService venueService) : AdminControllerBase
 
             if (result.Succeeded)
             {
-                TempData["Success"] = "The venue was saved.";
+                TempData["Success"] = L["The venue was saved."].Value;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -69,7 +69,7 @@ public class VenuesController(IVenueService venueService) : AdminControllerBase
             return NotFound();
         }
 
-        SetMessage(result, "The venue was deleted.");
+        SetMessage(result, L["The venue was deleted."]);
         return RedirectToAction(nameof(Index));
     }
 }

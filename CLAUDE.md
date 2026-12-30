@@ -20,7 +20,7 @@
 - Admin: approves/rejects events, manages users, roles, categories, venues, sees all orders and a dashboard, hides reviews.
 
 ## Entities
-- AppUser : IdentityUser (FullName, CreatedAt)
+- AppUser : IdentityUser (FullName, CreatedAt, PreferredLanguage [az, en, ru])
 - Category (Id, Name)
 - Venue (Id, Name, City, Address, Capacity, Latitude, Longitude; the coordinates are both set or both null)
 - Event (Id, Title, Description, ImageUrl, StartDate, EndDate, Status [Pending, Approved, Rejected, Cancelled], RejectionReason, CategoryId, VenueId, ManagerId, CreatedAt)
@@ -40,6 +40,9 @@
 - Revenue is the sum of UnitPrice - DiscountAmount over tickets of paid orders, never TicketType.Price.
 - Emails: services call EmailNotifications after the transaction is committed; it never throws. Texts are in Application/Emails/EmailTemplates and are built from EmailBlocks, which create the HTML and the plain text and do the encoding. Links come from IAppLinks. Never call IEmailSender directly; emails go through the queue.
 - Only users with a confirmed email address can buy tickets. OrderService checks this for the website and the API.
+- Languages: Azerbaijani (default), English, Russian. The website uses the culture cookie, the API the Accept-Language header. Every text users see comes from Application/Resources/Texts.{az,en,ru}.resx through IStringLocalizer<Texts>, named `L` in views and panel controllers and `texts` elsewhere. The key is the English text, written as a literal inside the brackets; ResourceTests fails if one is missing in any language. Content that users enter is not translated.
+- Emails and ticket PDFs are in the PreferredLanguage of the person who gets them (CurrentLanguage.Use), not of the current request.
+- Show money with ToAzn(). Use CultureInfo.InvariantCulture for numbers and dates that a machine reads (attributes, scripts, files).
 - Exports go through ExportTable, whose CSV and Excel writers escape text that a spreadsheet would run as a formula.
 - UI uses Bootstrap 5, clean and modern, responsive.
 - Secrets never go in committed appsettings files; use dotnet user-secrets locally and environment variables in Docker/production.

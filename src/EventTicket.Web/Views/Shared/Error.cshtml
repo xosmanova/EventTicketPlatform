@@ -1,14 +1,14 @@
 @model ErrorViewModel
 @{
-    ViewData["Title"] = "Something went wrong";
+    ViewData["Title"] = L["Something went wrong"];
 }
 
 <div class="text-center py-5">
-    <h1 class="h2">Something went wrong</h1>
-    <p class="text-secondary">This is a problem on our side. Please try again in a few minutes.</p>
-    <a class="btn btn-primary" href="/">Go to the home page</a>
+    <h1 class="h2">@L["Something went wrong"]</h1>
+    <p class="text-secondary">@L["This is a problem on our side. Please try again in a few minutes."]</p>
+    <a class="btn btn-primary" href="/">@L["Go to the home page"]</a>
     @if (Model.ShowRequestId)
     {
-        <p class="text-secondary small mt-4 mb-0">If you contact us, please mention this code: <code>@Model.RequestId</code></p>
+        <p class="text-secondary small mt-4 mb-0">@L["If you contact us, please mention this code:"] <code>@Model.RequestId</code></p>
     }
 </div>

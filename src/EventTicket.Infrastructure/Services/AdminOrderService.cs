@@ -1,13 +1,15 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Email;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class AdminOrderService(AppDbContext db, EmailNotifications emails) : IAdminOrderService
+public class AdminOrderService(AppDbContext db, EmailNotifications emails, IStringLocalizer<Texts> texts) : IAdminOrderService
 {
     private const int PageSize = 20;
 
@@ -81,7 +83,7 @@ public class AdminOrderService(AppDbContext db, EmailNotifications emails) : IAd
 
         if (await db.RefundPaidOrdersAsync(db.Orders.Where(o => o.Id == orderId)) == 0)
         {
-            return OperationResult.Failure("Only paid orders can be refunded.");
+            return OperationResult.Failure(texts["Only paid orders can be refunded."]);
         }
 
         await transaction.CommitAsync();

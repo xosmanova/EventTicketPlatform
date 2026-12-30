@@ -1,15 +1,15 @@
 @model MyTicketsViewModel
 @{
-    ViewData["Title"] = "My Tickets";
+    ViewData["Title"] = L["My Tickets"];
 }
 
-<h1 class="h2 mb-3">My Tickets</h1>
+<h1 class="h2 mb-3">@L["My Tickets"]</h1>
 
 @if (Model.ValidTickets.Count == 0)
 {
     <div class="text-center py-5">
-        <h2 class="h5">@(Model.InvalidTickets.Count == 0 ? "You have no tickets yet" : "You have no valid tickets")</h2>
-        <a class="btn btn-primary mt-2" asp-controller="Events" asp-action="Index">Browse events</a>
+        <h2 class="h5">@(Model.InvalidTickets.Count == 0 ? L["You have no tickets yet"] : L["You have no valid tickets"])</h2>
+        <a class="btn btn-primary mt-2" asp-controller="Events" asp-action="Index">@L["Browse events"]</a>
     </div>
 }
 
@@ -26,9 +26,9 @@
                 <div class="d-flex align-items-center gap-2">
                     @if (item.CanReview)
                     {
-                        <a class="btn btn-sm btn-outline-primary" asp-controller="Reviews" asp-action="Edit" asp-route-id="@item.EventId">Review this event</a>
+                        <a class="btn btn-sm btn-outline-primary" asp-controller="Reviews" asp-action="Edit" asp-route-id="@item.EventId">@L["Review this event"]</a>
                     }
-                    <span class="badge text-bg-secondary">Past event</span>
+                    <span class="badge text-bg-secondary">@L["Past event"]</span>
                 </div>
             }
         </div>
@@ -36,7 +36,7 @@
             <div class="d-flex flex-wrap gap-2 mb-3">
                 @foreach (var orderId in item.OrderIds)
                 {
-                    <a class="btn btn-sm btn-primary" asp-action="Pdf" asp-route-id="@orderId">Download PDF<span class="fw-normal"> · Order #@orderId</span></a>
+                    <a class="btn btn-sm btn-primary" asp-action="Pdf" asp-route-id="@orderId">@L["Download PDF"]<span class="fw-normal"> · @L["Order #{0}", orderId]</span></a>
                 }
             </div>
             <div class="mb-3">
@@ -52,19 +52,19 @@
                 {
                     <div class="col">
                         <div class="border rounded-3 p-3 h-100 text-center">
-                            <img src="@ticket.QrCodeDataUri" class="qr-code" alt="QR code for ticket @ticket.Code" />
+                            <img src="@ticket.QrCodeDataUri" class="qr-code" alt="@L["QR code for ticket {0}", ticket.Code]" />
                             <div class="fw-semibold mt-2">@ticket.TicketTypeName</div>
                             <div class="text-secondary small">
                                 @if (ticket.DiscountAmount > 0)
                                 {
-                                    <s><span class="visually-hidden">Original price</span> @ticket.UnitPrice.ToString("N2")</s>
+                                    <s><span class="visually-hidden">@L["Original price"]</span> @ticket.UnitPrice.ToAzn()</s>
                                 }
-                                @ticket.PaidPrice.ToString("N2") AZN
+                                @ticket.PaidPrice.ToAzn()
                             </div>
                             <code class="ticket-code">@ticket.Code</code>
                             @if (ticket.IsCheckedIn)
                             {
-                                <div class="mt-2"><span class="badge text-bg-success">Checked in</span></div>
+                                <div class="mt-2"><span class="badge text-bg-success">@L["Checked in"]</span></div>
                             }
                         </div>
                     </div>
@@ -76,8 +76,8 @@
 
 @if (Model.InvalidTickets.Count > 0)
 {
-    <h2 class="h4 mt-5 mb-1">Refunded and cancelled</h2>
-    <p class="text-secondary">These tickets are no longer valid.</p>
+    <h2 class="h4 mt-5 mb-1">@L["Refunded and cancelled"]</h2>
+    <p class="text-secondary">@L["These tickets are no longer valid."]</p>
 
     @foreach (var item in Model.InvalidTickets)
     {
@@ -89,7 +89,7 @@
                 </div>
                 @if (item.IsEventCancelled)
                 {
-                    <span class="badge text-bg-danger">Event cancelled</span>
+                    <span class="badge text-bg-danger">@L["Event cancelled"]</span>
                 }
             </div>
             <ul class="list-group list-group-flush">
@@ -100,10 +100,10 @@
                 @foreach (var line in item.Lines)
                 {
                     <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <span>@line.Count × @line.TicketTypeName <span class="text-secondary">(@line.PaidPrice.ToString("N2") AZN each)</span></span>
+                        <span>@line.Count × @line.TicketTypeName <span class="text-secondary">(@L["{0} each", line.PaidPrice.ToAzn()])</span></span>
                         @if (line.IsRefunded)
                         {
-                            <span class="badge text-bg-secondary">Refunded</span>
+                            <span class="badge text-bg-secondary">@L["Refunded"]</span>
                         }
                     </li>
                 }

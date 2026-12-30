@@ -1,21 +1,27 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Dtos;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Email;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class OrderService(AppDbContext db, EmailNotifications emails, TimeProvider timeProvider) : IOrderService
+public class OrderService(
+    AppDbContext db,
+    EmailNotifications emails,
+    TimeProvider timeProvider,
+    IStringLocalizer<Texts> texts) : IOrderService
 {
-    private const string NotOnSaleMessage = "These tickets are not on sale.";
+    private string NotOnSaleMessage => texts["These tickets are not on sale."];
 
-    private static readonly string QuantityMessage =
-        $"You can buy between 1 and {BuyTicketsViewModel.MaxTicketsPerOrder} tickets at a time.";
+    private string QuantityMessage =>
+        texts["You can buy between {0} and {1} tickets at a time.", 1, BuyTicketsViewModel.MaxTicketsPerOrder];
 
     public async Task<OperationResult<OrderPrice>> GetPriceAsync(
         int eventId, int ticketTypeId, int quantity, string? discountCode)
@@ -53,7 +59,7 @@ public class OrderService(AppDbContext db, EmailNotifications emails, TimeProvid
 
         if (!await db.Users.AnyAsync(u => u.Id == userId && u.EmailConfirmed))
         {
-            return new OperationResult<OrderConfirmationDto>(null, ["Confirm your email address before you buy tickets."])
+            return new OperationResult<OrderConfirmationDto>(null, [texts["Confirm your email address before you buy tickets."]])
             {
                 IsForbidden = true
             };
@@ -98,7 +104,7 @@ public class OrderService(AppDbContext db, EmailNotifications emails, TimeProvid
                 .Where(d => d.Id == codeId && d.UsedCount < d.MaxUses)
                 .ExecuteUpdateAsync(s => s.SetProperty(d => d.UsedCount, d => d.UsedCount + 1)) == 0)
         {
-            return OperationResult<OrderConfirmationDto>.Failure(DiscountCodeRules.UsedUpMessage);
+            return OperationResult<OrderConfirmationDto>.Failure(DiscountCodeRules.UsedUpMessage(texts));
         }
 
         var order = new Order
@@ -143,14 +149,14 @@ public class OrderService(AppDbContext db, EmailNotifications emails, TimeProvid
 
         var code = await db.DiscountCodes.AsNoTracking()
             .SingleOrDefaultAsync(d => d.EventId == eventId && d.Code == normalizedCode);
-        if (DiscountCodeRules.GetError(code, ticketTypeId, now) is { } error)
+        if (DiscountCodeRules.GetError(texts, code, ticketTypeId, now) is { } error)
         {
             return (null, fullPrice, error);
         }
 
         var discount = Discounts.Calculate(code!.Type, code.Value, subtotal);
         return discount == 0
-            ? (null, fullPrice, "This discount code does not lower the price of these tickets.")
+            ? (null, fullPrice, texts["This discount code does not lower the price of these tickets."])
             : (code.Id, new OrderPrice(subtotal, discount, subtotal - discount), null);
     }
 
@@ -171,9 +177,9 @@ public class OrderService(AppDbContext db, EmailNotifications emails, TimeProvid
 
         return OperationResult<OrderConfirmationDto>.Failure(remaining switch
         {
-            <= 0 => "Sorry, this ticket type is sold out.",
-            1 => "Only 1 ticket of this type is left.",
-            _ => $"Only {remaining} tickets of this type are left."
+            <= 0 => texts["Sorry, this ticket type is sold out."],
+            1 => texts["Only 1 ticket of this type is left."],
+            _ => texts["Only {0} tickets of this type are left.", remaining]
         });
     }
 }

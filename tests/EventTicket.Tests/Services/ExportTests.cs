@@ -132,7 +132,7 @@ public class ExportTests(TestApp app) : AppTest(app)
     [Fact]
     public void Csv_values_are_quoted_and_numbers_are_not_escaped()
     {
-        var table = new ExportTable("Test", ["A", "B"], [["x,\"y\"\r\nz", -5m], ["=1,2", -3], [null, true]]);
+        var table = new ExportTable("Test", ["A", "B"], [["x,\"y\"\r\nz", -5m], ["=1,2", -3], [null, "Yes"]]);
 
         var csv = Encoding.UTF8.GetString(CsvWriter.Write(table));
 

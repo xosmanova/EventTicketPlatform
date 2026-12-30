@@ -1,14 +1,20 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Email;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class EventCancellationService(AppDbContext db, EmailNotifications emails, TimeProvider timeProvider)
+public class EventCancellationService(
+    AppDbContext db,
+    EmailNotifications emails,
+    TimeProvider timeProvider,
+    IStringLocalizer<Texts> texts)
     : IEventCancellationService
 {
     public async Task<OperationResult<int>> CancelAsync(int eventId, string? managerId)
@@ -32,7 +38,7 @@ public class EventCancellationService(AppDbContext db, EmailNotifications emails
 
         if (cancelled == 0)
         {
-            return OperationResult<int>.Failure("This event is already cancelled or has ended.");
+            return OperationResult<int>.Failure(texts["This event is already cancelled or has ended."]);
         }
 
         var orders = db.Orders.Where(o => o.Tickets.Any(t => t.TicketType.EventId == eventId));
@@ -41,7 +47,7 @@ public class EventCancellationService(AppDbContext db, EmailNotifications emails
         var paidOrders = await orders
             .Where(o => o.Status == OrderStatus.Paid)
             .OrderBy(o => o.Id)
-            .Select(o => new { o.Id, o.UserId, Email = o.User.Email!, o.User.FullName, o.TotalPrice })
+            .Select(o => new { o.Id, o.UserId, Email = o.User.Email!, o.User.FullName, o.User.PreferredLanguage, o.TotalPrice })
             .ToListAsync();
 
         var refunded = await db.RefundPaidOrdersAsync(orders);
@@ -50,7 +56,8 @@ public class EventCancellationService(AppDbContext db, EmailNotifications emails
         await emails.EventCancelledAsync(eventId, paidOrders
             .GroupBy(o => o.UserId)
             .Select(g => new CancelledEventBuyer(
-                g.First().Email, g.First().FullName, g.Select(o => o.Id).ToList(), g.Sum(o => o.TotalPrice)))
+                g.First().Email, g.First().FullName, g.First().PreferredLanguage, g.Select(o => o.Id).ToList(),
+                g.Sum(o => o.TotalPrice)))
             .ToList());
         return OperationResult<int>.Success(refunded);
     }

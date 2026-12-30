@@ -20,7 +20,7 @@
 
 @if (Model.TotalPages > 1)
 {
-    <nav class="mt-4" aria-label="Pages">
+    <nav class="mt-4" aria-label="@L["Pages"]">
         <ul class="pagination justify-content-center flex-wrap">
             @for (var i = 0; i < pages.Count; i++)
             {

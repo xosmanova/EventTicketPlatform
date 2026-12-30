@@ -8,19 +8,19 @@
             <ul class="dropdown-menu dropdown-menu-end">
                 @if (User.IsInRole(RoleNames.Manager))
                 {
-                    <li><a class="dropdown-item" asp-area="Manager" asp-controller="Home" asp-action="Index">Manager panel</a></li>
+                    <li><a class="dropdown-item" asp-area="Manager" asp-controller="Home" asp-action="Index">@L["Manager panel"]</a></li>
                 }
                 @if (User.IsInRole(RoleNames.Admin))
                 {
-                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Home" asp-action="Index">Admin panel</a></li>
+                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Home" asp-action="Index">@L["Admin panel"]</a></li>
                 }
-                <li><a class="dropdown-item" asp-area="" asp-controller="Profile" asp-action="Index">Profile</a></li>
-                <li><a class="dropdown-item" asp-area="" asp-controller="Tickets" asp-action="Index">My Tickets</a></li>
-                <li><a class="dropdown-item" asp-area="" asp-controller="Favorites" asp-action="Index">My Favorites</a></li>
+                <li><a class="dropdown-item" asp-area="" asp-controller="Profile" asp-action="Index">@L["Profile"]</a></li>
+                <li><a class="dropdown-item" asp-area="" asp-controller="Tickets" asp-action="Index">@L["My Tickets"]</a></li>
+                <li><a class="dropdown-item" asp-area="" asp-controller="Favorites" asp-action="Index">@L["My Favorites"]</a></li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
                     <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
-                        <button type="submit" class="dropdown-item">Log out</button>
+                        <button type="submit" class="dropdown-item">@L["Log out"]</button>
                     </form>
                 </li>
             </ul>
@@ -29,10 +29,10 @@
     else
     {
         <li class="nav-item">
-            <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Login">Login</a>
+            <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Login">@L["Log in"]</a>
         </li>
         <li class="nav-item">
-            <a class="btn btn-primary ms-md-2" asp-area="" asp-controller="Account" asp-action="Register">Register</a>
+            <a class="btn btn-primary ms-md-2" asp-area="" asp-controller="Account" asp-action="Register">@L["Register"]</a>
         </li>
     }
 </ul>
