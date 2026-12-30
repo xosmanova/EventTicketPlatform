@@ -9,6 +9,8 @@ public interface IAdminEventService
     /// <summary>Returns the pending events, the next one to start first.</summary>
     Task<PagedResult<AdminEventViewModel>> GetPendingAsync(int pageNumber);
 
+    Task<int> GetPendingCountAsync(CancellationToken cancellationToken = default);
+
     Task<PagedResult<AdminEventViewModel>> GetEventsAsync(EventStatus? status, int pageNumber);
 
     Task<AdminEventDetailsViewModel?> GetDetailsAsync(int eventId);

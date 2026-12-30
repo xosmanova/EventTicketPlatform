@@ -1,5 +1,7 @@
+@inject IAdminEventService AdminEvents
 @{
     Layout = "_Layout";
+    var pendingCount = await AdminEvents.GetPendingCountAsync();
     var controller = ViewContext.RouteData.Values["controller"] as string;
     var isPendingPage = controller == "Events" && ViewContext.RouteData.Values["action"] as string == "Pending";
 
@@ -11,7 +13,7 @@
         <nav class="card card-body p-2" aria-label="@L["Admin panel"]">
             <ul class="nav nav-pills panel-nav flex-lg-column">
                 <li class="nav-item"><a class="@LinkClass(controller == "Home")" asp-area="Admin" asp-controller="Home" asp-action="Index">@L["Dashboard"]</a></li>
-                <li class="nav-item"><a class="@LinkClass(isPendingPage)" asp-area="Admin" asp-controller="Events" asp-action="Pending">@L["Moderation"]</a></li>
+                <li class="nav-item"><a class="@LinkClass(isPendingPage)" asp-area="Admin" asp-controller="Events" asp-action="Pending">@L["Moderation"] <span id="pending-count" class="badge text-bg-danger" hidden="@(pendingCount == 0)">@pendingCount</span></a></li>
                 <li class="nav-item"><a class="@LinkClass(controller == "Events" && !isPendingPage)" asp-area="Admin" asp-controller="Events" asp-action="Index">@L["Events"]</a></li>
                 <li class="nav-item"><a class="@LinkClass(controller == "Orders")" asp-area="Admin" asp-controller="Orders" asp-action="Index">@L["Orders"]</a></li>
                 <li class="nav-item"><a class="@LinkClass(controller == "Reviews")" asp-area="Admin" asp-controller="Reviews" asp-action="Index">@L["Reviews"]</a></li>

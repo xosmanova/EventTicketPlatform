@@ -44,6 +44,7 @@ public static class DependencyInjection
         services.AddScoped<IEventService, EventService>();
         services.AddScoped<ICalendarService, CalendarService>();
         services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<IRealtimeDataService, RealtimeDataService>();
         services.AddScoped<ITicketService, TicketService>();
         services.AddScoped<ITicketPdfService, TicketPdfService>();
         services.AddScoped<IFavoriteService, FavoriteService>();

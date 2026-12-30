@@ -5,6 +5,7 @@
 - Entity Framework Core + SQL Server
 - ASP.NET Core Identity with roles: User, Manager, Admin
 - OpenAPI + Scalar for API docs
+- SignalR for live updates, with the @microsoft/signalr client in wwwroot/lib/signalr
 - Local development uses SQL Server LocalDB or SQL Server Express (no Docker yet)
 - Docker + docker-compose will be added later (part 9), then deployed to a Linux VPS
 
@@ -39,6 +40,7 @@
 - Money uses decimal(18,2). Currency is AZN.
 - Revenue is the sum of UnitPrice - DiscountAmount over tickets of paid orders, never TicketType.Price.
 - Emails: services call EmailNotifications after the transaction is committed; it never throws. Texts are in Application/Emails/EmailTemplates and are built from EmailBlocks, which create the HTML and the plain text and do the encoding. Links come from IAppLinks. Never call IEmailSender directly; emails go through the queue.
+- Live updates (SignalR): services call IRealtimeNotifier after the transaction is committed; it only queues and never throws. Web/Realtime sends the messages in the background with data read at that moment. EventHub has the tickets (public) and sales (the event's manager) of single events, NotificationHub the toasts of admins and managers. Hub methods check roles and ownership themselves. Toasts are in the PreferredLanguage of the person who gets them.
 - Only users with a confirmed email address can buy tickets. OrderService checks this for the website and the API.
 - Languages: Azerbaijani (default), English, Russian. The website uses the culture cookie, the API the Accept-Language header. Every text users see comes from Application/Resources/Texts.{az,en,ru}.resx through IStringLocalizer<Texts>, named `L` in views and panel controllers and `texts` elsewhere. The key is the English text, written as a literal inside the brackets; ResourceTests fails if one is missing in any language. Content that users enter is not translated.
 - Emails and ticket PDFs are in the PreferredLanguage of the person who gets them (CurrentLanguage.Use), not of the current request.

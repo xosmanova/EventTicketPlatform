@@ -3,7 +3,11 @@
 @{
     ViewData["Title"] = Model.Title;
     var isLoggedIn = User.Identity?.IsAuthenticated == true;
-    var showForm = isLoggedIn && !Model.MustConfirmEmail && Model.IsOnSale && !Model.IsSoldOut;
+    var canBeSold = Model.IsOnSale && Model.TicketTypes.Count > 0;
+
+    // Sold out events have the hidden form too, because a refund can make tickets available again.
+    var showForm = isLoggedIn && !Model.MustConfirmEmail && canBeSold;
+    ViewData["UsesRealtime"] = canBeSold;
     var location = CalendarEventViewModel.FormatLocation(Model.VenueName, Model.VenueAddress, Model.VenueCity);
     var hasMap = Model.VenueLatitude.HasValue && Model.VenueLongitude.HasValue;
     var sameDay = Model.StartDate.Date == Model.EndDate.Date;
@@ -78,18 +82,20 @@
                 <h2 class="h4 card-title">@L["Tickets"]</h2>
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-                <div class="list-group mb-3">
+                <div class="list-group mb-3" id="tickets" data-hub="@EventHub.Url" data-event="@Model.Id"
+                     data-left="@L["{0} left"]" data-sold-out="@L["Sold out"]">
                     @foreach (var type in Model.TicketTypes)
                     {
                         var available = Model.IsOnSale && type.Remaining > 0;
-                        <label class="list-group-item d-flex align-items-center gap-3 @(available ? "" : "disabled")">
+                        <label class="list-group-item d-flex align-items-center gap-3 @(available ? "" : "disabled")"
+                               data-ticket-type="@type.Id" data-remaining="@type.Remaining">
                             @if (showForm)
                             {
                                 <input class="form-check-input mt-0" type="radio" asp-for="Purchase.TicketTypeId" id="type-@type.Id" value="@type.Id" disabled="@(!available)" />
                             }
                             <span class="flex-grow-1">
                                 <span class="d-block fw-semibold">@type.Name</span>
-                                <small class="text-secondary">@(type.Remaining > 0 ? L["{0} left", type.Remaining] : L["Sold out"])</small>
+                                <small class="text-secondary" data-remaining-text>@(type.Remaining > 0 ? L["{0} left", type.Remaining] : L["Sold out"])</small>
                             </span>
                             <span class="fw-semibold text-nowrap">@type.Price.ToAzn()</span>
                         </label>
@@ -104,50 +110,53 @@
                 {
                     <p class="mb-0 text-secondary">@L["Tickets are not available yet."]</p>
                 }
-                else if (Model.IsSoldOut)
-                {
-                    <p class="mb-0 text-danger">@L["This event is sold out."]</p>
-                }
-                else if (!isLoggedIn)
-                {
-                    <a class="btn btn-primary w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">@L["Log in to buy tickets"]</a>
-                }
-                else if (Model.MustConfirmEmail)
-                {
-                    <p>@L["Confirm your email address to buy tickets. We sent you an email with a link."]</p>
-                    <button type="submit" class="btn btn-outline-primary w-100" asp-controller="Account" asp-action="ResendConfirmation"
-                            asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">@L["Resend confirmation email"]</button>
-                }
                 else
                 {
-                    <span asp-validation-for="Purchase.TicketTypeId" class="text-danger small d-block mb-2"></span>
-                    <div class="mb-3">
-                        <label asp-for="Purchase.Quantity" class="form-label"></label>
-                        <input asp-for="Purchase.Quantity" class="form-control" min="1" max="@BuyTicketsViewModel.MaxTicketsPerOrder" />
-                        <span asp-validation-for="Purchase.Quantity" class="text-danger small"></span>
+                    <p id="sales-closed" class="mb-0 text-secondary" role="status" hidden>@L["Ticket sales for this event have closed."]</p>
+                    <p id="sold-out" class="mb-0 text-danger" role="status" hidden="@(!Model.IsSoldOut)">@L["This event is sold out."]</p>
+                    <div id="purchase" hidden="@Model.IsSoldOut">
+                        @if (!isLoggedIn)
+                        {
+                            <a class="btn btn-primary w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">@L["Log in to buy tickets"]</a>
+                        }
+                        else if (Model.MustConfirmEmail)
+                        {
+                            <p>@L["Confirm your email address to buy tickets. We sent you an email with a link."]</p>
+                            <button type="submit" class="btn btn-outline-primary w-100" asp-controller="Account" asp-action="ResendConfirmation"
+                                    asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">@L["Resend confirmation email"]</button>
+                        }
+                        else
+                        {
+                            <span asp-validation-for="Purchase.TicketTypeId" class="text-danger small d-block mb-2"></span>
+                            <div class="mb-3">
+                                <label asp-for="Purchase.Quantity" class="form-label"></label>
+                                <input asp-for="Purchase.Quantity" class="form-control" min="1" max="@BuyTicketsViewModel.MaxTicketsPerOrder" />
+                                <span asp-validation-for="Purchase.Quantity" class="text-danger small"></span>
+                            </div>
+                            <div class="mb-3" id="discount" data-error="@L["The code could not be checked. Try again."]" data-url="@Url.Action("Price", new { id = Model.Id })"
+                                 data-login-url="@Url.Action("Login", "Account", new { returnUrl = Url.Action("Details", new { id = Model.Id }) })">
+                                <label asp-for="Purchase.DiscountCode" class="form-label"></label>
+                                <div class="input-group">
+                                    <input asp-for="Purchase.DiscountCode" class="form-control text-uppercase" placeholder="@L["Optional"]" autocomplete="off" aria-describedby="discount-message" />
+                                    <button type="button" class="btn btn-outline-secondary">@L["Apply"]</button>
+                                </div>
+                                <span asp-validation-for="Purchase.DiscountCode" class="text-danger small"></span>
+                                <div id="discount-message" class="text-danger small" role="alert"></div>
+                                <div role="status">
+                                    <dl id="discount-summary" class="row mt-3 mb-0" hidden>
+                                        <dt class="col-6 fw-normal">@L["Price"]</dt>
+                                        <dd class="col-6 text-end mb-1" data-price="subtotal"></dd>
+                                        <dt class="col-6 fw-normal">@L["Discount"]</dt>
+                                        <dd class="col-6 text-end mb-1" data-price="discount"></dd>
+                                        <dt class="col-6">@L["Total"]</dt>
+                                        <dd class="col-6 text-end fw-semibold mb-0" data-price="total"></dd>
+                                    </dl>
+                                </div>
+                            </div>
+                            <button type="submit" id="buy-button" class="btn btn-primary w-100">@L["Buy tickets"]</button>
+                            <p class="text-secondary small mt-2 mb-0">@L["Demo checkout: no payment is taken."]</p>
+                        }
                     </div>
-                    <div class="mb-3" id="discount" data-error="@L["The code could not be checked. Try again."]" data-url="@Url.Action("Price", new { id = Model.Id })"
-                         data-login-url="@Url.Action("Login", "Account", new { returnUrl = Url.Action("Details", new { id = Model.Id }) })">
-                        <label asp-for="Purchase.DiscountCode" class="form-label"></label>
-                        <div class="input-group">
-                            <input asp-for="Purchase.DiscountCode" class="form-control text-uppercase" placeholder="@L["Optional"]" autocomplete="off" aria-describedby="discount-message" />
-                            <button type="button" class="btn btn-outline-secondary">@L["Apply"]</button>
-                        </div>
-                        <span asp-validation-for="Purchase.DiscountCode" class="text-danger small"></span>
-                        <div id="discount-message" class="text-danger small" role="alert"></div>
-                        <div role="status">
-                            <dl id="discount-summary" class="row mt-3 mb-0" hidden>
-                                <dt class="col-6 fw-normal">@L["Price"]</dt>
-                                <dd class="col-6 text-end mb-1" data-price="subtotal"></dd>
-                                <dt class="col-6 fw-normal">@L["Discount"]</dt>
-                                <dd class="col-6 text-end mb-1" data-price="discount"></dd>
-                                <dt class="col-6">@L["Total"]</dt>
-                                <dd class="col-6 text-end fw-semibold mb-0" data-price="total"></dd>
-                            </dl>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">@L["Buy tickets"]</button>
-                    <p class="text-secondary small mt-2 mb-0">@L["Demo checkout: no payment is taken."]</p>
                 }
             </div>
         </form>
@@ -159,6 +168,10 @@
     @if (showForm)
     {
         <script src="~/js/discount.js" asp-append-version="true"></script>
+    }
+    @if (canBeSold)
+    {
+        <script src="~/js/event-live.js" asp-append-version="true"></script>
     }
     <script src="~/js/share.js" asp-append-version="true"></script>
     @if (hasMap)

@@ -7,8 +7,31 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class CheckInService(AppDbContext db, TimeProvider timeProvider) : ICheckInService
+public class CheckInService(AppDbContext db, IRealtimeNotifier realtime, TimeProvider timeProvider) : ICheckInService
 {
+    private const int EventCount = 10;
+
+    public async Task<IReadOnlyList<CheckInEventViewModel>> GetEventsAsync(string managerId)
+    {
+        var now = timeProvider.GetUtcNow().UtcDateTime;
+
+        // An event that was changed after the first sale is not approved at the moment, but its tickets are valid.
+        return await db.Events
+            .Where(e => e.ManagerId == managerId
+                && e.EndDate > now
+                && (e.Status == EventStatus.Approved
+                    || (e.Status != EventStatus.Cancelled && e.TicketTypes.Any(t => t.SoldCount > 0))))
+            .OrderBy(e => e.StartDate).ThenBy(e => e.Id)
+            .Take(EventCount)
+            .Select(e => new CheckInEventViewModel(
+                e.Id,
+                e.Title,
+                e.StartDate.AddHours(BakuTime.UtcOffsetHours),
+                e.TicketTypes.Sum(t => t.SoldCount),
+                db.Tickets.Count(t => t.TicketType.EventId == e.Id && t.Order.Status == OrderStatus.Paid && t.IsCheckedIn)))
+            .ToListAsync();
+    }
+
     public async Task<CheckInResultViewModel> CheckInAsync(string managerId, string code)
     {
         code = code.Trim();
@@ -30,6 +53,7 @@ public class CheckInService(AppDbContext db, TimeProvider timeProvider) : ICheck
             .Select(t => new
             {
                 t.CheckedInAt,
+                t.TicketType.EventId,
                 t.TicketType.Event.ManagerId,
                 EventTitle = t.TicketType.Event.Title,
                 EventStartDate = t.TicketType.Event.StartDate,
@@ -48,6 +72,11 @@ public class CheckInService(AppDbContext db, TimeProvider timeProvider) : ICheck
         if (ticket.ManagerId != managerId)
         {
             return new CheckInResultViewModel { Status = CheckInStatus.OtherManagersEvent };
+        }
+
+        if (checkedIn)
+        {
+            realtime.TicketCheckedIn(ticket.EventId);
         }
 
         return new CheckInResultViewModel

@@ -1,4 +1,5 @@
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventTicket.Web.Areas.Manager.Controllers;
@@ -6,7 +7,7 @@ namespace EventTicket.Web.Areas.Manager.Controllers;
 public class CheckInController(ICheckInService checkInService) : ManagerControllerBase
 {
     [HttpGet]
-    public IActionResult Index() => View();
+    public Task<IActionResult> Index() => ShowPage(result: null);
 
     [HttpPost]
     public async Task<IActionResult> Index(string? code)
@@ -16,6 +17,9 @@ public class CheckInController(ICheckInService checkInService) : ManagerControll
         // The page's script only needs the result; without JavaScript the whole page is returned.
         return Request.Headers.XRequestedWith == "XMLHttpRequest"
             ? PartialView("_CheckInResult", result)
-            : View(result);
+            : await ShowPage(result);
     }
+
+    private async Task<IActionResult> ShowPage(CheckInResultViewModel? result) =>
+        View(new CheckInPageViewModel { Result = result, Events = await checkInService.GetEventsAsync(ManagerId) });
 }

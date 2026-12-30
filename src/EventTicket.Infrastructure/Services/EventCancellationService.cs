@@ -13,6 +13,7 @@ namespace EventTicket.Infrastructure.Services;
 public class EventCancellationService(
     AppDbContext db,
     EmailNotifications emails,
+    IRealtimeNotifier realtime,
     TimeProvider timeProvider,
     IStringLocalizer<Texts> texts)
     : IEventCancellationService
@@ -53,6 +54,7 @@ public class EventCancellationService(
         var refunded = await db.RefundPaidOrdersAsync(orders);
 
         await transaction.CommitAsync();
+        realtime.EventCancelled(eventId, byAdmin: managerId is null);
         await emails.EventCancelledAsync(eventId, paidOrders
             .GroupBy(o => o.UserId)
             .Select(g => new CancelledEventBuyer(

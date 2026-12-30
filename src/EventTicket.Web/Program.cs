@@ -4,6 +4,7 @@ using EventTicket.Infrastructure;
 using EventTicket.Web;
 using EventTicket.Web.Filters;
 using EventTicket.Web.Localization;
+using EventTicket.Web.Realtime;
 using Microsoft.AspNetCore.Mvc;
 using Serilog;
 
@@ -22,6 +23,7 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddAppUrls(builder.Configuration);
 builder.Services.AddSingleton<IAppLinks, AppLinks>();
+builder.Services.AddRealtime();
 builder.Services.AddProblemDetails();
 builder.Services.AddApiDocumentation();
 
@@ -52,7 +54,7 @@ app.UseWhen(
         api.UseStatusCodePages();
     });
 app.UseWhen(
-    context => !context.Request.Path.StartsWithSegments("/api"),
+    context => !context.Request.Path.StartsWithSegments("/api") && !context.Request.Path.StartsWithSegments("/hubs"),
     web => web.UseStatusCodePagesWithReExecute("/Home/HttpStatus", "?code={0}"));
 
 app.UseHttpsRedirection();
@@ -73,6 +75,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapStaticAssets();
+app.MapRealtime();
 
 app.MapControllerRoute(
     name: "areas",

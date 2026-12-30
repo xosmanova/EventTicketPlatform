@@ -9,7 +9,12 @@ using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class AdminOrderService(AppDbContext db, EmailNotifications emails, IStringLocalizer<Texts> texts) : IAdminOrderService
+public class AdminOrderService(
+    AppDbContext db,
+    EmailNotifications emails,
+    IRealtimeNotifier realtime,
+    IStringLocalizer<Texts> texts)
+    : IAdminOrderService
 {
     private const int PageSize = 20;
 
@@ -87,6 +92,11 @@ public class AdminOrderService(AppDbContext db, EmailNotifications emails, IStri
         }
 
         await transaction.CommitAsync();
+        foreach (var eventId in eventIds)
+        {
+            realtime.TicketsChanged(eventId);
+        }
+
         await emails.OrderRefundedAsync(orderId);
         return OperationResult.Success();
     }

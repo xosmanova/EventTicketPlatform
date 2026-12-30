@@ -8,6 +8,7 @@ Event and ticket platform: users browse events and buy tickets with QR codes, ma
 - Entity Framework Core + SQL Server
 - ASP.NET Core Identity
 - OpenAPI + Scalar
+- SignalR
 - Bootstrap 5
 - xUnit
 
@@ -80,6 +81,15 @@ The connection must be encrypted unless `Email__UseSsl=false` is set. Leave out 
 Emails wait in memory and are sent in the background. A failed email is tried again after 10 seconds, 1 minute and 5 minutes; after that it is logged as an error and given up. When the app stops, it first sends the emails that are waiting (for up to 30 seconds), but emails that are waiting for another try are lost.
 
 Ticket PDFs are made with QuestPDF under its Community license, which is free for individuals and companies with a yearly revenue under 1 million USD. Others need a [paid license](https://www.questpdf.com/pricing).
+
+## Live updates
+
+Open pages are updated through SignalR:
+
+- `/hubs/events`: the remaining tickets on event pages, and the sold and checked-in tickets on the sales and check-in pages of the event's manager.
+- `/hubs/notifications`: messages for admins (new and changed events) and managers (their event was approved, rejected or cancelled by an admin).
+
+Pages reconnect on their own and then read the current numbers again. Messages are not stored, so someone without an open page does not get them later. A reverse proxy has to allow WebSockets. The app has to run as a single instance; several instances would need a SignalR backplane such as Redis.
 
 ## API
 

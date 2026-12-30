@@ -1,3 +1,6 @@
+@{
+    var getsNotifications = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Manager);
+}
 <!DOCTYPE html>
 <html lang="@CurrentLanguage.Code">
 <head>
@@ -53,6 +56,12 @@
         @RenderBody()
     </main>
 
+    @if (getsNotifications)
+    {
+        <div id="notifications" class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite"
+             data-hub="@NotificationHub.Url" data-close="@L["Close"]"></div>
+    }
+
     <footer class="bg-body border-top py-4 mt-4">
         <div class="container d-flex flex-wrap justify-content-between gap-2 text-secondary small">
             <span>&copy; @DateTime.UtcNow.Year EventTicket. @L["Events across Azerbaijan."]</span>
@@ -64,6 +73,15 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/favorites.js" asp-append-version="true"></script>
+    @if (getsNotifications || ViewData["UsesRealtime"] is true)
+    {
+        <script src="~/lib/signalr/signalr.min.js"></script>
+        <script src="~/js/realtime.js" asp-append-version="true"></script>
+    }
+    @if (getsNotifications)
+    {
+        <script src="~/js/notifications.js" asp-append-version="true"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

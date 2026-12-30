@@ -1,12 +1,13 @@
-@model CheckInResultViewModel?
+@model CheckInPageViewModel
 @{
     ViewData["Title"] = L["Check-in"];
+    ViewData["UsesRealtime"] = true;
 }
 
 <h1 class="h2 mb-3">@L["Check-in"]</h1>
 
 <div id="check-in-result" aria-live="assertive">
-    <partial name="_CheckInResult" />
+    <partial name="_CheckInResult" for="Result" />
 </div>
 
 <div class="card card-body">
@@ -24,7 +25,28 @@
     </div>
 </div>
 
+@if (Model.Events.Count > 0)
+{
+    <div class="card mt-4">
+        <div class="card-header bg-body"><h2 class="h5 mb-0">@L["Current events"]</h2></div>
+        <ul class="list-group list-group-flush">
+            @foreach (var ev in Model.Events)
+            {
+                <li class="list-group-item d-flex flex-wrap justify-content-between gap-2" data-live-sales="@ev.EventId"
+                    data-hub="@EventHub.Url" data-checked-in="@L["{0} of {1} checked in"]">
+                    <span>
+                        <a asp-controller="Events" asp-action="Sales" asp-route-id="@ev.EventId">@ev.Title</a>
+                        <span class="d-block text-secondary small">@ev.StartDate.ToString("d MMM yyyy, HH:mm")</span>
+                    </span>
+                    <span class="fw-semibold" data-live="checked-in">@L["{0} of {1} checked in", ev.CheckedIn, ev.Sold]</span>
+                </li>
+            }
+        </ul>
+    </div>
+}
+
 @section Scripts {
     <script src="~/lib/html5-qrcode/html5-qrcode.min.js"></script>
     <script src="~/js/check-in.js" asp-append-version="true"></script>
+    <script src="~/js/sales-live.js" asp-append-version="true"></script>
 }

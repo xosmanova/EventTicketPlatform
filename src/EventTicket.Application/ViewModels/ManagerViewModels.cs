@@ -155,6 +155,17 @@ public enum CheckInStatus
     AlreadyUsed
 }
 
+public class CheckInPageViewModel
+{
+    /// <summary>Null until a ticket was checked.</summary>
+    public CheckInResultViewModel? Result { get; init; }
+
+    public required IReadOnlyList<CheckInEventViewModel> Events { get; init; }
+}
+
+/// <summary>Only tickets of paid orders count.</summary>
+public record CheckInEventViewModel(int EventId, string Title, DateTime StartDate, int Sold, int CheckedIn);
+
 public class CheckInResultViewModel
 {
     public CheckInStatus Status { get; init; }
