@@ -2,6 +2,8 @@
 @{
     ViewData["Title"] = L["Sales: {0}", Model.EventTitle];
 
+    ViewData["UsesRealtime"] = true;
+
     string? ExportUrl(ExportFormat format) => Url.Action("ExportAttendees", new { id = Model.EventId, format });
 }
 
@@ -13,6 +15,7 @@
     <a class="btn btn-outline-secondary" asp-action="Index">@L["Back to my events"]</a>
 </div>
 
+<div data-live-sales="@Model.EventId" data-hub="@EventHub.Url" data-checked-in="@L["{0} of {1} checked in"]">
 <div class="card mb-4">
     <div class="card-header bg-body"><h2 class="h5 mb-0">@L["Sales by ticket type"]</h2></div>
     @if (Model.TicketTypes.Count == 0)
@@ -37,16 +40,16 @@
                         <tr>
                             <td>@type.Name</td>
                             <td class="text-end">@type.Price.ToAzn()</td>
-                            <td class="text-end">@type.SoldCount / @type.Quantity</td>
-                            <td class="text-end">@type.Revenue.ToAzn()</td>
+                            <td class="text-end" data-live="sold-@type.Id">@type.SoldCount / @type.Quantity</td>
+                            <td class="text-end" data-live="revenue-@type.Id">@type.Revenue.ToAzn()</td>
                         </tr>
                     }
                 </tbody>
                 <tfoot>
                     <tr class="fw-semibold">
                         <td colspan="2">@L["Total"]</td>
-                        <td class="text-end">@Model.TicketsSold</td>
-                        <td class="text-end">@Model.Revenue.ToAzn()</td>
+                        <td class="text-end" data-live="sold">@Model.TicketsSold</td>
+                        <td class="text-end" data-live="revenue">@Model.Revenue.ToAzn()</td>
                     </tr>
                 </tfoot>
             </table>
@@ -58,7 +61,8 @@
     <div class="card-header bg-body d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div>
             <h2 class="h5 mb-0">@L["Attendees"]</h2>
-            <span class="text-secondary small">@L["{0} of {1} checked in", Model.CheckedInCount, Model.TicketsSold]</span>
+            <span class="text-secondary small" data-live="checked-in">@L["{0} of {1} checked in", Model.CheckedInCount, Model.TicketsSold]</span>
+            <div class="small" role="status" data-live-note hidden>@L["The numbers have changed. Reload the page to update the list."]</div>
         </div>
         @if (Model.Attendees.Count > 0)
         {
@@ -99,4 +103,10 @@
     }
 </div>
 
+</div>
+
 <partial name="_Pagination" model="(Model.PageNumber, Model.TotalPages)" />
+
+@section Scripts {
+    <script src="~/js/sales-live.js" asp-append-version="true"></script>
+}
