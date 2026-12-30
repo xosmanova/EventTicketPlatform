@@ -1,5 +1,2 @@
 @model double
-@{
-    var text = Model.ToString("0.#");
-}
-<span class="stars" style="--rating: @text" role="img" aria-label="@text out of 5 stars"></span>
+<span class="stars" style="--rating: @Model.ToString("0.#", CultureInfo.InvariantCulture)" role="img" aria-label="@L["{0} out of 5 stars", Model.ToString("0.#")]"></span>

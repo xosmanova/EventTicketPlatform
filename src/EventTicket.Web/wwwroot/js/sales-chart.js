@@ -1,7 +1,7 @@
 (function () {
     const canvas = document.getElementById('sales-chart');
     const sales = JSON.parse(canvas.dataset.sales);
-    const formatAzn = value => value.toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' AZN';
+    const formatAzn = value => value.toLocaleString(document.documentElement.lang, { minimumFractionDigits: 2 }) + ' AZN';
 
     // The colors come from site.css and Bootstrap, so they follow the theme.
     function applyColors({ data, options }) {
@@ -24,7 +24,7 @@
         data: {
             labels: sales.labels,
             datasets: [{
-                label: 'Revenue',
+                label: canvas.dataset.label,
                 data: sales.revenue,
                 borderRadius: 4,
                 maxBarThickness: 24
@@ -32,6 +32,7 @@
         },
         options: {
             maintainAspectRatio: false,
+            locale: document.documentElement.lang,
             // The tooltip opens anywhere in a day's column, so days with small bars are easy to reach.
             interaction: { mode: 'index', intersect: false },
             plugins: {
@@ -40,10 +41,7 @@
                     displayColors: false,
                     callbacks: {
                         label: item => formatAzn(item.parsed.y),
-                        afterLabel: item => {
-                            const count = sales.tickets[item.dataIndex];
-                            return count + (count === 1 ? ' ticket' : ' tickets');
-                        }
+                        afterLabel: item => sales.tickets[item.dataIndex]
                     }
                 }
             },

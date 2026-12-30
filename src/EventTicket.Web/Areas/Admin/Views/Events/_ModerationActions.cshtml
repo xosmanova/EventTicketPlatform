@@ -2,14 +2,14 @@
 
 <div class="d-flex gap-2">
     <form asp-action="Approve" asp-route-id="@Model" method="post" data-submit-once>
-        <button type="submit" class="btn btn-success">Approve</button>
+        <button type="submit" class="btn btn-success">@L["Approve"]</button>
     </form>
-    <button type="button" class="btn btn-outline-danger" data-bs-toggle="collapse" data-bs-target="#reject-@Model" aria-expanded="false" aria-controls="reject-@Model">Reject…</button>
+    <button type="button" class="btn btn-outline-danger" data-bs-toggle="collapse" data-bs-target="#reject-@Model" aria-expanded="false" aria-controls="reject-@Model">@L["Reject…"]</button>
 </div>
 <div class="collapse" id="reject-@Model">
     <form asp-action="Reject" asp-route-id="@Model" method="post" class="mt-3" data-submit-once>
-        <label for="reason-@Model" class="form-label">Reason (the manager will see this)</label>
+        <label for="reason-@Model" class="form-label">@L["Reason (the manager will see this)"]</label>
         <textarea id="reason-@Model" name="reason" class="form-control mb-2" rows="3" maxlength="1000" required></textarea>
-        <button type="submit" class="btn btn-danger">Reject event</button>
+        <button type="submit" class="btn btn-danger">@L["Reject event"]</button>
     </form>
 </div>

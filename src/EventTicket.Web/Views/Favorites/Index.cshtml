@@ -1,16 +1,16 @@
 @model FavoritesViewModel
 @{
-    ViewData["Title"] = "My Favorites";
+    ViewData["Title"] = L["My Favorites"];
 }
 
-<h1 class="h2 mb-3">My Favorites</h1>
+<h1 class="h2 mb-3">@L["My Favorites"]</h1>
 
 @if (Model.Upcoming.Count == 0)
 {
     <div class="text-center py-5">
-        <h2 class="h5">@(Model.Past.Count == 0 ? "You have no favorites yet" : "You have no upcoming favorites")</h2>
-        <p class="text-secondary">Tap the heart on an event to save it here.</p>
-        <a class="btn btn-primary" asp-controller="Events" asp-action="Index">Browse events</a>
+        <h2 class="h5">@(Model.Past.Count == 0 ? L["You have no favorites yet"] : L["You have no upcoming favorites"])</h2>
+        <p class="text-secondary">@L["Tap the heart on an event to save it here."]</p>
+        <a class="btn btn-primary" asp-controller="Events" asp-action="Index">@L["Browse events"]</a>
     </div>
 }
 else
@@ -25,7 +25,7 @@ else
 
 @if (Model.Past.Count > 0)
 {
-    <h2 class="h4 mt-5 mb-3">Past events</h2>
+    <h2 class="h4 mt-5 mb-3">@L["Past events"]</h2>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         @foreach (var item in Model.Past)
         {

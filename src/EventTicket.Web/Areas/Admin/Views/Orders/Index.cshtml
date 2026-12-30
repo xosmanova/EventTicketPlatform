@@ -1,6 +1,6 @@
 @model PagedResult<AdminOrderViewModel>
 @{
-    ViewData["Title"] = "Orders";
+    ViewData["Title"] = L["Orders"];
     var filter = (OrderFilterViewModel)ViewData["Filter"]!;
 
     string? ExportUrl(ExportFormat format) => Url.Action("Export", new
@@ -13,47 +13,47 @@
     });
 }
 
-<h1 class="h2 mb-3">Orders</h1>
+<h1 class="h2 mb-3">@L["Orders"]</h1>
 
 <form method="get" asp-action="Index" class="card card-body mb-4">
     <div class="row g-3 align-items-end">
         <div class="col-md-12 col-xl-4">
-            <label class="form-label" for="search">Customer or order number</label>
+            <label class="form-label" for="search">@L["Customer or order number"]</label>
             <input type="search" class="form-control" id="search" name="search" value="@filter.Search" />
         </div>
         <div class="col-md-4 col-xl-2">
-            <label class="form-label" for="status">Status</label>
+            <label class="form-label" for="status">@L["Status"]</label>
             <select class="form-select" id="status" name="status">
-                <option value="">All</option>
+                <option value="">@L["All"]</option>
                 @foreach (var option in Enum.GetValues<OrderStatus>())
                 {
-                    <option value="@option" selected="@(option == filter.Status)">@option</option>
+                    <option value="@option" selected="@(option == filter.Status)">@L.Name(option)</option>
                 }
             </select>
         </div>
         <div class="col-md-4 col-xl-2">
-            <label class="form-label" for="from">From</label>
+            <label class="form-label" for="from">@L["From"]</label>
             <input type="date" class="form-control" id="from" name="from" value="@filter.From?.ToString("yyyy-MM-dd")" />
         </div>
         <div class="col-md-4 col-xl-2">
-            <label class="form-label" for="to">To</label>
+            <label class="form-label" for="to">@L["To"]</label>
             <input type="date" class="form-control" id="to" name="to" value="@filter.To?.ToString("yyyy-MM-dd")" />
         </div>
         <div class="col-xl-2 d-flex gap-2">
-            <button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
-            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Orders")">Clear</a>
+            <button type="submit" class="btn btn-primary flex-grow-1">@L["Filter"]</button>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Orders")">@L["Clear"]</a>
         </div>
     </div>
 </form>
 
 @if (Model.TotalCount == 0)
 {
-    <p class="text-secondary">No orders found.</p>
+    <p class="text-secondary">@L["No orders found."]</p>
 }
 else
 {
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <span class="text-secondary">@Model.TotalCount.ToString("N0") @(Model.TotalCount == 1 ? "order" : "orders")</span>
+        <span class="text-secondary">@L[Model.TotalCount == 1 ? "{0:N0} order" : "{0:N0} orders", Model.TotalCount]</span>
         <partial name="_ExportButtons" model="(ExportUrl(ExportFormat.Xlsx), ExportUrl(ExportFormat.Csv))" />
     </div>
     <div class="card">
@@ -61,13 +61,13 @@ else
             <table class="table align-middle mb-0">
                 <thead>
                     <tr>
-                        <th scope="col">Order</th>
-                        <th scope="col">Customer</th>
-                        <th scope="col">Event</th>
-                        <th scope="col" class="text-end">Tickets</th>
-                        <th scope="col" class="text-end">Total</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Date</th>
+                        <th scope="col">@L["Order"]</th>
+                        <th scope="col">@L["Customer"]</th>
+                        <th scope="col">@L["Event"]</th>
+                        <th scope="col" class="text-end">@L["Tickets"]</th>
+                        <th scope="col" class="text-end">@L["Total"]</th>
+                        <th scope="col">@L["Status"]</th>
+                        <th scope="col">@L["Date"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -81,7 +81,7 @@ else
                             </td>
                             <td>@item.EventTitle</td>
                             <td class="text-end">@item.TicketCount</td>
-                            <td class="text-end text-nowrap">@item.TotalPrice.ToString("N2") AZN</td>
+                            <td class="text-end text-nowrap">@item.TotalPrice.ToAzn()</td>
                             <td><partial name="_OrderStatusBadge" model="item.Status" /></td>
                             <td class="text-nowrap">@item.CreatedAt.ToString("d MMM yyyy, HH:mm")</td>
                         </tr>

@@ -1,0 +1,12 @@
+@{
+    (string Code, string Name)[] languages = [(Languages.Azerbaijani, "Azərbaycanca"), (Languages.English, "English"), (Languages.Russian, "Русский")];
+}
+<form asp-area="" asp-controller="Language" asp-action="Set" method="post" class="language-switcher" role="group" aria-label="@L["Language"]">
+    <input type="hidden" name="returnUrl" value="@Context.GetPageUrl()" />
+    @foreach (var (code, name) in languages)
+    {
+        var isCurrent = code == CurrentLanguage.Code;
+        <button type="submit" name="language" value="@code" lang="@code" title="@name" aria-label="@name"
+                aria-current="@(isCurrent ? "true" : null)">@code.ToUpperInvariant()</button>
+    }
+</form>

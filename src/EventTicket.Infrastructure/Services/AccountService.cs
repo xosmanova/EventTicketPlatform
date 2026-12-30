@@ -23,7 +23,13 @@ public class AccountService(
     public async Task<OperationResult> RegisterAsync(RegisterViewModel model)
     {
         var email = model.Email.Trim();
-        var user = new AppUser { UserName = email, Email = email, FullName = model.FullName.Trim() };
+        var user = new AppUser
+        {
+            UserName = email,
+            Email = email,
+            FullName = model.FullName.Trim(),
+            PreferredLanguage = CurrentLanguage.Code
+        };
 
         // One transaction, so an account can never exist without its role.
         await using (var transaction = await db.Database.BeginTransactionAsync())
@@ -49,19 +55,17 @@ public class AccountService(
         return OperationResult.Success();
     }
 
-    public async Task<OperationResult> LoginAsync(LoginViewModel model)
+    public async Task<OperationResult<string>> LoginAsync(LoginViewModel model)
     {
         // The user name is always the email address.
         var result = await signInManager.PasswordSignInAsync(
             model.Email.Trim(), model.Password, model.RememberMe, lockoutOnFailure: true);
 
-        if (result.Succeeded)
-        {
-            return OperationResult.Success();
-        }
-
         var user = await userManager.FindByNameAsync(model.Email.Trim());
-        return OperationResult.Failure(LoginErrors.GetMessage(result, user));
+
+        return result.Succeeded
+            ? OperationResult<string>.Success(user!.PreferredLanguage)
+            : OperationResult<string>.Failure(LoginErrors.GetMessage(result, user));
     }
 
     public Task LogoutAsync() => signInManager.SignOutAsync();

@@ -36,23 +36,23 @@
         {
             <p class="mb-2">
                 <partial name="_Stars" model="rating" />
-                <a href="#reviews">@rating.ToString("0.0") (@Model.Reviews.Count @(Model.Reviews.Count == 1 ? "review" : "reviews"))</a>
+                <a href="#reviews">@rating.ToString("0.0") (@L[Model.Reviews.Count == 1 ? "{0} review" : "{0} reviews", Model.Reviews.Count])</a>
             </p>
         }
         <p class="event-description">@Model.Description</p>
 
         <dl class="row">
-            <dt class="col-sm-3">When</dt>
+            <dt class="col-sm-3">@L["When"]</dt>
             <dd class="col-sm-9">
                 @Model.StartDate.ToString("dddd, d MMMM yyyy, HH:mm") –
                 @Model.EndDate.ToString(sameDay ? "HH:mm" : "d MMMM yyyy, HH:mm")
             </dd>
-            <dt class="col-sm-3">Venue</dt>
+            <dt class="col-sm-3">@L["Venue"]</dt>
             <dd class="col-sm-9">
                 @Model.VenueName<br />
                 <span class="text-secondary">@Model.VenueAddress, @Model.VenueCity</span><br />
                 <a href="@GoogleMaps.DirectionsUrl(Model.VenueLatitude, Model.VenueLongitude, location)" target="_blank" rel="noopener"
-                   aria-label="Get directions to @Model.VenueName in Google Maps (opens in a new tab)">Get directions</a>
+                   aria-label="@L["Get directions to {0} in Google Maps (opens in a new tab)", Model.VenueName]">@L["Get directions"]</a>
             </dd>
         </dl>
 
@@ -62,8 +62,8 @@
 
         @if (hasMap)
         {
-            <div id="venue-map" class="venue-map rounded-3 border mt-4" role="region" aria-label="Map of @Model.VenueName"
-                 data-latitude="@Model.VenueLatitude" data-longitude="@Model.VenueLongitude" data-name="@Model.VenueName"></div>
+            <div id="venue-map" class="venue-map rounded-3 border mt-4" role="region" aria-label="@L["Map of {0}", Model.VenueName]"
+                 data-latitude="@Model.VenueLatitude?.ToString(CultureInfo.InvariantCulture)" data-longitude="@Model.VenueLongitude?.ToString(CultureInfo.InvariantCulture)" data-name="@Model.VenueName"></div>
         }
 
         @if (Model.Reviews is { HasEnded: true })
@@ -75,7 +75,7 @@
     <div class="col-lg-5">
         <form asp-action="Details" asp-route-id="@Model.Id" method="post" class="card" data-submit-once>
             <div class="card-body">
-                <h2 class="h4 card-title">Tickets</h2>
+                <h2 class="h4 card-title">@L["Tickets"]</h2>
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
                 <div class="list-group mb-3">
@@ -89,34 +89,34 @@
                             }
                             <span class="flex-grow-1">
                                 <span class="d-block fw-semibold">@type.Name</span>
-                                <small class="text-secondary">@(type.Remaining > 0 ? $"{type.Remaining} left" : "Sold out")</small>
+                                <small class="text-secondary">@(type.Remaining > 0 ? L["{0} left", type.Remaining] : L["Sold out"])</small>
                             </span>
-                            <span class="fw-semibold text-nowrap">@type.Price.ToString("N2") AZN</span>
+                            <span class="fw-semibold text-nowrap">@type.Price.ToAzn()</span>
                         </label>
                     }
                 </div>
 
                 @if (!Model.IsOnSale)
                 {
-                    <p class="mb-0 text-secondary">Ticket sales for this event have closed.</p>
+                    <p class="mb-0 text-secondary">@L["Ticket sales for this event have closed."]</p>
                 }
                 else if (Model.TicketTypes.Count == 0)
                 {
-                    <p class="mb-0 text-secondary">Tickets are not available yet.</p>
+                    <p class="mb-0 text-secondary">@L["Tickets are not available yet."]</p>
                 }
                 else if (Model.IsSoldOut)
                 {
-                    <p class="mb-0 text-danger">This event is sold out.</p>
+                    <p class="mb-0 text-danger">@L["This event is sold out."]</p>
                 }
                 else if (!isLoggedIn)
                 {
-                    <a class="btn btn-primary w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">Log in to buy tickets</a>
+                    <a class="btn btn-primary w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">@L["Log in to buy tickets"]</a>
                 }
                 else if (Model.MustConfirmEmail)
                 {
-                    <p>Confirm your email address to buy tickets. We sent you an email with a link.</p>
+                    <p>@L["Confirm your email address to buy tickets. We sent you an email with a link."]</p>
                     <button type="submit" class="btn btn-outline-primary w-100" asp-controller="Account" asp-action="ResendConfirmation"
-                            asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">Resend confirmation email</button>
+                            asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">@L["Resend confirmation email"]</button>
                 }
                 else
                 {
@@ -126,28 +126,28 @@
                         <input asp-for="Purchase.Quantity" class="form-control" min="1" max="@BuyTicketsViewModel.MaxTicketsPerOrder" />
                         <span asp-validation-for="Purchase.Quantity" class="text-danger small"></span>
                     </div>
-                    <div class="mb-3" id="discount" data-url="@Url.Action("Price", new { id = Model.Id })"
+                    <div class="mb-3" id="discount" data-error="@L["The code could not be checked. Try again."]" data-url="@Url.Action("Price", new { id = Model.Id })"
                          data-login-url="@Url.Action("Login", "Account", new { returnUrl = Url.Action("Details", new { id = Model.Id }) })">
                         <label asp-for="Purchase.DiscountCode" class="form-label"></label>
                         <div class="input-group">
-                            <input asp-for="Purchase.DiscountCode" class="form-control text-uppercase" placeholder="Optional" autocomplete="off" aria-describedby="discount-message" />
-                            <button type="button" class="btn btn-outline-secondary">Apply</button>
+                            <input asp-for="Purchase.DiscountCode" class="form-control text-uppercase" placeholder="@L["Optional"]" autocomplete="off" aria-describedby="discount-message" />
+                            <button type="button" class="btn btn-outline-secondary">@L["Apply"]</button>
                         </div>
                         <span asp-validation-for="Purchase.DiscountCode" class="text-danger small"></span>
                         <div id="discount-message" class="text-danger small" role="alert"></div>
                         <div role="status">
                             <dl id="discount-summary" class="row mt-3 mb-0" hidden>
-                                <dt class="col-6 fw-normal">Price</dt>
+                                <dt class="col-6 fw-normal">@L["Price"]</dt>
                                 <dd class="col-6 text-end mb-1" data-price="subtotal"></dd>
-                                <dt class="col-6 fw-normal">Discount</dt>
+                                <dt class="col-6 fw-normal">@L["Discount"]</dt>
                                 <dd class="col-6 text-end mb-1" data-price="discount"></dd>
-                                <dt class="col-6">Total</dt>
+                                <dt class="col-6">@L["Total"]</dt>
                                 <dd class="col-6 text-end fw-semibold mb-0" data-price="total"></dd>
                             </dl>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Buy tickets</button>
-                    <p class="text-secondary small mt-2 mb-0">Demo checkout: no payment is taken.</p>
+                    <button type="submit" class="btn btn-primary w-100">@L["Buy tickets"]</button>
+                    <p class="text-secondary small mt-2 mb-0">@L["Demo checkout: no payment is taken."]</p>
                 }
             </div>
         </form>

@@ -2,6 +2,7 @@ using System.Security.Claims;
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
 using EventTicket.Application.ViewModels;
+using EventTicket.Web.Localization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,9 +33,14 @@ public class AccountController(IAccountService accountService) : Controller
     [HttpPost]
     public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
     {
-        if (ModelState.IsValid && Succeeded(await accountService.LoginAsync(model)))
+        if (ModelState.IsValid)
         {
-            return RedirectToLocal(returnUrl);
+            var result = await accountService.LoginAsync(model);
+            if (Succeeded(result))
+            {
+                HttpContext.SetLanguage(result.Value!);
+                return RedirectToLocal(returnUrl);
+            }
         }
 
         ViewData["ReturnUrl"] = returnUrl;

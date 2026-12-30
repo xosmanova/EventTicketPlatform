@@ -29,7 +29,10 @@
             result.innerHTML = await response.text();
             codeInput.value = '';
         } catch {
-            result.innerHTML = '<div class="alert alert-danger">The ticket could not be checked. Reload the page and try again.</div>';
+            const message = document.createElement('div');
+            message.className = 'alert alert-danger';
+            message.textContent = form.dataset.error;
+            result.replaceChildren(message);
         } finally {
             isBusy = false;
         }
@@ -68,9 +71,9 @@
                 await scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: 250 }, onScan);
             }
         } catch {
-            cameraError.textContent = 'The camera could not be started. Allow camera access, or enter the code by hand. The camera only works over HTTPS or on localhost.';
+            cameraError.textContent = cameraError.dataset.error;
         }
-        cameraButton.textContent = scanner.isScanning ? 'Stop camera' : 'Scan with camera';
+        cameraButton.textContent = scanner.isScanning ? cameraButton.dataset.stop : cameraButton.dataset.start;
         cameraButton.disabled = false;
     });
 })();

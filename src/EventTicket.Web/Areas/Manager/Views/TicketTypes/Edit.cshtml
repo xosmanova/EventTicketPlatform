@@ -1,9 +1,9 @@
 @model TicketTypeEditViewModel
 @{
-    ViewData["Title"] = "Edit ticket type";
+    ViewData["Title"] = L["Edit ticket type"];
 }
 
-<h1 class="h2 mb-1">Edit ticket type</h1>
+<h1 class="h2 mb-1">@L["Edit ticket type"]</h1>
 <p class="text-secondary">@Model.EventTitle</p>
 
 <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card card-body" data-submit-once>
@@ -19,20 +19,20 @@
             <input asp-for="Form.Price" type="number" step="0.01" min="0" class="form-control" readonly="@(Model.SoldCount > 0)" />
             @if (Model.SoldCount > 0)
             {
-                <div class="form-text">The price is fixed because tickets have been sold. Add a new ticket type to sell at another price.</div>
+                <div class="form-text">@L["The price is fixed because tickets have been sold. Add a new ticket type to sell at another price."]</div>
             }
             <span asp-validation-for="Form.Price" class="text-danger small"></span>
         </div>
         <div class="col-md-6">
             <label asp-for="Form.Quantity" class="form-label"></label>
             <input asp-for="Form.Quantity" type="number" min="@Math.Max(1, Model.SoldCount)" class="form-control" />
-            <div class="form-text">@Model.SoldCount already sold.</div>
+            <div class="form-text">@L["{0} already sold.", Model.SoldCount]</div>
             <span asp-validation-for="Form.Quantity" class="text-danger small"></span>
         </div>
     </div>
     <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary" disabled="@(!Model.CanEdit)">Save</button>
-        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-eventId="@Model.EventId">Back</a>
+        <button type="submit" class="btn btn-primary" disabled="@(!Model.CanEdit)">@L["Save"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-eventId="@Model.EventId">@L["Back"]</a>
     </div>
 </form>
 

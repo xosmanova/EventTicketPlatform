@@ -1,21 +1,21 @@
 @model EventListViewModel
 @{
-    ViewData["Title"] = "Events";
+    ViewData["Title"] = L["Events"];
     var filter = Model.Filter;
 }
 
-<h1 class="h2 mb-3">Events</h1>
+<h1 class="h2 mb-3">@L["Events"]</h1>
 
 <form method="get" asp-action="Index" class="card card-body mb-4">
     <div class="row g-3 align-items-end">
         <div class="col-md-6 col-lg-3">
-            <label class="form-label" for="search">Title</label>
+            <label class="form-label" for="search">@L["Title"]</label>
             <input type="search" class="form-control" id="search" name="search" value="@filter.Search" />
         </div>
         <div class="col-md-6 col-lg-2">
-            <label class="form-label" for="categoryId">Category</label>
+            <label class="form-label" for="categoryId">@L["Category"]</label>
             <select class="form-select" id="categoryId" name="categoryId">
-                <option value="">All</option>
+                <option value="">@L["All"]</option>
                 @foreach (var category in Model.Categories)
                 {
                     <option value="@category.Id" selected="@(category.Id == filter.CategoryId)">@category.Name</option>
@@ -23,9 +23,9 @@
             </select>
         </div>
         <div class="col-md-6 col-lg-2">
-            <label class="form-label" for="city">City</label>
+            <label class="form-label" for="city">@L["City"]</label>
             <select class="form-select" id="city" name="city">
-                <option value="">All</option>
+                <option value="">@L["All"]</option>
                 @foreach (var city in Model.Cities)
                 {
                     <option value="@city" selected="@(city == filter.City)">@city</option>
@@ -33,12 +33,12 @@
             </select>
         </div>
         <div class="col-md-6 col-lg-2">
-            <label class="form-label" for="date">Date</label>
+            <label class="form-label" for="date">@L["Date"]</label>
             <input type="date" class="form-control" id="date" name="date" value="@filter.Date?.ToString("yyyy-MM-dd")" />
         </div>
         <div class="col-lg-3 d-flex gap-2">
-            <button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
-            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Events")">Clear</a>
+            <button type="submit" class="btn btn-primary flex-grow-1">@L["Filter"]</button>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Events")">@L["Clear"]</a>
         </div>
     </div>
 </form>
@@ -46,13 +46,13 @@
 @if (Model.TotalCount == 0)
 {
     <div class="text-center py-5">
-        <h2 class="h5">No events found</h2>
-        <p class="text-secondary">Try a different search or clear the filters.</p>
+        <h2 class="h5">@L["No events found"]</h2>
+        <p class="text-secondary">@L["Try a different search or clear the filters."]</p>
     </div>
 }
 else
 {
-    <p class="text-secondary">@Model.TotalCount upcoming @(Model.TotalCount == 1 ? "event" : "events")</p>
+    <p class="text-secondary">@L[Model.TotalCount == 1 ? "{0} upcoming event" : "{0} upcoming events", Model.TotalCount]</p>
 
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         @foreach (var item in Model.Events)

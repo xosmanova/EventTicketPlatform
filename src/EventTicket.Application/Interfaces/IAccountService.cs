@@ -5,10 +5,11 @@ namespace EventTicket.Application.Interfaces;
 
 public interface IAccountService
 {
-    /// <summary>Creates an account with the User role, signs it in and emails a confirmation link.</summary>
+    /// <summary>Creates an account with the User role and the current language, signs it in and emails a confirmation link.</summary>
     Task<OperationResult> RegisterAsync(RegisterViewModel model);
 
-    Task<OperationResult> LoginAsync(LoginViewModel model);
+    /// <summary>Returns the language that the user has chosen.</summary>
+    Task<OperationResult<string>> LoginAsync(LoginViewModel model);
 
     Task LogoutAsync();
 

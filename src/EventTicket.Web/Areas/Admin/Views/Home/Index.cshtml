@@ -1,38 +1,38 @@
 @model AdminDashboardViewModel
 @{
-    ViewData["Title"] = "Admin dashboard";
+    ViewData["Title"] = L["Admin dashboard"];
     var chartData = System.Text.Json.JsonSerializer.Serialize(new
     {
         labels = Model.DailySales.Select(d => d.Day.ToString("d MMM")),
         revenue = Model.DailySales.Select(d => d.Revenue),
-        tickets = Model.DailySales.Select(d => d.Tickets)
+        tickets = Model.DailySales.Select(d => L[d.Tickets == 1 ? "{0} ticket" : "{0} tickets", d.Tickets].Value)
     });
 }
 
-<h1 class="h2 mb-3">Dashboard</h1>
+<h1 class="h2 mb-3">@L["Dashboard"]</h1>
 
 <div class="row row-cols-1 row-cols-sm-3 g-3 mb-4">
     <div class="col">
         <div class="card card-body h-100">
-            <div class="text-secondary">Total users</div>
+            <div class="text-secondary">@L["Total users"]</div>
             <div class="h3 mb-0">@Model.UserCount.ToString("N0")</div>
         </div>
     </div>
     <div class="col">
         <div class="card card-body h-100">
-            <div class="text-secondary">Tickets sold</div>
+            <div class="text-secondary">@L["Tickets sold"]</div>
             <div class="h3 mb-0">@Model.TicketsSold.ToString("N0")</div>
         </div>
     </div>
     <div class="col">
         <div class="card card-body h-100">
-            <div class="text-secondary">Total revenue</div>
-            <div class="h3 mb-0">@Model.Revenue.ToString("N2") AZN</div>
+            <div class="text-secondary">@L["Total revenue"]</div>
+            <div class="h3 mb-0">@Model.Revenue.ToAzn()</div>
         </div>
     </div>
 </div>
 
-<h2 class="h4 mb-3">Events by status</h2>
+<h2 class="h4 mb-3">@L["Events by status"]</h2>
 <div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
     @foreach (var item in Model.EventsByStatus)
     {
@@ -46,20 +46,20 @@
 </div>
 
 <div class="card card-body">
-    <h2 class="h4 mb-0">Sales in the last 30 days</h2>
-    <p class="text-secondary small">Revenue per day in AZN, from paid orders</p>
+    <h2 class="h4 mb-0">@L["Sales in the last 30 days"]</h2>
+    <p class="text-secondary small">@L["Revenue per day in AZN, from paid orders"]</p>
     <div class="sales-chart">
-        <canvas id="sales-chart" data-sales="@chartData" role="img" aria-label="Bar chart of revenue per day. The same numbers are in the table below."></canvas>
+        <canvas id="sales-chart" data-label="@L["Revenue"]" data-sales="@chartData" role="img" aria-label="@L["Bar chart of revenue per day. The same numbers are in the table below."]"></canvas>
     </div>
     <details class="mt-3">
-        <summary>Show as table</summary>
+        <summary>@L["Show as table"]</summary>
         <div class="table-responsive mt-2">
             <table class="table table-sm mb-0">
                 <thead>
                     <tr>
-                        <th scope="col">Day</th>
-                        <th scope="col" class="text-end">Tickets</th>
-                        <th scope="col" class="text-end">Revenue</th>
+                        <th scope="col">@L["Day"]</th>
+                        <th scope="col" class="text-end">@L["Tickets"]</th>
+                        <th scope="col" class="text-end">@L["Revenue"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -68,7 +68,7 @@
                         <tr>
                             <td>@day.Day.ToString("d MMM yyyy")</td>
                             <td class="text-end">@day.Tickets</td>
-                            <td class="text-end">@day.Revenue.ToString("N2") AZN</td>
+                            <td class="text-end">@day.Revenue.ToAzn()</td>
                         </tr>
                     }
                 </tbody>

@@ -59,6 +59,11 @@ public class ProfileService(
         return ToOperationResult(await userManager.UpdateAsync(user));
     }
 
+    public Task SetLanguageAsync(string userId, string language) =>
+        db.Users
+            .Where(u => u.Id == userId)
+            .ExecuteUpdateAsync(s => s.SetProperty(u => u.PreferredLanguage, language));
+
     public async Task<OperationResult> ChangePasswordAsync(string userId, ChangePasswordViewModel model)
     {
         var user = await userManager.FindByIdAsync(userId);

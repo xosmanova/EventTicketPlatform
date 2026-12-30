@@ -8,29 +8,29 @@
             <label asp-for="Form.Code" class="form-label"></label>
             <input asp-for="Form.Code" class="form-control text-uppercase" autocomplete="off" readonly="@Model.HasOrders" />
             <div class="form-text">
-                @(Model.HasOrders ? "The code is fixed because it has been used." : "Letters, digits, - and _. Buyers can type it in upper or lower case.")
+                @(Model.HasOrders ? L["The code is fixed because it has been used."] : L["Letters, digits, - and _. Buyers can type it in upper or lower case."])
             </div>
             <span asp-validation-for="Form.Code" class="text-danger small"></span>
         </div>
         <div class="col-md-6">
             <label asp-for="Form.TicketTypeId" class="form-label"></label>
             <select asp-for="Form.TicketTypeId" asp-items="@(new SelectList(Model.TicketTypes, "Id", "Name"))" class="form-select">
-                <option value="">All ticket types</option>
+                <option value="">@L["All ticket types"]</option>
             </select>
             <span asp-validation-for="Form.TicketTypeId" class="text-danger small"></span>
         </div>
         <div class="col-md-6">
             <label asp-for="Form.Type" class="form-label"></label>
             <select asp-for="Form.Type" class="form-select">
-                <option value="@DiscountType.Percentage">Percentage (%)</option>
-                <option value="@DiscountType.FixedAmount">Fixed amount (AZN)</option>
+                <option value="@DiscountType.Percentage">@L["Percentage (%)"]</option>
+                <option value="@DiscountType.FixedAmount">@L["Fixed amount (AZN)"]</option>
             </select>
             <span asp-validation-for="Form.Type" class="text-danger small"></span>
         </div>
         <div class="col-md-6">
             <label asp-for="Form.Value" class="form-label"></label>
             <input asp-for="Form.Value" type="number" step="0.01" min="0.01" class="form-control" />
-            <div class="form-text">A fixed amount is taken off the whole order, not off every ticket.</div>
+            <div class="form-text">@L["A fixed amount is taken off the whole order, not off every ticket."]</div>
             <span asp-validation-for="Form.Value" class="text-danger small"></span>
         </div>
         <div class="col-md-6">
@@ -46,12 +46,12 @@
         <div class="col-md-6">
             <label asp-for="Form.MaxUses" class="form-label"></label>
             <input asp-for="Form.MaxUses" type="number" min="@Math.Max(1, Model.UsedCount)" class="form-control" />
-            <div class="form-text">Every order counts as one use.@(Model.Id is null ? "" : $" Used {Model.UsedCount} times so far.")</div>
+            <div class="form-text">@L["Every order counts as one use."] @(Model.Id is null ? "" : L["Used {0} times so far.", Model.UsedCount])</div>
             <span asp-validation-for="Form.MaxUses" class="text-danger small"></span>
         </div>
     </div>
     <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary" disabled="@(!Model.CanEdit)">Save</button>
-        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-eventId="@Model.EventId">Back</a>
+        <button type="submit" class="btn btn-primary" disabled="@(!Model.CanEdit)">@L["Save"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-eventId="@Model.EventId">@L["Back"]</a>
     </div>
 </form>

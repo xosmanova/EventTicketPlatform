@@ -1,10 +1,10 @@
 @model EventEditViewModel
 @{
-    ViewData["Title"] = "Create event";
+    ViewData["Title"] = L["Create event"];
 }
 
-<h1 class="h2 mb-3">Create event</h1>
-<p class="text-secondary">An admin has to approve the event before it appears on the site.</p>
+<h1 class="h2 mb-3">@L["Create event"]</h1>
+<p class="text-secondary">@L["An admin has to approve the event before it appears on the site."]</p>
 
 <partial name="_EventForm" />
 

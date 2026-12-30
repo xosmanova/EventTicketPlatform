@@ -2,7 +2,6 @@
 @foreach (var order in Model)
 {
     <div class="small">
-        Order #@order.OrderId: code <strong>@order.Code</strong> saved @order.Discount.ToString("N2") AZN,
-        @order.Paid.ToString("N2") AZN paid
+        @L["Order #{0}: code {1} saved {2}, {3} paid", order.OrderId, order.Code, order.Discount.ToAzn(), order.Paid.ToAzn()]
     </div>
 }

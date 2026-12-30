@@ -1,6 +1,6 @@
 @model ReviewEditViewModel
 @{
-    ViewData["Title"] = Model.HasReview ? "Edit your review" : "Write a review";
+    ViewData["Title"] = Model.HasReview ? L["Edit your review"] : L["Write a review"];
 }
 
 <div class="row justify-content-center">
@@ -11,27 +11,27 @@
         <form asp-action="Edit" asp-route-id="@Model.EventId" method="post" class="card card-body" data-submit-once>
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
             <fieldset class="mb-3">
-                <legend class="form-label fs-6">Rating</legend>
+                <legend class="form-label fs-6">@L["Rating"]</legend>
                 <div class="d-flex flex-wrap gap-2">
                     @for (var rating = ReviewRules.MinRating; rating <= ReviewRules.MaxRating; rating++)
                     {
                         <div>
                             <input type="radio" class="btn-check" asp-for="Form.Rating" id="rating-@rating" value="@rating" />
-                            <label class="btn btn-outline-primary" for="rating-@rating">@rating <span aria-hidden="true">★</span><span class="visually-hidden">@(rating == 1 ? "star" : "stars")</span></label>
+                            <label class="btn btn-outline-primary" for="rating-@rating"><span aria-hidden="true">@rating ★</span><span class="visually-hidden">@L["{0} out of 5 stars", rating]</span></label>
                         </div>
                     }
                 </div>
                 <span asp-validation-for="Form.Rating" class="text-danger small"></span>
             </fieldset>
             <div class="mb-3">
-                <label asp-for="Form.Comment" class="form-label">Comment (optional)</label>
+                <label asp-for="Form.Comment" class="form-label">@L["Comment (optional)"]</label>
                 <textarea asp-for="Form.Comment" class="form-control" rows="6"></textarea>
-                <div class="form-text">Everyone can read your review. It shows your first name and the first letter of your last name.</div>
+                <div class="form-text">@L["Everyone can read your review. It shows your first name and the first letter of your last name."]</div>
                 <span asp-validation-for="Form.Comment" class="text-danger small"></span>
             </div>
             <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-primary">Save</button>
-                <a class="btn btn-outline-secondary" asp-controller="Events" asp-action="Details" asp-route-id="@Model.EventId">Back</a>
+                <button type="submit" class="btn btn-primary">@L["Save"]</button>
+                <a class="btn btn-outline-secondary" asp-controller="Events" asp-action="Details" asp-route-id="@Model.EventId">@L["Back"]</a>
             </div>
         </form>
     </div>

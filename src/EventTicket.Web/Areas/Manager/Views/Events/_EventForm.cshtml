@@ -16,14 +16,14 @@
         <div class="col-md-6">
             <label asp-for="Form.CategoryId" class="form-label"></label>
             <select asp-for="Form.CategoryId" asp-items="@(new SelectList(Model.Options.Categories, "Id", "Name"))" class="form-select">
-                <option value="">Choose…</option>
+                <option value="">@L["Choose…"]</option>
             </select>
             <span asp-validation-for="Form.CategoryId" class="text-danger small"></span>
         </div>
         <div class="col-md-6">
             <label asp-for="Form.VenueId" class="form-label"></label>
             <select asp-for="Form.VenueId" asp-items="@(new SelectList(Model.Options.Venues, "Id", "Name"))" class="form-select">
-                <option value="">Choose…</option>
+                <option value="">@L["Choose…"]</option>
             </select>
             <span asp-validation-for="Form.VenueId" class="text-danger small"></span>
         </div>
@@ -39,18 +39,18 @@
         </div>
     </div>
     <div class="mb-3">
-        <label for="image" class="form-label">Image</label>
+        <label for="image" class="form-label">@L["Image"]</label>
         @if (!string.IsNullOrEmpty(Model.ImageUrl))
         {
-            <img src="@Model.ImageUrl" class="event-image event-form-image d-block w-100 rounded-3 mb-2" alt="Current event image" />
+            <img src="@Model.ImageUrl" class="event-image event-form-image d-block w-100 rounded-3 mb-2" alt="@L["Current event image"]" />
         }
         <input type="file" id="image" name="image" class="form-control" accept="image/jpeg,image/png,image/webp" aria-describedby="imageHelp" />
         <div id="imageHelp" class="form-text">
-            JPEG, PNG or WebP, up to @ImageFile.MaxMegabytes MB.@(string.IsNullOrEmpty(Model.ImageUrl) ? "" : " Leave empty to keep the current image.")
+            @L["JPEG, PNG or WebP, up to {0} MB.", ImageFile.MaxMegabytes] @(string.IsNullOrEmpty(Model.ImageUrl) ? "" : L["Leave empty to keep the current image."])
         </div>
     </div>
     <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Save</button>
-        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+        <button type="submit" class="btn btn-primary">@L["Save"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">@L["Back"]</a>
     </div>
 </form>

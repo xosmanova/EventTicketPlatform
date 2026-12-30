@@ -1,19 +1,19 @@
 @model EventEditViewModel
 @{
-    ViewData["Title"] = "Edit event";
+    ViewData["Title"] = L["Edit event"];
 }
 
-<h1 class="h2 mb-3">Edit event</h1>
+<h1 class="h2 mb-3">@L["Edit event"]</h1>
 
 @if (Model.Status == EventStatus.Approved)
 {
-    <div class="alert alert-warning">Saving changes hides this event from the site until an admin approves it again.</div>
+    <div class="alert alert-warning">@L["Saving changes hides this event from the site until an admin approves it again."]</div>
 }
 else if (Model.Status == EventStatus.Rejected)
 {
     <div class="alert alert-danger">
-        <strong>This event was rejected.</strong> @Model.RejectionReason
-        <div>Saving changes sends it back for approval.</div>
+        <strong>@L["This event was rejected."]</strong> @Model.RejectionReason
+        <div>@L["Saving changes sends it back for approval."]</div>
     </div>
 }
 

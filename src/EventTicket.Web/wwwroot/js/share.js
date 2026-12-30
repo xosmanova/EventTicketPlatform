@@ -3,7 +3,7 @@
     const section = document.getElementById('share');
     const nativeButton = document.getElementById('share-native');
     const networks = document.getElementById('share-networks');
-    const { title, url } = section.dataset;
+    const { title, url, copyPrompt } = section.dataset;
 
     function useShareSheet(isUsed) {
         nativeButton.hidden = !isUsed;
@@ -31,7 +31,7 @@
             bootstrap.Toast.getOrCreateInstance(document.getElementById('share-toast')).show();
         } catch {
             // The clipboard needs HTTPS and permission. Without them, the user can copy the link by hand.
-            window.prompt('Copy this link:', url);
+            window.prompt(copyPrompt, url);
         }
     });
 })();

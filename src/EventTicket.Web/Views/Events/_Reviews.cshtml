@@ -7,10 +7,10 @@
 @* User text is only ever written with @, which encodes it. *@
 <section id="reviews" class="mt-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h2 class="h4 mb-0">Reviews</h2>
+        <h2 class="h4 mb-0">@L["Reviews"]</h2>
         @if (reviews.CanReview)
         {
-            <a class="btn btn-primary" asp-controller="Reviews" asp-action="Edit" asp-route-id="@Model.Id">Write a review</a>
+            <a class="btn btn-primary" asp-controller="Reviews" asp-action="Edit" asp-route-id="@Model.Id">@L["Write a review"]</a>
         }
     </div>
 
@@ -18,27 +18,27 @@
     {
         <div class="card card-body mb-3">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div>Your review: <partial name="_Stars" model="(double)own.Rating" /></div>
+                <div>@L["Your review:"] <partial name="_Stars" model="(double)own.Rating" /></div>
                 <div class="d-flex gap-2">
-                    <a class="btn btn-sm btn-outline-primary" asp-controller="Reviews" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+                    <a class="btn btn-sm btn-outline-primary" asp-controller="Reviews" asp-action="Edit" asp-route-id="@Model.Id">@L["Edit"]</a>
                     @if (!own.IsHidden)
                     {
-                        <form asp-controller="Reviews" asp-action="Delete" asp-route-id="@Model.Id" method="post" data-confirm="Delete your review?">
-                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        <form asp-controller="Reviews" asp-action="Delete" asp-route-id="@Model.Id" method="post" data-confirm="@L["Delete your review?"]">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">@L["Delete"]</button>
                         </form>
                     }
                 </div>
             </div>
             @if (own.IsHidden)
             {
-                <div class="small text-secondary mt-2">An administrator has hidden your review. Other people cannot see it.</div>
+                <div class="small text-secondary mt-2">@L["An administrator has hidden your review. Other people cannot see it."]</div>
             }
         </div>
     }
 
     @if (reviews.AverageRating is not { } average)
     {
-        <p class="text-secondary">This event has no reviews yet.</p>
+        <p class="text-secondary">@L["This event has no reviews yet."]</p>
     }
     else
     {
@@ -47,15 +47,15 @@
                 <div class="col-sm-4 text-center">
                     <div class="display-5 fw-semibold">@average.ToString("0.0")</div>
                     <partial name="_Stars" model="average" />
-                    <div class="text-secondary small">@reviews.Count @(reviews.Count == 1 ? "review" : "reviews")</div>
+                    <div class="text-secondary small">@L[reviews.Count == 1 ? "{0} review" : "{0} reviews", reviews.Count]</div>
                 </div>
                 <div class="col-sm-8">
                     @foreach (var (rating, count) in reviews.Breakdown)
                     {
                         <div class="d-flex align-items-center gap-2 small">
-                            <span class="rating-label text-nowrap">@rating <span aria-hidden="true">★</span><span class="visually-hidden">stars:</span></span>
+                            <span class="rating-label text-nowrap">@rating <span aria-hidden="true">★</span><span class="visually-hidden">@L["stars:"]</span></span>
                             <div class="progress rating-bar flex-grow-1" aria-hidden="true">
-                                <div class="progress-bar" style="width: @((100.0 * count / reviews.Count).ToString("0.##"))%"></div>
+                                <div class="progress-bar" style="width: @((100.0 * count / reviews.Count).ToString("0.##", CultureInfo.InvariantCulture))%"></div>
                             </div>
                             <span class="rating-count text-end">@count</span>
                         </div>
@@ -78,7 +78,7 @@
                 @if (review.ManagerReply is not null)
                 {
                     <div class="review-reply mt-3">
-                        <div class="small"><span class="fw-semibold">Reply from the organizer</span> <span class="text-secondary">@review.RepliedAt?.ToString("d MMM yyyy")</span></div>
+                        <div class="small"><span class="fw-semibold">@L["Reply from the organizer"]</span> <span class="text-secondary">@review.RepliedAt?.ToString("d MMM yyyy")</span></div>
                         <p class="user-text mb-0">@review.ManagerReply</p>
                     </div>
                 }

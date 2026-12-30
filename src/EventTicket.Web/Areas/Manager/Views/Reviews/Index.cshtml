@@ -1,16 +1,16 @@
 @model ManagerReviewsViewModel
 @{
-    ViewData["Title"] = "Reviews";
+    ViewData["Title"] = L["Reviews"];
 }
 
-<h1 class="h2 mb-3">Reviews</h1>
+<h1 class="h2 mb-3">@L["Reviews"]</h1>
 
 @if (Model.Events.Count > 0)
 {
     <form method="get" asp-action="Index" class="row g-2 mb-3">
         <div class="col-sm">
-            <select name="eventId" class="form-select" aria-label="Event">
-                <option value="">All events</option>
+            <select name="eventId" class="form-select" aria-label="@L["Event"]">
+                <option value="">@L["All events"]</option>
                 @foreach (var option in Model.Events)
                 {
                     <option value="@option.Id" selected="@(option.Id == Model.EventId)">@option.Title</option>
@@ -18,14 +18,14 @@
             </select>
         </div>
         <div class="col-sm-auto d-grid">
-            <button type="submit" class="btn btn-primary">Filter</button>
+            <button type="submit" class="btn btn-primary">@L["Filter"]</button>
         </div>
     </form>
 }
 
 @if (Model.Reviews.TotalCount == 0)
 {
-    <p class="text-secondary">There are no reviews yet. People can review an event after it has ended.</p>
+    <p class="text-secondary">@L["There are no reviews yet. People can review an event after it has ended."]</p>
 }
 
 @foreach (var review in Model.Reviews.Items)
@@ -36,7 +36,7 @@
                 <span class="fw-semibold">@review.AuthorName</span> <partial name="_Stars" model="(double)review.Rating" />
                 @if (review.IsHidden)
                 {
-                    <span class="badge text-bg-secondary">Hidden by an administrator</span>
+                    <span class="badge text-bg-secondary">@L["Hidden by an administrator"]</span>
                 }
             </div>
             <span class="text-secondary small">@review.EventTitle · @review.CreatedAt.ToString("d MMM yyyy, HH:mm")</span>
@@ -48,20 +48,20 @@
         @if (review.ManagerReply is not null)
         {
             <div class="review-reply mt-3">
-                <div class="small fw-semibold">Your public reply</div>
+                <div class="small fw-semibold">@L["Your public reply"]</div>
                 <p class="user-text mb-0">@review.ManagerReply</p>
             </div>
         }
         @if (!review.IsHidden)
         {
             <details class="mt-3">
-                <summary>@(review.ManagerReply is null ? "Reply" : "Edit reply")</summary>
+                <summary>@(review.ManagerReply is null ? L["Reply"] : L["Edit reply"])</summary>
                 <form asp-action="Reply" asp-route-id="@review.Id" asp-route-eventId="@Model.EventId" asp-route-pageNumber="@Model.Reviews.PageNumber"
                       method="post" class="mt-2" data-submit-once>
                     <textarea name="reply" class="form-control mb-2" rows="3" maxlength="@ReviewRules.MaxReplyLength" required
-                              aria-label="Public reply to @review.AuthorName">@review.ManagerReply</textarea>
-                    <button type="submit" class="btn btn-sm btn-primary">Save reply</button>
-                    <span class="text-secondary small ms-2">Everyone can read your reply.</span>
+                              aria-label="@L["Public reply to {0}", review.AuthorName]">@review.ManagerReply</textarea>
+                    <button type="submit" class="btn btn-sm btn-primary">@L["Save reply"]</button>
+                    <span class="text-secondary small ms-2">@L["Everyone can read your reply."]</span>
                 </form>
             </details>
         }

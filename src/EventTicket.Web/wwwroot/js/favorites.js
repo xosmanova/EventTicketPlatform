@@ -34,7 +34,7 @@ document.addEventListener('submit', async function (event) {
 
         button.setAttribute('aria-pressed', isFavorite);
     } catch {
-        window.alert('Your favorites could not be updated. Reload the page and try again.');
+        window.alert(form.dataset.error);
     } finally {
         delete form.dataset.busy;
     }

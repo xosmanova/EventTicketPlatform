@@ -3,6 +3,7 @@ using EventTicket.Application.Interfaces;
 using EventTicket.Infrastructure;
 using EventTicket.Web;
 using EventTicket.Web.Filters;
+using EventTicket.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Serilog;
 
@@ -16,7 +17,7 @@ builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
     options.Filters.Add<FluentValidationFilter>();
-});
+}).AddAppLocalization();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddAppUrls(builder.Configuration);
@@ -31,6 +32,9 @@ await app.Services.InitializeDatabaseAsync();
 // Configure the HTTP request pipeline.
 // One log line per request. It has the path but not the query string, which can contain personal data.
 app.UseSerilogRequestLogging();
+
+// Before the error handlers, so error pages and API errors are also in the visitor's language.
+app.UseRequestLocalization();
 
 if (!app.Environment.IsDevelopment())
 {
@@ -52,9 +56,6 @@ app.UseWhen(
     web => web.UseStatusCodePagesWithReExecute("/Home/HttpStatus", "?code={0}"));
 
 app.UseHttpsRedirection();
-
-// Format dates and prices the same way whatever the server or browser language is.
-app.UseRequestLocalization("en-US");
 
 // MapStaticAssets only knows files that existed at build time, so uploaded images are served separately.
 app.UseWhen(
