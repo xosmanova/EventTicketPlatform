@@ -407,3 +407,13 @@ body {
   text-decoration-thickness: 2px;
   text-underline-offset: .3em;
 }
+
+.seat-row-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.seat-row-form .input-group {
+  width: 10rem;
+}

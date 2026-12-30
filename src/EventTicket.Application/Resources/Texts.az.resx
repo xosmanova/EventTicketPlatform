@@ -30,6 +30,15 @@
   <data name="A percentage cannot be higher than 100." xml:space="preserve">
     <value>Faiz 100-dən çox ola bilməz.</value>
   </data>
+  <data name="A seating plan can have at most {0} rows." xml:space="preserve">
+    <value>Oturacaq planında ən çoxu {0} sıra ola bilər.</value>
+  </data>
+  <data name="A seating plan can have at most {0} seats." xml:space="preserve">
+    <value>Oturacaq planında ən çoxu {0} yer ola bilər.</value>
+  </data>
+  <data name="A section can have at most {0} rows." xml:space="preserve">
+    <value>Bir bölmədə ən çoxu {0} sıra ola bilər.</value>
+  </data>
   <data name="A ticket type that has been ordered cannot be deleted." xml:space="preserve">
     <value>Sifariş edilmiş bilet növünü silmək olmaz.</value>
   </data>
@@ -57,6 +66,9 @@
   <data name="Add" xml:space="preserve">
     <value>Əlavə et</value>
   </data>
+  <data name="Add a section" xml:space="preserve">
+    <value>Bölmə əlavə et</value>
+  </data>
   <data name="Add a ticket type" xml:space="preserve">
     <value>Bilet növü əlavə et</value>
   </data>
@@ -65,6 +77,9 @@
   </data>
   <data name="Add discount code" xml:space="preserve">
     <value>Endirim kodu əlavə et</value>
+  </data>
+  <data name="Add row" xml:space="preserve">
+    <value>Sıra əlavə et</value>
   </data>
   <data name="Add to calendar" xml:space="preserve">
     <value>Təqvimə əlavə et</value>
@@ -150,8 +165,14 @@
   <data name="Back to orders" xml:space="preserve">
     <value>Sifarişlərə qayıt</value>
   </data>
+  <data name="Back to venues" xml:space="preserve">
+    <value>Məkanlara qayıt</value>
+  </data>
   <data name="Bad Request" xml:space="preserve">
     <value>Yanlış sorğu</value>
+  </data>
+  <data name="Balcony" xml:space="preserve">
+    <value>Balkon</value>
   </data>
   <data name="Bar chart of revenue per day. The same numbers are in the table below." xml:space="preserve">
     <value>Günlük gəlirin sütunlu diaqramı. Eyni rəqəmlər aşağıdakı cədvəldədir.</value>
@@ -338,6 +359,12 @@
   </data>
   <data name="Delete this item?" xml:space="preserve">
     <value>Bu element silinsin?</value>
+  </data>
+  <data name="Delete this row?" xml:space="preserve">
+    <value>Bu sıra silinsin?</value>
+  </data>
+  <data name="Delete this section with all its rows?" xml:space="preserve">
+    <value>Bu bölmə bütün sıraları ilə birlikdə silinsin?</value>
   </data>
   <data name="Delete this ticket type?" xml:space="preserve">
     <value>Bu bilet növü silinsin?</value>
@@ -705,6 +732,12 @@
   <data name="Nothing arrived after a few minutes? Check your spam folder." xml:space="preserve">
     <value>Bir neçə dəqiqəyə heç nə gəlmədi? Spam qovluğunu yoxlayın.</value>
   </data>
+  <data name="Number of rows" xml:space="preserve">
+    <value>Sıraların sayı</value>
+  </data>
+  <data name="Number of seats" xml:space="preserve">
+    <value>Yerlərin sayı</value>
+  </data>
   <data name="One or more validation errors occurred." xml:space="preserve">
     <value>Bir və ya bir neçə yoxlama xətası baş verdi.</value>
   </data>
@@ -870,6 +903,9 @@
   <data name="Remember me" xml:space="preserve">
     <value>Məni yadda saxla</value>
   </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Adını dəyiş</value>
+  </data>
   <data name="Reply" xml:space="preserve">
     <value>Cavab ver</value>
   </data>
@@ -921,6 +957,9 @@
   <data name="Role.User" xml:space="preserve">
     <value>İstifadəçi</value>
   </data>
+  <data name="Row" xml:space="preserve">
+    <value>Sıra</value>
+  </data>
   <data name="Sales" xml:space="preserve">
     <value>Satışlar</value>
   </data>
@@ -956,6 +995,30 @@
   </data>
   <data name="Search events by title" xml:space="preserve">
     <value>Tədbirləri adına görə axtarın</value>
+  </data>
+  <data name="Seating plan" xml:space="preserve">
+    <value>Oturacaq planı</value>
+  </data>
+  <data name="Seating plan: {0}" xml:space="preserve">
+    <value>Oturacaq planı: {0}</value>
+  </data>
+  <data name="Seats" xml:space="preserve">
+    <value>Yerlər</value>
+  </data>
+  <data name="Seats here are sold for an event that has not ended, so they cannot be renamed or removed." xml:space="preserve">
+    <value>Buradakı yerlər hələ bitməmiş tədbir üçün satılıb, ona görə onların adını dəyişmək və ya onları silmək olmaz.</value>
+  </data>
+  <data name="Seats per row" xml:space="preserve">
+    <value>Sıradakı yerlərin sayı</value>
+  </data>
+  <data name="Seats sold" xml:space="preserve">
+    <value>Yerlər satılıb</value>
+  </data>
+  <data name="Seats: {0:N0}" xml:space="preserve">
+    <value>Yerlər: {0:N0}</value>
+  </data>
+  <data name="Section name" xml:space="preserve">
+    <value>Bölmənin adı</value>
   </data>
   <data name="See all events" xml:space="preserve">
     <value>Bütün tədbirlərə bax</value>
@@ -1028,6 +1091,9 @@
   </data>
   <data name="The camera could not be started. Allow camera access, or enter the code by hand. The camera only works over HTTPS or on localhost." xml:space="preserve">
     <value>Kameranı işə salmaq mümkün olmadı. Kameraya icazə verin və ya kodu əl ilə daxil edin. Kamera yalnız HTTPS və ya localhost ilə işləyir.</value>
+  </data>
+  <data name="The capacity cannot be lower than {0}, the number of seats in the seating plan." xml:space="preserve">
+    <value>Tutum oturacaq planındakı yerlərin sayından ({0}) az ola bilməz.</value>
   </data>
   <data name="The capacity cannot be lower than {0}, the number of tickets for &quot;{1}&quot;." xml:space="preserve">
     <value>Tutum {0} rəqəmindən az ola bilməz: “{1}” tədbirinin bu qədər bileti var.</value>
@@ -1161,6 +1227,12 @@
   <data name="The role was changed." xml:space="preserve">
     <value>Rol dəyişdirildi.</value>
   </data>
+  <data name="The rows are called 1, 2, 3 and so on. You can change every row afterwards." xml:space="preserve">
+    <value>Sıralar 1, 2, 3 və s. adlanır. Sonra hər sıranı dəyişə bilərsiniz.</value>
+  </data>
+  <data name="The seating plan was saved." xml:space="preserve">
+    <value>Oturacaq planı yadda saxlanıldı.</value>
+  </data>
   <data name="The selected category does not exist." xml:space="preserve">
     <value>Seçilmiş kateqoriya mövcud deyil.</value>
   </data>
@@ -1293,6 +1365,9 @@
   <data name="This link is not valid or has expired. Ask for a new one." xml:space="preserve">
     <value>Bu link yanlışdır və ya vaxtı bitib. Yenisini istəyin.</value>
   </data>
+  <data name="This section already has a row with this name." xml:space="preserve">
+    <value>Bu bölmədə bu adda sıra artıq var.</value>
+  </data>
   <data name="This ticket code does not exist." xml:space="preserve">
     <value>Belə bilet kodu yoxdur.</value>
   </data>
@@ -1305,8 +1380,14 @@
   <data name="This ticket's order is not paid." xml:space="preserve">
     <value>Bu biletin sifarişi ödənilməyib.</value>
   </data>
+  <data name="This venue already has a section with this name." xml:space="preserve">
+    <value>Bu məkanda bu adda bölmə artıq var.</value>
+  </data>
   <data name="This venue cannot be deleted because events use it." xml:space="preserve">
     <value>Tədbirlər istifadə etdiyi üçün bu məkanı silmək olmaz.</value>
+  </data>
+  <data name="This venue has no seating plan, so all its events have general admission." xml:space="preserve">
+    <value>Bu məkanın oturacaq planı yoxdur, ona görə bütün tədbirləri sərbəst yerləşmə ilədir.</value>
   </data>
   <data name="Ticket" xml:space="preserve">
     <value>Bilet</value>
@@ -1593,6 +1674,9 @@
   <data name="{0:N0} events" xml:space="preserve">
     <value>{0:N0} tədbir</value>
   </data>
+  <data name="{0:N0} of at most {1:N0} seats" xml:space="preserve">
+    <value>{0:N0} yer, ən çoxu {1:N0}</value>
+  </data>
   <data name="{0:N0} order" xml:space="preserve">
     <value>{0:N0} sifariş</value>
   </data>
@@ -1610,6 +1694,9 @@
   </data>
   <data name="{0} holds {1} people, but the event would have {2} tickets in total." xml:space="preserve">
     <value>{0} məkanının tutumu {1} nəfərdir, tədbirin isə cəmi {2} bileti olardı.</value>
+  </data>
+  <data name="{0} holds {1} people, but the seating plan would have {2} seats." xml:space="preserve">
+    <value>{0} {1} nəfər tutur, amma oturacaq planında {2} yer olardı.</value>
   </data>
   <data name="{0} left" xml:space="preserve">
     <value>{0} ədəd qalıb</value>
@@ -1655,5 +1742,8 @@
   </data>
   <data name="{0} was rejected" xml:space="preserve">
     <value>Tədbir rədd edildi: {0}</value>
+  </data>
+  <data name="{0}, row {1}, seat {2}" xml:space="preserve">
+    <value>{0}, sıra {1}, yer {2}</value>
   </data>
 </root>

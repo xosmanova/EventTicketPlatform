@@ -91,6 +91,9 @@ public class VenueViewModel
     public required string Address { get; init; }
     public int Capacity { get; init; }
     public int EventCount { get; init; }
+
+    /// <summary>0 when the venue has no seating plan.</summary>
+    public int SeatCount { get; init; }
 }
 
 public class VenueFormViewModel

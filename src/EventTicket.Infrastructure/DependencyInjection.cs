@@ -67,6 +67,7 @@ public static class DependencyInjection
         services.AddScoped<IAdminReviewService, AdminReviewService>();
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<IVenueService, VenueService>();
+        services.AddScoped<ISeatingPlanService, SeatingPlanService>();
 
         return services;
     }
