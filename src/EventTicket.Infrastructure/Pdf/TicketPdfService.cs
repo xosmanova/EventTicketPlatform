@@ -1,12 +1,14 @@
-using System.Globalization;
+using EventTicket.Application.Common;
 using EventTicket.Application.Emails;
 using EventTicket.Application.Exports;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using QuestPDF;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
@@ -14,7 +16,7 @@ using QuestPDF.Infrastructure;
 
 namespace EventTicket.Infrastructure.Pdf;
 
-public class TicketPdfService(AppDbContext db, IQrCodeService qrCodeService) : ITicketPdfService
+public class TicketPdfService(AppDbContext db, IQrCodeService qrCodeService, IStringLocalizer<Texts> texts) : ITicketPdfService
 {
     private const string Accent = "#4338ca";
     private const string Muted = "#5c636a";
@@ -25,7 +27,7 @@ public class TicketPdfService(AppDbContext db, IQrCodeService qrCodeService) : I
         // Free for individuals and for companies with less than 1 million USD revenue a year.
         Settings.License = LicenseType.Community;
 
-        // The font inside QuestPDF has all Azerbaijani letters, so the file looks the same on every server.
+        // The font inside QuestPDF has all Azerbaijani and Russian letters, so the file looks the same on every server.
         Settings.UseSystemFonts = false;
 
         // An emoji in a title is shown as an empty box. By default, it would make the whole file fail.
@@ -48,6 +50,9 @@ public class TicketPdfService(AppDbContext db, IQrCodeService qrCodeService) : I
 
     public ExportFile Create(OrderSummaryViewModel order)
     {
+        // The buyer's language, also when somebody else makes the request.
+        using var _ = CurrentLanguage.Use(order.Language);
+
         var document = Document.Create(container => container.Page(page =>
         {
             page.Size(PageSizes.A4);
@@ -57,7 +62,7 @@ public class TicketPdfService(AppDbContext db, IQrCodeService qrCodeService) : I
             page.Header().PaddingBottom(16).Row(row =>
             {
                 row.RelativeItem().Text(EmailLayout.SiteName).FontSize(18).Bold().FontColor(Accent);
-                row.AutoItem().AlignBottom().Text($"Order #{order.OrderId}").FontColor(Muted);
+                row.AutoItem().AlignBottom().Text(texts["Order #{0}", order.OrderId].Value).FontColor(Muted);
             });
             page.Content().Column(column =>
             {
@@ -73,29 +78,29 @@ public class TicketPdfService(AppDbContext db, IQrCodeService qrCodeService) : I
             page.Footer().AlignCenter().Text(text =>
             {
                 text.DefaultTextStyle(style => style.FontSize(9).FontColor(Muted));
-                text.Span("Each QR code lets one person in once. Page ");
+                text.Span($"{texts["Each QR code lets one person in once."]} · ");
                 text.CurrentPageNumber();
-                text.Span(" of ");
+                text.Span(" / ");
                 text.TotalPages();
             });
-        })).WithMetadata(new DocumentMetadata { Title = $"Tickets of order #{order.OrderId}", Author = EmailLayout.SiteName });
+        })).WithMetadata(new DocumentMetadata { Title = texts["Tickets of order #{0}", order.OrderId], Author = EmailLayout.SiteName });
 
         return new ExportFile(document.GeneratePdf(), "application/pdf", $"tickets-order-{order.OrderId}.pdf");
     }
 
-    private static void ShowOrder(IContainer container, OrderSummaryViewModel order) => container.Column(column =>
+    private void ShowOrder(IContainer container, OrderSummaryViewModel order) => container.Column(column =>
     {
         column.Spacing(3);
         column.Item().Text(order.EventTitle).FontSize(20).Bold();
         column.Item().Text(FormatDates(order));
         column.Item().Text($"{order.VenueName}, {order.Address}, {order.City}").FontColor(Muted);
-        column.Item().PaddingTop(6).Text($"{order.CustomerName} · bought on {Format(order.CreatedAt, "d MMM yyyy")}").FontColor(Muted);
+        column.Item().PaddingTop(6).Text($"{order.CustomerName} · {texts["bought on {0}", order.CreatedAt.ToString("d MMM yyyy")]}").FontColor(Muted);
         if (order.DiscountCode is not null)
         {
-            column.Item().Text($"Discount code {order.DiscountCode}: -{Money(order.Discount)}");
+            column.Item().Text($"{texts["Discount code {0}", order.DiscountCode]}: -{order.Discount.ToAzn()}");
         }
 
-        column.Item().Text($"Price paid: {Money(order.TotalPrice)}").Bold();
+        column.Item().Text($"{texts["Price paid"]}: {order.TotalPrice.ToAzn()}").Bold();
     });
 
     private void ShowTicket(IContainer container, OrderSummaryViewModel order, OrderSummaryTicket ticket, int number) =>
@@ -106,16 +111,16 @@ public class TicketPdfService(AppDbContext db, IQrCodeService qrCodeService) : I
             row.RelativeItem().Column(column =>
             {
                 column.Spacing(4);
-                column.Item().Text($"Ticket {number} of {order.Tickets.Count}").FontSize(9).FontColor(Muted);
+                column.Item().Text(texts["Ticket {0} of {1}", number, order.Tickets.Count].Value).FontSize(9).FontColor(Muted);
                 column.Item().Text(ticket.TicketTypeName).FontSize(15).Bold();
                 column.Item().Text(order.EventTitle);
                 column.Item().Text(FormatDates(order)).FontColor(Muted);
                 column.Item().Text(text =>
                 {
-                    text.Span($"Price paid: {Money(ticket.PaidPrice)}");
+                    text.Span($"{texts["Price paid"]}: {ticket.PaidPrice.ToAzn()}");
                     if (ticket.DiscountAmount > 0)
                     {
-                        text.Span($" (instead of {Money(ticket.UnitPrice)})").FontColor(Muted);
+                        text.Span($" ({texts["instead of {0}", ticket.UnitPrice.ToAzn()]})").FontColor(Muted);
                     }
                 });
                 column.Item().Text(ticket.Code).FontSize(9).FontColor(Muted);
@@ -123,10 +128,6 @@ public class TicketPdfService(AppDbContext db, IQrCodeService qrCodeService) : I
         });
 
     private static string FormatDates(OrderSummaryViewModel order) =>
-        $"{Format(order.StartDate, "d MMM yyyy, HH:mm")} – " +
-        Format(order.EndDate, order.StartDate.Date == order.EndDate.Date ? "HH:mm" : "d MMM yyyy, HH:mm");
-
-    private static string Format(DateTime date, string format) => date.ToString(format, CultureInfo.InvariantCulture);
-
-    private static string Money(decimal amount) => $"{amount.ToString("N2", CultureInfo.InvariantCulture)} AZN";
+        $"{order.StartDate:d MMM yyyy, HH:mm} – " +
+        order.EndDate.ToString(order.StartDate.Date == order.EndDate.Date ? "HH:mm" : "d MMM yyyy, HH:mm");
 }
