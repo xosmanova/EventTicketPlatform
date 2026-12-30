@@ -45,9 +45,9 @@ window.realtime = (function () {
                 messages++;
                 show(state);
             },
-            async join(connection, method, id) {
+            async join(connection, method, ...args) {
                 const before = messages;
-                const state = await connection.invoke(method, id);
+                const state = await connection.invoke(method, ...args);
                 if (messages === before) {
                     show(state);
                 }
