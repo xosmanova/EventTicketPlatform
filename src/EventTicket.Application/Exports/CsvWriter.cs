@@ -26,7 +26,6 @@ public static class CsvWriter
     {
         null => "",
         string text => FormulaInjection.Escape(text),
-        bool yes => yes ? "Yes" : "No",
         decimal amount => amount.ToString("0.00", CultureInfo.InvariantCulture),
         DateTime date => date.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture),
         IFormattable other => other.ToString(null, CultureInfo.InvariantCulture),

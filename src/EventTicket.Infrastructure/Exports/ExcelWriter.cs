@@ -53,9 +53,6 @@ internal static class ExcelWriter
                     cell.Style.IncludeQuotePrefix = true;
                 }
                 break;
-            case bool yes:
-                cell.Value = yes ? "Yes" : "No";
-                break;
             case int number:
                 cell.Value = number;
                 break;
