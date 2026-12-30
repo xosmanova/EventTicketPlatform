@@ -30,6 +30,9 @@ internal static class OrderRefunds
                 d => d.UsedCount,
                 d => d.UsedCount - d.Orders.Count(o => paidOrderIds.Contains(o.Id))));
 
+        // Everybody can buy the seats again. The tickets keep the names of their seats.
+        await db.SoldSeats.Where(s => paidOrderIds.Contains(s.Ticket.OrderId)).ExecuteDeleteAsync();
+
         return await orders
             .Where(o => o.Status == OrderStatus.Paid)
             .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, OrderStatus.Refunded));

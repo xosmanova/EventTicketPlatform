@@ -11,7 +11,7 @@ public interface IVenueService
 
     Task<OperationResult> CreateAsync(VenueFormViewModel form);
 
-    /// <summary>The capacity cannot go below the tickets offered by a current event at the venue.</summary>
+    /// <summary>The capacity cannot go below the tickets offered by a current event or the seats of the seating plan.</summary>
     Task<OperationResult> UpdateAsync(int id, VenueFormViewModel form);
 
     /// <summary>Deletes a venue that no event uses.</summary>

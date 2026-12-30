@@ -49,6 +49,39 @@ public class QueryTests(TestApp app) : AppTest(app)
     }
 
     [Fact]
+    public async Task Seat_queries_do_not_grow_with_the_number_of_seats()
+    {
+        var ev = await CreateSeatedEventAsync();
+        var user = (await CreateUserAsync()).Id;
+        await HoldAllAsync(user, ev, ev.Vip[0]);
+        var before = await CountAsync();
+
+        await BuyAsync(user, ev, ev.Vip[1], ev.Vip[2]);
+        await HoldAllAsync(user, ev, ev.Standard[0], ev.Standard[1]);
+        await Call((ISeatingPlanService s) => s.AddSectionAsync(
+            ev.Event.VenueId, new SeatSectionFormViewModel { Name = "Balcony", RowCount = 5, SeatsPerRow = 5 }));
+
+        Assert.Equal(before, await CountAsync());
+        Assert.All(before, count => Assert.InRange(count, 1, 6));
+
+        async Task<int[]> CountAsync()
+        {
+            await using var scope = App.Services.CreateAsyncScope();
+            var services = scope.ServiceProvider;
+            return
+            [
+                await App.Queries.CountAsync(() => services.GetRequiredService<ISeatService>().GetMapAsync(ev.Id, user)),
+                await App.Queries.CountAsync(() =>
+                    services.GetRequiredService<IEventSeatingService>().GetAsync(ev.Event.ManagerId, ev.Id)),
+                await App.Queries.CountAsync(() =>
+                    services.GetRequiredService<ISeatingPlanService>().GetAsync(ev.Event.VenueId)),
+                await App.Queries.CountAsync(() =>
+                    services.GetRequiredService<IRealtimeDataService>().GetAvailabilityAsync(ev.Id))
+            ];
+        }
+    }
+
+    [Fact]
     public async Task Reading_does_not_track_entities()
     {
         var ev = await CreateEventAsync();
@@ -89,6 +122,7 @@ public class QueryTests(TestApp app) : AppTest(app)
             ["event reviews"] = () => Get<IReviewService>().GetForEventAsync(eventId, 1, 10, userId),
             ["manager reviews"] = () => Get<IManagerReviewService>().GetReviewsAsync(managerId, null, 1),
             ["admin reviews"] = () => Get<IAdminReviewService>().GetReviewsAsync(null, 1),
+            ["seat map"] = () => Get<ISeatService>().GetMapAsync(eventId, userId),
             ["my favorites"] = () => Get<IFavoriteService>().GetFavoritesAsync(userId),
             ["my tickets"] = () => Get<ITicketService>().GetMyTicketsAsync(userId),
             ["profile"] = () => Get<IProfileService>().GetProfileAsync(userId),
@@ -110,6 +144,7 @@ public class QueryTests(TestApp app) : AppTest(app)
             ["admin orders"] = () => Get<IAdminOrderService>().GetOrdersAsync(new OrderFilterViewModel()),
             ["admin users"] = () => Get<IAdminUserService>().GetUsersAsync(null, 1),
             ["categories"] = () => Get<ICategoryService>().GetAllAsync(),
+            ["manager seats"] = () => Get<IEventSeatingService>().GetAsync(managerId, eventId),
             ["venues"] = () => Get<IVenueService>().GetAllAsync()
         };
     }

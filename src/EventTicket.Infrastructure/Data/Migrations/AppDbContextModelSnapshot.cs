@@ -195,6 +195,9 @@ namespace EventTicket.Infrastructure.Data.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("HasReservedSeating")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ImageUrl")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
@@ -232,6 +235,26 @@ namespace EventTicket.Infrastructure.Data.Migrations
                     b.HasIndex("VenueId");
 
                     b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.EventSeatRow", b =>
+                {
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SeatRowId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TicketTypeId")
+                        .HasColumnType("int");
+
+                    b.HasKey("EventId", "SeatRowId");
+
+                    b.HasIndex("SeatRowId");
+
+                    b.HasIndex("TicketTypeId");
+
+                    b.ToTable("EventSeatRows");
                 });
 
             modelBuilder.Entity("EventTicket.Domain.Entities.Favorite", b =>
@@ -336,6 +359,129 @@ namespace EventTicket.Infrastructure.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EventTicket.Domain.Entities.Seat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Number")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RowId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RowId", "Number")
+                        .IsUnique();
+
+                    b.ToTable("Seats");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.SeatHold", b =>
+                {
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SeatId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("EventId", "SeatId");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.HasIndex("SeatId");
+
+                    b.HasIndex("UserId", "ExpiresAt");
+
+                    b.ToTable("SeatHolds");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.SeatRow", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SectionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SectionId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("SeatRows");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.SeatSection", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VenueId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VenueId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("SeatSections");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.SoldSeat", b =>
+                {
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SeatId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TicketId")
+                        .HasColumnType("int");
+
+                    b.HasKey("EventId", "SeatId");
+
+                    b.HasIndex("SeatId");
+
+                    b.HasIndex("TicketId")
+                        .IsUnique();
+
+                    b.ToTable("SoldSeats");
+                });
+
             modelBuilder.Entity("EventTicket.Domain.Entities.Ticket", b =>
                 {
                     b.Property<int>("Id")
@@ -361,6 +507,17 @@ namespace EventTicket.Infrastructure.Data.Migrations
 
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
+
+                    b.Property<int?>("SeatNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SeatRow")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("SeatSection")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int>("TicketTypeId")
                         .HasColumnType("int");
@@ -631,6 +788,33 @@ namespace EventTicket.Infrastructure.Data.Migrations
                     b.Navigation("Venue");
                 });
 
+            modelBuilder.Entity("EventTicket.Domain.Entities.EventSeatRow", b =>
+                {
+                    b.HasOne("EventTicket.Domain.Entities.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EventTicket.Domain.Entities.SeatRow", "SeatRow")
+                        .WithMany()
+                        .HasForeignKey("SeatRowId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EventTicket.Domain.Entities.TicketType", "TicketType")
+                        .WithMany()
+                        .HasForeignKey("TicketTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("SeatRow");
+
+                    b.Navigation("TicketType");
+                });
+
             modelBuilder.Entity("EventTicket.Domain.Entities.Favorite", b =>
                 {
                     b.HasOne("EventTicket.Domain.Entities.Event", "Event")
@@ -685,6 +869,93 @@ namespace EventTicket.Infrastructure.Data.Migrations
                     b.Navigation("Event");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.Seat", b =>
+                {
+                    b.HasOne("EventTicket.Domain.Entities.SeatRow", "Row")
+                        .WithMany("Seats")
+                        .HasForeignKey("RowId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Row");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.SeatHold", b =>
+                {
+                    b.HasOne("EventTicket.Domain.Entities.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EventTicket.Domain.Entities.Seat", "Seat")
+                        .WithMany()
+                        .HasForeignKey("SeatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EventTicket.Domain.Entities.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("Seat");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.SeatRow", b =>
+                {
+                    b.HasOne("EventTicket.Domain.Entities.SeatSection", "Section")
+                        .WithMany("Rows")
+                        .HasForeignKey("SectionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Section");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.SeatSection", b =>
+                {
+                    b.HasOne("EventTicket.Domain.Entities.Venue", "Venue")
+                        .WithMany("SeatSections")
+                        .HasForeignKey("VenueId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Venue");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.SoldSeat", b =>
+                {
+                    b.HasOne("EventTicket.Domain.Entities.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EventTicket.Domain.Entities.Seat", "Seat")
+                        .WithMany()
+                        .HasForeignKey("SeatId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EventTicket.Domain.Entities.Ticket", "Ticket")
+                        .WithOne("SoldSeat")
+                        .HasForeignKey("EventTicket.Domain.Entities.SoldSeat", "TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("Seat");
+
+                    b.Navigation("Ticket");
                 });
 
             modelBuilder.Entity("EventTicket.Domain.Entities.Ticket", b =>
@@ -805,6 +1076,21 @@ namespace EventTicket.Infrastructure.Data.Migrations
                     b.Navigation("Tickets");
                 });
 
+            modelBuilder.Entity("EventTicket.Domain.Entities.SeatRow", b =>
+                {
+                    b.Navigation("Seats");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.SeatSection", b =>
+                {
+                    b.Navigation("Rows");
+                });
+
+            modelBuilder.Entity("EventTicket.Domain.Entities.Ticket", b =>
+                {
+                    b.Navigation("SoldSeat");
+                });
+
             modelBuilder.Entity("EventTicket.Domain.Entities.TicketType", b =>
                 {
                     b.Navigation("Tickets");
@@ -813,6 +1099,8 @@ namespace EventTicket.Infrastructure.Data.Migrations
             modelBuilder.Entity("EventTicket.Domain.Entities.Venue", b =>
                 {
                     b.Navigation("Events");
+
+                    b.Navigation("SeatSections");
                 });
 #pragma warning restore 612, 618
         }

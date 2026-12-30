@@ -25,7 +25,7 @@ public static class DtoMappings
 
     public static EventDetailsDto ToDto(this EventDetailsViewModel ev) => new(
         ev.Id, ev.Title, ev.Description, ev.ImageUrl, ev.CategoryName, ev.VenueName, ev.VenueCity, ev.VenueAddress,
-        BakuTime.WithOffset(ev.StartDate), BakuTime.WithOffset(ev.EndDate), ev.IsOnSale,
+        BakuTime.WithOffset(ev.StartDate), BakuTime.WithOffset(ev.EndDate), ev.IsOnSale, ev.HasReservedSeating,
         ev.TicketTypes.Select(t => new TicketTypeDto(t.Id, t.Name, t.Price, t.Remaining)).ToList());
 
     public static EventReviewsDto ToDto(this EventReviewsViewModel reviews, ReviewQueryDto query)
@@ -52,16 +52,20 @@ public static class DtoMappings
     public static MyTicketsDto ToDto(this MyTicketsViewModel tickets) => new(
         tickets.ValidTickets.Select(e => new EventTicketsDto(
             e.EventId, e.Title, BakuTime.WithOffset(e.StartDate), e.VenueName, e.City, e.IsPast,
-            e.Tickets.Select(t => new TicketDto(t.Code, t.TicketTypeName, t.PaidPrice, t.DiscountAmount, t.IsCheckedIn)).ToList())).ToList(),
+            e.Tickets.Select(t => new TicketDto(t.Code, t.TicketTypeName, t.PaidPrice, t.DiscountAmount, t.IsCheckedIn, t.Seat.ToDto())).ToList())).ToList(),
         tickets.InvalidTickets.Select(e => new InvalidEventTicketsDto(
             e.Title, BakuTime.WithOffset(e.StartDate), e.VenueName, e.City, e.IsEventCancelled,
             e.Lines.Select(l => new InvalidTicketsDto(l.TicketTypeName, l.PaidPrice, l.Count, l.IsRefunded)).ToList())).ToList());
+
+    private static SeatDto? ToDto(this SeatLabel? seat) =>
+        seat is null ? null : new SeatDto(seat.Section, seat.Row, seat.Number);
 
     /// <summary>Returns null when the result has no ticket details, because the ticket is not the manager's.</summary>
     public static CheckedInTicketDto? ToDto(this CheckInResultViewModel result) =>
         result is { EventTitle: { } title, EventStartDate: { } startDate, TicketTypeName: { } type, AttendeeName: { } name }
             ? new CheckedInTicketDto(
                 title, BakuTime.WithOffset(startDate), type, name,
-                result.CheckedInAt is { } checkedInAt ? BakuTime.WithOffset(checkedInAt) : null)
+                result.CheckedInAt is { } checkedInAt ? BakuTime.WithOffset(checkedInAt) : null,
+                result.Seat.ToDto())
             : null;
 }

@@ -3,7 +3,14 @@ namespace EventTicket.Application.Dtos;
 // What open pages get through SignalR. The scripts in wwwroot/js use these names in camel case.
 
 /// <param name="IsOnSale">False when the event is not approved (any more) or has started.</param>
-public record EventAvailabilityDto(int EventId, bool IsOnSale, IReadOnlyList<TicketTypeAvailabilityDto> TicketTypes);
+/// <param name="Seats">Null when the event has general admission.</param>
+public record EventAvailabilityDto(
+    int EventId, bool IsOnSale, IReadOnlyList<TicketTypeAvailabilityDto> TicketTypes, EventSeatsDto? Seats = null);
+
+/// <summary>The seats that are not free. It does not say who holds a seat, because everyone can read it.</summary>
+public record EventSeatsDto(IReadOnlyList<int> Sold, IReadOnlyList<HeldSeatDto> Held);
+
+public record HeldSeatDto(int Id, int SecondsLeft);
 
 public record TicketTypeAvailabilityDto(int Id, int Remaining);
 

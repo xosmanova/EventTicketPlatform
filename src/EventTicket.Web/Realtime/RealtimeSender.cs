@@ -82,7 +82,7 @@ public class RealtimeSender(
         }
     }
 
-    private async Task AvailabilityChangedAsync(int eventId, CancellationToken token)
+    public async Task AvailabilityChangedAsync(int eventId, CancellationToken token)
     {
         if (await data.GetAvailabilityAsync(eventId, token) is { } availability)
         {

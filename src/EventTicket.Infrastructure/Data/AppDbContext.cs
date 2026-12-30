@@ -15,6 +15,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
     public DbSet<DiscountCode> DiscountCodes => Set<DiscountCode>();
     public DbSet<Favorite> Favorites => Set<Favorite>();
     public DbSet<Review> Reviews => Set<Review>();
+    public DbSet<SeatSection> SeatSections => Set<SeatSection>();
+    public DbSet<SeatRow> SeatRows => Set<SeatRow>();
+    public DbSet<Seat> Seats => Set<Seat>();
+    public DbSet<EventSeatRow> EventSeatRows => Set<EventSeatRow>();
+    public DbSet<SeatHold> SeatHolds => Set<SeatHold>();
+    public DbSet<SoldSeat> SoldSeats => Set<SoldSeat>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

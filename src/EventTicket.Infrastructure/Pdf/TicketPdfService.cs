@@ -113,6 +113,11 @@ public class TicketPdfService(AppDbContext db, IQrCodeService qrCodeService, ISt
                 column.Spacing(4);
                 column.Item().Text(texts["Ticket {0} of {1}", number, order.Tickets.Count].Value).FontSize(9).FontColor(Muted);
                 column.Item().Text(ticket.TicketTypeName).FontSize(15).Bold();
+                if (ticket.Seat is { } seat)
+                {
+                    column.Item().Text(texts.Seat(seat)).FontSize(13).Bold().FontColor(Accent);
+                }
+
                 column.Item().Text(order.EventTitle);
                 column.Item().Text(FormatDates(order)).FontColor(Muted);
                 column.Item().Text(text =>

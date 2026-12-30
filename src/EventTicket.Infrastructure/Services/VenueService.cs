@@ -24,7 +24,8 @@ public class VenueService(AppDbContext db, TimeProvider timeProvider, IStringLoc
                 City = v.City,
                 Address = v.Address,
                 Capacity = v.Capacity,
-                EventCount = v.Events.Count
+                EventCount = v.Events.Count,
+                SeatCount = v.SeatSections.SelectMany(s => s.Rows).SelectMany(r => r.Seats).Count()
             })
             .ToListAsync();
 
@@ -76,6 +77,13 @@ public class VenueService(AppDbContext db, TimeProvider timeProvider, IStringLoc
 
         if (form.Capacity < venue.Capacity)
         {
+            var seats = await db.Seats.CountAsync(s => s.Row.Section.VenueId == id);
+            if (seats > form.Capacity)
+            {
+                return OperationResult.Failure(
+                    texts["The capacity cannot be lower than {0}, the number of seats in the seating plan.", seats]);
+            }
+
             var now = timeProvider.GetUtcNow().UtcDateTime;
             var largest = await db.Events
                 .Where(e => e.VenueId == id && e.Status != EventStatus.Cancelled && e.EndDate > now)

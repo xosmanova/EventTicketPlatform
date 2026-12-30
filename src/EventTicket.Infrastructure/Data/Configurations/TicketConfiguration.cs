@@ -1,3 +1,4 @@
+using EventTicket.Application.Common;
 using EventTicket.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -13,6 +14,9 @@ public class TicketConfiguration : IEntityTypeConfiguration<Ticket>
 
         builder.Property(t => t.UnitPrice).HasPrecision(18, 2);
         builder.Property(t => t.DiscountAmount).HasPrecision(18, 2);
+
+        builder.Property(t => t.SeatSection).HasMaxLength(SeatRules.MaxSectionNameLength);
+        builder.Property(t => t.SeatRow).HasMaxLength(SeatRules.MaxRowNameLength);
 
         builder.HasOne(t => t.Order)
             .WithMany(o => o.Tickets)

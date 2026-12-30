@@ -23,6 +23,7 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
                 t.IsCheckedIn,
                 IsRefunded = t.Order.Status == OrderStatus.Refunded,
                 TicketTypeName = t.TicketType.Name,
+                Seat = t.SeatSection == null ? null : new SeatLabel(t.SeatSection, t.SeatRow!, t.SeatNumber!.Value),
                 t.OrderId,
                 t.UnitPrice,
                 t.DiscountAmount,
@@ -61,6 +62,7 @@ public class TicketService(AppDbContext db, IQrCodeService qrCodeService, TimePr
                     {
                         Code = t.Code,
                         TicketTypeName = t.TicketTypeName,
+                        Seat = t.Seat,
                         UnitPrice = t.UnitPrice,
                         DiscountAmount = t.DiscountAmount,
                         IsCheckedIn = t.IsCheckedIn,

@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using EventTicket.Application.Common;
 using EventTicket.Domain.Enums;
 
 namespace EventTicket.Application.ViewModels;
@@ -30,7 +31,7 @@ public class ManagerEventViewModel
     public bool CanCancel { get; init; }
 }
 
-public record VenueOption(int Id, string Name);
+public record VenueOption(int Id, string Name, bool HasSeatingPlan);
 
 public record EventFormOptions(IReadOnlyList<CategoryOption> Categories, IReadOnlyList<VenueOption> Venues);
 
@@ -51,6 +52,10 @@ public class EventFormViewModel
     [Required(ErrorMessage = "Choose a venue.")]
     [Display(Name = "Venue")]
     public int? VenueId { get; set; }
+
+    /// <summary>Buyers choose their seats. Only possible at venues with a seating plan.</summary>
+    [Display(Name = "Seating")]
+    public bool HasReservedSeating { get; set; }
 
     [Required, Display(Name = "Starts")]
     public DateTime? StartDate { get; set; }
@@ -82,7 +87,8 @@ public class TicketTypeFormViewModel
     [Display(Name = "Price (AZN)")]
     public decimal? Price { get; set; }
 
-    [Required, Range(1, 100000)]
+    /// <summary>Required with general admission. With reserved seating, the rows decide how many tickets there are.</summary>
+    [Range(1, 100000)]
     [Display(Name = "Quantity")]
     public int? Quantity { get; set; }
 }
@@ -105,6 +111,7 @@ public class EventTicketTypesViewModel
     public required string EventTitle { get; init; }
     public required string VenueName { get; init; }
     public int VenueCapacity { get; init; }
+    public bool HasReservedSeating { get; init; }
     public bool CanEdit { get; init; }
     public required IReadOnlyList<ManagerTicketTypeViewModel> TicketTypes { get; init; }
     public TicketTypeFormViewModel NewType { get; set; } = new();
@@ -116,6 +123,7 @@ public class TicketTypeEditViewModel
     public int EventId { get; init; }
     public required string EventTitle { get; init; }
     public int SoldCount { get; init; }
+    public bool HasReservedSeating { get; init; }
     public bool CanEdit { get; init; }
     public required TicketTypeFormViewModel Form { get; set; }
 }
@@ -141,6 +149,10 @@ public class AttendeeViewModel
     public required string FullName { get; init; }
     public string? Email { get; init; }
     public required string TicketTypeName { get; init; }
+
+    /// <summary>Null with general admission.</summary>
+    public SeatLabel? Seat { get; init; }
+
     public DateTime PurchasedAt { get; init; }
     public DateTime? CheckedInAt { get; init; }
 }
@@ -174,6 +186,7 @@ public class CheckInResultViewModel
     public string? EventTitle { get; init; }
     public DateTime? EventStartDate { get; init; }
     public string? TicketTypeName { get; init; }
+    public SeatLabel? Seat { get; init; }
     public string? AttendeeName { get; init; }
     public DateTime? CheckedInAt { get; init; }
 }

@@ -54,6 +54,10 @@
                         <div class="border rounded-3 p-3 h-100 text-center">
                             <img src="@ticket.QrCodeDataUri" class="qr-code" alt="@L["QR code for ticket {0}", ticket.Code]" />
                             <div class="fw-semibold mt-2">@ticket.TicketTypeName</div>
+                            @if (ticket.Seat is not null)
+                            {
+                                <div>@L.Seat(ticket.Seat)</div>
+                            }
                             <div class="text-secondary small">
                                 @if (ticket.DiscountAmount > 0)
                                 {

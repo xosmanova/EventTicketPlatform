@@ -12,5 +12,8 @@ public class Venue
     public decimal? Latitude { get; set; }
     public decimal? Longitude { get; set; }
 
+    /// <summary>The seating plan. Empty for venues that only have general admission.</summary>
+    public ICollection<SeatSection> SeatSections { get; set; } = new List<SeatSection>();
+
     public ICollection<Event> Events { get; set; } = new List<Event>();
 }

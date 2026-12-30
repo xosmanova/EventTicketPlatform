@@ -58,6 +58,7 @@ public class SalesService(AppDbContext db) : ISalesService
                     FullName = t.Order.User.FullName,
                     Email = t.Order.User.Email,
                     TicketTypeName = t.TicketType.Name,
+                    Seat = t.SeatSection == null ? null : new SeatLabel(t.SeatSection, t.SeatRow!, t.SeatNumber!.Value),
                     PurchasedAt = t.Order.CreatedAt.AddHours(BakuTime.UtcOffsetHours),
                     CheckedInAt = t.CheckedInAt == null ? null : t.CheckedInAt.Value.AddHours(BakuTime.UtcOffsetHours)
                 })

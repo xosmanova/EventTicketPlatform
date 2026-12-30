@@ -18,7 +18,11 @@ public record EventTicketsDto(
 /// <param name="Code">The text to show as a QR code at the entrance.</param>
 /// <param name="Price">The amount paid, after the discount.</param>
 /// <param name="DiscountAmount">What the discount code took off the original price.</param>
-public record TicketDto(string Code, string TicketType, decimal Price, decimal DiscountAmount, bool IsCheckedIn);
+/// <param name="Seat">Null with general admission.</param>
+public record TicketDto(
+    string Code, string TicketType, decimal Price, decimal DiscountAmount, bool IsCheckedIn, SeatDto? Seat);
+
+public record SeatDto(string Section, string Row, int Number);
 
 public record InvalidEventTicketsDto(
     string Title,
@@ -42,4 +46,5 @@ public record CheckedInTicketDto(
     DateTimeOffset StartsAt,
     string TicketType,
     string AttendeeName,
-    DateTimeOffset? CheckedInAt);
+    DateTimeOffset? CheckedInAt,
+    SeatDto? Seat);

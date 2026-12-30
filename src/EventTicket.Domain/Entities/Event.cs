@@ -14,6 +14,11 @@ public class Event
     public string? RejectionReason { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    /// <summary>
+    /// Buyers choose seats of the venue's seating plan. Otherwise the event has general admission.
+    /// </summary>
+    public bool HasReservedSeating { get; set; }
+
     public int CategoryId { get; set; }
     public Category Category { get; set; } = null!;
 

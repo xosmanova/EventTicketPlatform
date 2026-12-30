@@ -17,6 +17,7 @@
                     <th scope="col">@L["City"]</th>
                     <th scope="col">@L["Address"]</th>
                     <th scope="col" class="text-end">@L["Capacity"]</th>
+                    <th scope="col">@L["Seating plan"]</th>
                     <th scope="col" class="text-end">@L["Events"]</th>
                     <th scope="col"><span class="visually-hidden">@L["Actions"]</span></th>
                 </tr>
@@ -29,6 +30,8 @@
                         <td>@item.City</td>
                         <td>@item.Address</td>
                         <td class="text-end">@item.Capacity.ToString("N0")</td>
+                        <td><a asp-controller="SeatingPlan" asp-action="Index" asp-route-id="@item.Id"
+                               aria-label="@L["Seating plan: {0}", item.Name]">@(item.SeatCount > 0 ? L["Seats: {0:N0}", item.SeatCount] : L["Add"])</a></td>
                         <td class="text-end">@item.EventCount</td>
                         <td><partial name="_EditDeleteButtons" model="(item.Id, item.EventCount == 0)" /></td>
                     </tr>

@@ -58,7 +58,13 @@
                 {
                     <tr>
                         <td><a asp-controller="Events" asp-action="Details" asp-route-id="@ticket.EventId">@ticket.EventTitle</a></td>
-                        <td>@ticket.TicketTypeName</td>
+                        <td>
+                            @ticket.TicketTypeName
+                            @if (ticket.Seat is not null)
+                            {
+                                <div class="text-secondary small">@L.Seat(ticket.Seat)</div>
+                            }
+                        </td>
                         <td class="text-end text-nowrap">@ticket.UnitPrice.ToAzn()</td>
                         <td class="text-end text-nowrap">@(ticket.DiscountAmount > 0 ? $"−{ticket.DiscountAmount.ToAzn()}" : "–")</td>
                         <td class="text-end text-nowrap">@ticket.PaidPrice.ToAzn()</td>

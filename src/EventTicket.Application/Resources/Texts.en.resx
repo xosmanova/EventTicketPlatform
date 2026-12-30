@@ -30,6 +30,15 @@
   <data name="A percentage cannot be higher than 100." xml:space="preserve">
     <value>A percentage cannot be higher than 100.</value>
   </data>
+  <data name="A seating plan can have at most {0} rows." xml:space="preserve">
+    <value>A seating plan can have at most {0} rows.</value>
+  </data>
+  <data name="A seating plan can have at most {0} seats." xml:space="preserve">
+    <value>A seating plan can have at most {0} seats.</value>
+  </data>
+  <data name="A section can have at most {0} rows." xml:space="preserve">
+    <value>A section can have at most {0} rows.</value>
+  </data>
   <data name="A ticket type that has been ordered cannot be deleted." xml:space="preserve">
     <value>A ticket type that has been ordered cannot be deleted.</value>
   </data>
@@ -57,6 +66,9 @@
   <data name="Add" xml:space="preserve">
     <value>Add</value>
   </data>
+  <data name="Add a section" xml:space="preserve">
+    <value>Add a section</value>
+  </data>
   <data name="Add a ticket type" xml:space="preserve">
     <value>Add a ticket type</value>
   </data>
@@ -65,6 +77,12 @@
   </data>
   <data name="Add discount code" xml:space="preserve">
     <value>Add discount code</value>
+  </data>
+  <data name="Add row" xml:space="preserve">
+    <value>Add row</value>
+  </data>
+  <data name="Add the ticket types first. Then choose here which rows they are for." xml:space="preserve">
+    <value>Add the ticket types first. Then choose here which rows they are for.</value>
   </data>
   <data name="Add to calendar" xml:space="preserve">
     <value>Add to calendar</value>
@@ -150,8 +168,17 @@
   <data name="Back to orders" xml:space="preserve">
     <value>Back to orders</value>
   </data>
+  <data name="Back to ticket types" xml:space="preserve">
+    <value>Back to ticket types</value>
+  </data>
+  <data name="Back to venues" xml:space="preserve">
+    <value>Back to venues</value>
+  </data>
   <data name="Bad Request" xml:space="preserve">
     <value>Bad Request</value>
+  </data>
+  <data name="Balcony" xml:space="preserve">
+    <value>Balcony</value>
   </data>
   <data name="Bar chart of revenue per day. The same numbers are in the table below." xml:space="preserve">
     <value>Bar chart of revenue per day. The same numbers are in the table below.</value>
@@ -164,6 +191,9 @@
   </data>
   <data name="Browse events" xml:space="preserve">
     <value>Browse events</value>
+  </data>
+  <data name="Buy seats" xml:space="preserve">
+    <value>Buy seats</value>
   </data>
   <data name="Buy tickets" xml:space="preserve">
     <value>Buy tickets</value>
@@ -239,6 +269,18 @@
   </data>
   <data name="Choose a venue." xml:space="preserve">
     <value>Choose a venue.</value>
+  </data>
+  <data name="Choose at least one seat." xml:space="preserve">
+    <value>Choose at least one seat.</value>
+  </data>
+  <data name="Choose rows" xml:space="preserve">
+    <value>Choose rows</value>
+  </data>
+  <data name="Choose the ticket type of every row. Rows without a ticket type are not on sale." xml:space="preserve">
+    <value>Choose the ticket type of every row. Rows without a ticket type are not on sale.</value>
+  </data>
+  <data name="Choose your seats" xml:space="preserve">
+    <value>Choose your seats</value>
   </data>
   <data name="Choose…" xml:space="preserve">
     <value>Choose…</value>
@@ -338,6 +380,12 @@
   </data>
   <data name="Delete this item?" xml:space="preserve">
     <value>Delete this item?</value>
+  </data>
+  <data name="Delete this row?" xml:space="preserve">
+    <value>Delete this row?</value>
+  </data>
+  <data name="Delete this section with all its rows?" xml:space="preserve">
+    <value>Delete this section with all its rows?</value>
   </data>
   <data name="Delete this ticket type?" xml:space="preserve">
     <value>Delete this ticket type?</value>
@@ -447,6 +495,9 @@
   <data name="Enter both the latitude and the longitude, or leave both empty." xml:space="preserve">
     <value>Enter both the latitude and the longitude, or leave both empty.</value>
   </data>
+  <data name="Enter the number of tickets." xml:space="preserve">
+    <value>Enter the number of tickets.</value>
+  </data>
   <data name="Enter your email address and we will send you a link to choose a new one." xml:space="preserve">
     <value>Enter your email address and we will send you a link to choose a new one.</value>
   </data>
@@ -522,6 +573,9 @@
   <data name="Forgot your password?" xml:space="preserve">
     <value>Forgot your password?</value>
   </data>
+  <data name="Free" xml:space="preserve">
+    <value>Free</value>
+  </data>
   <data name="From" xml:space="preserve">
     <value>From</value>
   </data>
@@ -534,6 +588,9 @@
   <data name="Full price" xml:space="preserve">
     <value>Full price</value>
   </data>
+  <data name="General admission" xml:space="preserve">
+    <value>General admission</value>
+  </data>
   <data name="Get directions" xml:space="preserve">
     <value>Get directions</value>
   </data>
@@ -545,6 +602,12 @@
   </data>
   <data name="Go to the home page" xml:space="preserve">
     <value>Go to the home page</value>
+  </data>
+  <data name="Held by someone else" xml:space="preserve">
+    <value>Held by someone else</value>
+  </data>
+  <data name="Held for you for another" xml:space="preserve">
+    <value>Held for you for another</value>
   </data>
   <data name="Hello {0}," xml:space="preserve">
     <value>Hello {0},</value>
@@ -690,6 +753,9 @@
   <data name="No reviews found." xml:space="preserve">
     <value>No reviews found.</value>
   </data>
+  <data name="No seats selected yet." xml:space="preserve">
+    <value>No seats selected yet.</value>
+  </data>
   <data name="No tickets have been sold yet." xml:space="preserve">
     <value>No tickets have been sold yet.</value>
   </data>
@@ -702,8 +768,20 @@
   <data name="Not Found" xml:space="preserve">
     <value>Not Found</value>
   </data>
+  <data name="Not on sale" xml:space="preserve">
+    <value>Not on sale</value>
+  </data>
   <data name="Nothing arrived after a few minutes? Check your spam folder." xml:space="preserve">
     <value>Nothing arrived after a few minutes? Check your spam folder.</value>
+  </data>
+  <data name="Number of rows" xml:space="preserve">
+    <value>Number of rows</value>
+  </data>
+  <data name="Number of seats" xml:space="preserve">
+    <value>Number of seats</value>
+  </data>
+  <data name="One minute left to buy your seats." xml:space="preserve">
+    <value>One minute left to buy your seats.</value>
   </data>
   <data name="One or more validation errors occurred." xml:space="preserve">
     <value>One or more validation errors occurred.</value>
@@ -870,6 +948,12 @@
   <data name="Remember me" xml:space="preserve">
     <value>Remember me</value>
   </data>
+  <data name="Remove {0}" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
   <data name="Reply" xml:space="preserve">
     <value>Reply</value>
   </data>
@@ -881,6 +965,12 @@
   </data>
   <data name="Resend confirmation email" xml:space="preserve">
     <value>Resend confirmation email</value>
+  </data>
+  <data name="Reserved seating is only possible at venues with a seating plan. You choose the rows of every ticket type after saving." xml:space="preserve">
+    <value>Reserved seating is only possible at venues with a seating plan. You choose the rows of every ticket type after saving.</value>
+  </data>
+  <data name="Reserved seating: buyers choose their seats" xml:space="preserve">
+    <value>Reserved seating: buyers choose their seats</value>
   </data>
   <data name="Reset password" xml:space="preserve">
     <value>Reset password</value>
@@ -921,6 +1011,12 @@
   <data name="Role.User" xml:space="preserve">
     <value>User</value>
   </data>
+  <data name="Row" xml:space="preserve">
+    <value>Row</value>
+  </data>
+  <data name="Row {0}" xml:space="preserve">
+    <value>Row {0}</value>
+  </data>
   <data name="Sales" xml:space="preserve">
     <value>Sales</value>
   </data>
@@ -957,8 +1053,53 @@
   <data name="Search events by title" xml:space="preserve">
     <value>Search events by title</value>
   </data>
+  <data name="Seat" xml:space="preserve">
+    <value>Seat</value>
+  </data>
+  <data name="Seat map" xml:space="preserve">
+    <value>Seat map</value>
+  </data>
+  <data name="Seating" xml:space="preserve">
+    <value>Seating</value>
+  </data>
+  <data name="Seating plan" xml:space="preserve">
+    <value>Seating plan</value>
+  </data>
+  <data name="Seating plan: {0}" xml:space="preserve">
+    <value>Seating plan: {0}</value>
+  </data>
+  <data name="Seats" xml:space="preserve">
+    <value>Seats</value>
+  </data>
+  <data name="Seats here are sold for an event that has not ended, so they cannot be renamed or removed." xml:space="preserve">
+    <value>Seats here are sold for an event that has not ended, so they cannot be renamed or removed.</value>
+  </data>
+  <data name="Seats per row" xml:space="preserve">
+    <value>Seats per row</value>
+  </data>
+  <data name="Seats sold" xml:space="preserve">
+    <value>Seats sold</value>
+  </data>
+  <data name="Seats: {0:N0}" xml:space="preserve">
+    <value>Seats: {0:N0}</value>
+  </data>
+  <data name="Seats: {0}" xml:space="preserve">
+    <value>Seats: {0}</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Section</value>
+  </data>
+  <data name="Section name" xml:space="preserve">
+    <value>Section name</value>
+  </data>
   <data name="See all events" xml:space="preserve">
     <value>See all events</value>
+  </data>
+  <data name="Select a seat to hold it for {0} minutes. On a keyboard, move with the arrow keys and select with Enter or Space." xml:space="preserve">
+    <value>Select a seat to hold it for {0} minutes. On a keyboard, move with the arrow keys and select with Enter or Space.</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>Selected</value>
   </data>
   <data name="Send link" xml:space="preserve">
     <value>Send link</value>
@@ -984,14 +1125,23 @@
   <data name="Sold out" xml:space="preserve">
     <value>Sold out</value>
   </data>
+  <data name="Some ticket types have no seats yet. Choose their rows to sell them." xml:space="preserve">
+    <value>Some ticket types have no seats yet. Choose their rows to sell them.</value>
+  </data>
   <data name="Somebody else changed this account at the same time. Try again." xml:space="preserve">
     <value>Somebody else changed this account at the same time. Try again.</value>
+  </data>
+  <data name="Someone else has just selected this seat. Choose another one." xml:space="preserve">
+    <value>Someone else has just selected this seat. Choose another one.</value>
   </data>
   <data name="Something went wrong" xml:space="preserve">
     <value>Something went wrong</value>
   </data>
   <data name="Sorry, this ticket type is sold out." xml:space="preserve">
     <value>Sorry, this ticket type is sold out.</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>Stage</value>
   </data>
   <data name="Standard" xml:space="preserve">
     <value>Standard</value>
@@ -1028,6 +1178,9 @@
   </data>
   <data name="The camera could not be started. Allow camera access, or enter the code by hand. The camera only works over HTTPS or on localhost." xml:space="preserve">
     <value>The camera could not be started. Allow camera access, or enter the code by hand. The camera only works over HTTPS or on localhost.</value>
+  </data>
+  <data name="The capacity cannot be lower than {0}, the number of seats in the seating plan." xml:space="preserve">
+    <value>The capacity cannot be lower than {0}, the number of seats in the seating plan.</value>
   </data>
   <data name="The capacity cannot be lower than {0}, the number of tickets for &quot;{1}&quot;." xml:space="preserve">
     <value>The capacity cannot be lower than {0}, the number of tickets for "{1}".</value>
@@ -1161,6 +1314,24 @@
   <data name="The role was changed." xml:space="preserve">
     <value>The role was changed.</value>
   </data>
+  <data name="The rows are called 1, 2, 3 and so on. You can change every row afterwards." xml:space="preserve">
+    <value>The rows are called 1, 2, 3 and so on. You can change every row afterwards.</value>
+  </data>
+  <data name="The rows were saved." xml:space="preserve">
+    <value>The rows were saved.</value>
+  </data>
+  <data name="The seat could not be changed. Try again." xml:space="preserve">
+    <value>The seat could not be changed. Try again.</value>
+  </data>
+  <data name="The seating cannot be changed after tickets have been sold, and an event with reserved seating cannot move to another venue." xml:space="preserve">
+    <value>The seating cannot be changed after tickets have been sold, and an event with reserved seating cannot move to another venue.</value>
+  </data>
+  <data name="The seating plan or the ticket types have changed. Check the rows and save again." xml:space="preserve">
+    <value>The seating plan or the ticket types have changed. Check the rows and save again.</value>
+  </data>
+  <data name="The seating plan was saved." xml:space="preserve">
+    <value>The seating plan was saved.</value>
+  </data>
   <data name="The selected category does not exist." xml:space="preserve">
     <value>The selected category does not exist.</value>
   </data>
@@ -1179,6 +1350,9 @@
   <data name="The ticket could not be checked. Reload the page and try again." xml:space="preserve">
     <value>The ticket could not be checked. Reload the page and try again.</value>
   </data>
+  <data name="The ticket type of a row with sold seats cannot be changed." xml:space="preserve">
+    <value>The ticket type of a row with sold seats cannot be changed.</value>
+  </data>
   <data name="The ticket type was added." xml:space="preserve">
     <value>The ticket type was added.</value>
   </data>
@@ -1187,6 +1361,9 @@
   </data>
   <data name="The ticket type was saved." xml:space="preserve">
     <value>The ticket type was saved.</value>
+  </data>
+  <data name="The time is up for {0}. Select the seat again if it is still free." xml:space="preserve">
+    <value>The time is up for {0}. Select the seat again if it is still free.</value>
   </data>
   <data name="The value '{0}' is not valid for {1}." xml:space="preserve">
     <value>The value '{0}' is not valid for {1}.</value>
@@ -1269,6 +1446,9 @@
   <data name="This event has no ticket types yet." xml:space="preserve">
     <value>This event has no ticket types yet.</value>
   </data>
+  <data name="This event has reserved seating. Choose your seats on the seat map of the event page." xml:space="preserve">
+    <value>This event has reserved seating. Choose your seats on the seat map of the event page.</value>
+  </data>
   <data name="This event is already cancelled or has ended." xml:space="preserve">
     <value>This event is already cancelled or has ended.</value>
   </data>
@@ -1293,6 +1473,15 @@
   <data name="This link is not valid or has expired. Ask for a new one." xml:space="preserve">
     <value>This link is not valid or has expired. Ask for a new one.</value>
   </data>
+  <data name="This seat has just been sold. Choose another one." xml:space="preserve">
+    <value>This seat has just been sold. Choose another one.</value>
+  </data>
+  <data name="This seat is not on sale." xml:space="preserve">
+    <value>This seat is not on sale.</value>
+  </data>
+  <data name="This section already has a row with this name." xml:space="preserve">
+    <value>This section already has a row with this name.</value>
+  </data>
   <data name="This ticket code does not exist." xml:space="preserve">
     <value>This ticket code does not exist.</value>
   </data>
@@ -1305,8 +1494,17 @@
   <data name="This ticket's order is not paid." xml:space="preserve">
     <value>This ticket's order is not paid.</value>
   </data>
+  <data name="This venue already has a section with this name." xml:space="preserve">
+    <value>This venue already has a section with this name.</value>
+  </data>
   <data name="This venue cannot be deleted because events use it." xml:space="preserve">
     <value>This venue cannot be deleted because events use it.</value>
+  </data>
+  <data name="This venue has no seating plan, so all its events have general admission." xml:space="preserve">
+    <value>This venue has no seating plan, so all its events have general admission.</value>
+  </data>
+  <data name="This venue has no seating plan, so the event needs general admission." xml:space="preserve">
+    <value>This venue has no seating plan, so the event needs general admission.</value>
   </data>
   <data name="Ticket" xml:space="preserve">
     <value>Ticket</value>
@@ -1467,6 +1665,9 @@
   <data name="Where" xml:space="preserve">
     <value>Where</value>
   </data>
+  <data name="Whole section" xml:space="preserve">
+    <value>Whole section</value>
+  </data>
   <data name="Write a review" xml:space="preserve">
     <value>Write a review</value>
   </data>
@@ -1490,6 +1691,9 @@
   </data>
   <data name="You can review this event after it has ended." xml:space="preserve">
     <value>You can review this event after it has ended.</value>
+  </data>
+  <data name="You can select at most {0} seats at a time." xml:space="preserve">
+    <value>You can select at most {0} seats at a time.</value>
   </data>
   <data name="You cannot change your own role." xml:space="preserve">
     <value>You cannot change your own role.</value>
@@ -1584,6 +1788,12 @@
   <data name="Your review:" xml:space="preserve">
     <value>Your review:</value>
   </data>
+  <data name="Your seats" xml:space="preserve">
+    <value>Your seats</value>
+  </data>
+  <data name="Your seats are no longer reserved for you. Choose them again on the seat map." xml:space="preserve">
+    <value>Your seats are no longer reserved for you. Choose them again on the seat map.</value>
+  </data>
   <data name="Your tickets for {0}" xml:space="preserve">
     <value>Your tickets for {0}</value>
   </data>
@@ -1592,6 +1802,9 @@
   </data>
   <data name="{0:N0} events" xml:space="preserve">
     <value>{0:N0} events</value>
+  </data>
+  <data name="{0:N0} of at most {1:N0} seats" xml:space="preserve">
+    <value>{0:N0} of at most {1:N0} seats</value>
   </data>
   <data name="{0:N0} order" xml:space="preserve">
     <value>{0:N0} order</value>
@@ -1610,6 +1823,18 @@
   </data>
   <data name="{0} holds {1} people, but the event would have {2} tickets in total." xml:space="preserve">
     <value>{0} holds {1} people, but the event would have {2} tickets in total.</value>
+  </data>
+  <data name="{0} holds {1} people, but the seating plan would have {2} seats." xml:space="preserve">
+    <value>{0} holds {1} people, but the seating plan would have {2} seats.</value>
+  </data>
+  <data name="{0} is free again." xml:space="preserve">
+    <value>{0} is free again.</value>
+  </data>
+  <data name="{0} is no longer available." xml:space="preserve">
+    <value>{0} is no longer available.</value>
+  </data>
+  <data name="{0} is selected." xml:space="preserve">
+    <value>{0} is selected.</value>
   </data>
   <data name="{0} left" xml:space="preserve">
     <value>{0} left</value>
@@ -1655,5 +1880,8 @@
   </data>
   <data name="{0} was rejected" xml:space="preserve">
     <value>{0} was rejected</value>
+  </data>
+  <data name="{0}, row {1}, seat {2}" xml:space="preserve">
+    <value>{0}, row {1}, seat {2}</value>
   </data>
 </root>

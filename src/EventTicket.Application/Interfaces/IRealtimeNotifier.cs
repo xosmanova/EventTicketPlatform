@@ -9,6 +9,9 @@ public interface IRealtimeNotifier
     /// <summary>Tickets were sold or refunded, or the manager changed the ticket types.</summary>
     void TicketsChanged(int eventId);
 
+    /// <summary>A seat was selected or given back, so only the seat maps change and not the sales.</summary>
+    void SeatsChanged(int eventId);
+
     void TicketCheckedIn(int eventId);
 
     /// <summary>A manager created an event or changed one, so it waits for approval.</summary>

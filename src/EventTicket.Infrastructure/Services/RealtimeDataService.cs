@@ -9,17 +9,25 @@ namespace EventTicket.Infrastructure.Services;
 
 public class RealtimeDataService(AppDbContext db, TimeProvider timeProvider) : IRealtimeDataService
 {
-    public Task<EventAvailabilityDto?> GetAvailabilityAsync(int eventId, CancellationToken cancellationToken)
+    public async Task<EventAvailabilityDto?> GetAvailabilityAsync(int eventId, CancellationToken cancellationToken)
     {
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
-        return db.Events
+        var ev = await db.Events
             .Where(e => e.Id == eventId)
-            .Select(e => new EventAvailabilityDto(
-                e.Id,
-                e.Status == EventStatus.Approved && e.StartDate > now,
-                e.TicketTypes.Select(t => new TicketTypeAvailabilityDto(t.Id, t.Quantity - t.SoldCount)).ToList()))
+            .Select(e => new
+            {
+                e.HasReservedSeating,
+                IsOnSale = e.Status == EventStatus.Approved && e.StartDate > now,
+                TicketTypes = e.TicketTypes.Select(t => new TicketTypeAvailabilityDto(t.Id, t.Quantity - t.SoldCount)).ToList()
+            })
             .SingleOrDefaultAsync(cancellationToken);
+
+        return ev is null
+            ? null
+            : new EventAvailabilityDto(
+                eventId, ev.IsOnSale, ev.TicketTypes,
+                ev.HasReservedSeating ? await db.GetSeatsAsync(eventId, now, cancellationToken) : null);
     }
 
     public Task<EventSalesDto?> GetSalesAsync(int eventId, string? managerId, CancellationToken cancellationToken) =>

@@ -53,6 +53,9 @@ public class AdminOrderService(
                         EventId = t.TicketType.EventId,
                         EventTitle = t.TicketType.Event.Title,
                         TicketTypeName = t.TicketType.Name,
+                        Seat = t.SeatSection == null
+                            ? null
+                            : new SeatLabel(t.SeatSection, t.SeatRow!, t.SeatNumber!.Value),
                         UnitPrice = t.UnitPrice,
                         DiscountAmount = t.DiscountAmount,
                         Code = t.Code,

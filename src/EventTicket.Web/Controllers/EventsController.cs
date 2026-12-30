@@ -12,6 +12,7 @@ namespace EventTicket.Web.Controllers;
 public class EventsController(
     IEventService eventService,
     IOrderService orderService,
+    ISeatService seatService,
     IReviewService reviewService,
     ICalendarService calendarService,
     IAccountService accountService,
@@ -101,6 +102,7 @@ public class EventsController(
         if (model is not null)
         {
             model.MustConfirmEmail = CurrentUserId is { } userId && !await accountService.IsEmailConfirmedAsync(userId);
+            model.SeatMap = model.HasReservedSeating ? await seatService.GetMapAsync(id, CurrentUserId) : null;
             model.Reviews = await reviewService.GetForEventAsync(id, reviewsPage, ReviewsPerPage, CurrentUserId);
         }
 

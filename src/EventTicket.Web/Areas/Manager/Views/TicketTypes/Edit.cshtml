@@ -25,7 +25,14 @@
         </div>
         <div class="col-md-6">
             <label asp-for="Form.Quantity" class="form-label"></label>
-            <input asp-for="Form.Quantity" type="number" min="@Math.Max(1, Model.SoldCount)" class="form-control" />
+            @if (Model.HasReservedSeating)
+            {
+                <div class="form-control-plaintext">@Model.Form.Quantity · <a asp-controller="Seating" asp-action="Index" asp-route-eventId="@Model.EventId">@L["Choose rows"]</a></div>
+            }
+            else
+            {
+                <input asp-for="Form.Quantity" type="number" min="@Math.Max(1, Model.SoldCount)" class="form-control" data-val-required="@L["Enter the number of tickets."]" />
+            }
             <div class="form-text">@L["{0} already sold.", Model.SoldCount]</div>
             <span asp-validation-for="Form.Quantity" class="text-danger small"></span>
         </div>

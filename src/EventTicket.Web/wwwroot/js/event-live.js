@@ -47,6 +47,11 @@
             }
         }
         update();
+
+        // For seat-map.js, on the pages of events with reserved seating.
+        if (availability !== null && availability.seats) {
+            document.dispatchEvent(new CustomEvent('seatschanged', { detail: availability.seats }));
+        }
     }
 
     box.addEventListener('change', updateButton);

@@ -85,6 +85,7 @@ public class DbSeeder(
 
         var events = DemoData.CreateEvents(managers, today);
         db.Events.AddRange(events);
+        db.EventSeatRows.AddRange(DemoData.CreateSeatRows(events));
         db.Orders.AddRange(DemoData.CreateOrders(events, customers, today));
         db.Reviews.AddRange(DemoData.CreateReviews(events, customers));
         await db.SaveChangesAsync();

@@ -46,8 +46,12 @@ public class EmailTemplates(IAppLinks links, IStringLocalizer<Texts> texts)
         var rows = EventRows(order.EventTitle, order.StartDate, order.VenueName, order.City);
         rows.Add((texts["Order"], $"#{order.OrderId}"));
         rows.AddRange(order.Tickets
+            .Where(t => t.Seat is null)
             .GroupBy(t => (t.TicketTypeName, t.UnitPrice))
             .Select(g => ($"{g.Count()} × {g.Key.TicketTypeName}", g.Sum(t => t.UnitPrice).ToAzn())));
+        rows.AddRange(order.Tickets
+            .Where(t => t.Seat is not null)
+            .Select(t => ($"{texts.Seat(t.Seat!)} ({t.TicketTypeName})", t.UnitPrice.ToAzn())));
         if (order.DiscountCode is not null)
         {
             rows.Add((texts["Discount code {0}", order.DiscountCode], $"-{order.Discount.ToAzn()}"));

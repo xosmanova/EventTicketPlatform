@@ -18,6 +18,8 @@ public class RealtimeNotifier : IRealtimeNotifier
 
     public void TicketsChanged(int eventId) => Enqueue((s, token) => s.TicketsChangedAsync(eventId, token));
 
+    public void SeatsChanged(int eventId) => Enqueue((s, token) => s.AvailabilityChangedAsync(eventId, token));
+
     public void TicketCheckedIn(int eventId) => Enqueue((s, token) => s.SalesChangedAsync(eventId, token));
 
     public void EventSubmitted(int eventId, bool isNew) =>

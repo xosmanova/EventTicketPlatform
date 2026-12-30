@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using EventTicket.Application.Common;
 using EventTicket.Domain.Enums;
 
 namespace EventTicket.Application.ViewModels;
@@ -91,6 +92,9 @@ public class VenueViewModel
     public required string Address { get; init; }
     public int Capacity { get; init; }
     public int EventCount { get; init; }
+
+    /// <summary>0 when the venue has no seating plan.</summary>
+    public int SeatCount { get; init; }
 }
 
 public class VenueFormViewModel
@@ -164,6 +168,10 @@ public class AdminOrderTicketViewModel
     public int EventId { get; init; }
     public required string EventTitle { get; init; }
     public required string TicketTypeName { get; init; }
+
+    /// <summary>Null with general admission.</summary>
+    public SeatLabel? Seat { get; init; }
+
     public decimal UnitPrice { get; init; }
     public decimal DiscountAmount { get; init; }
     public decimal PaidPrice => UnitPrice - DiscountAmount;

@@ -30,6 +30,15 @@
   <data name="A percentage cannot be higher than 100." xml:space="preserve">
     <value>Процент не может быть больше 100.</value>
   </data>
+  <data name="A seating plan can have at most {0} rows." xml:space="preserve">
+    <value>В схеме зала может быть не более {0} рядов.</value>
+  </data>
+  <data name="A seating plan can have at most {0} seats." xml:space="preserve">
+    <value>В схеме зала может быть не более {0} мест.</value>
+  </data>
+  <data name="A section can have at most {0} rows." xml:space="preserve">
+    <value>В секторе может быть не более {0} рядов.</value>
+  </data>
   <data name="A ticket type that has been ordered cannot be deleted." xml:space="preserve">
     <value>Тип билета, который уже заказывали, нельзя удалить.</value>
   </data>
@@ -57,6 +66,9 @@
   <data name="Add" xml:space="preserve">
     <value>Добавить</value>
   </data>
+  <data name="Add a section" xml:space="preserve">
+    <value>Добавить сектор</value>
+  </data>
   <data name="Add a ticket type" xml:space="preserve">
     <value>Добавить тип билета</value>
   </data>
@@ -65,6 +77,12 @@
   </data>
   <data name="Add discount code" xml:space="preserve">
     <value>Добавить промокод</value>
+  </data>
+  <data name="Add row" xml:space="preserve">
+    <value>Добавить ряд</value>
+  </data>
+  <data name="Add the ticket types first. Then choose here which rows they are for." xml:space="preserve">
+    <value>Сначала добавьте типы билетов. Затем выберите здесь, для каких рядов они предназначены.</value>
   </data>
   <data name="Add to calendar" xml:space="preserve">
     <value>Добавить в календарь</value>
@@ -150,8 +168,17 @@
   <data name="Back to orders" xml:space="preserve">
     <value>К заказам</value>
   </data>
+  <data name="Back to ticket types" xml:space="preserve">
+    <value>Назад к типам билетов</value>
+  </data>
+  <data name="Back to venues" xml:space="preserve">
+    <value>Назад к площадкам</value>
+  </data>
   <data name="Bad Request" xml:space="preserve">
     <value>Неверный запрос</value>
+  </data>
+  <data name="Balcony" xml:space="preserve">
+    <value>Балкон</value>
   </data>
   <data name="Bar chart of revenue per day. The same numbers are in the table below." xml:space="preserve">
     <value>Столбчатая диаграмма выручки по дням. Те же данные есть в таблице ниже.</value>
@@ -164,6 +191,9 @@
   </data>
   <data name="Browse events" xml:space="preserve">
     <value>Смотреть мероприятия</value>
+  </data>
+  <data name="Buy seats" xml:space="preserve">
+    <value>Купить места</value>
   </data>
   <data name="Buy tickets" xml:space="preserve">
     <value>Купить билеты</value>
@@ -239,6 +269,18 @@
   </data>
   <data name="Choose a venue." xml:space="preserve">
     <value>Выберите площадку.</value>
+  </data>
+  <data name="Choose at least one seat." xml:space="preserve">
+    <value>Выберите хотя бы одно место.</value>
+  </data>
+  <data name="Choose rows" xml:space="preserve">
+    <value>Выбрать ряды</value>
+  </data>
+  <data name="Choose the ticket type of every row. Rows without a ticket type are not on sale." xml:space="preserve">
+    <value>Выберите тип билета для каждого ряда. Ряды без типа билета не продаются.</value>
+  </data>
+  <data name="Choose your seats" xml:space="preserve">
+    <value>Выберите места</value>
   </data>
   <data name="Choose…" xml:space="preserve">
     <value>Выберите…</value>
@@ -338,6 +380,12 @@
   </data>
   <data name="Delete this item?" xml:space="preserve">
     <value>Удалить этот элемент?</value>
+  </data>
+  <data name="Delete this row?" xml:space="preserve">
+    <value>Удалить этот ряд?</value>
+  </data>
+  <data name="Delete this section with all its rows?" xml:space="preserve">
+    <value>Удалить этот сектор со всеми рядами?</value>
   </data>
   <data name="Delete this ticket type?" xml:space="preserve">
     <value>Удалить этот тип билета?</value>
@@ -447,6 +495,9 @@
   <data name="Enter both the latitude and the longitude, or leave both empty." xml:space="preserve">
     <value>Укажите и широту, и долготу или оставьте оба поля пустыми.</value>
   </data>
+  <data name="Enter the number of tickets." xml:space="preserve">
+    <value>Введите количество билетов.</value>
+  </data>
   <data name="Enter your email address and we will send you a link to choose a new one." xml:space="preserve">
     <value>Введите адрес почты, и мы отправим ссылку для выбора нового пароля.</value>
   </data>
@@ -522,6 +573,9 @@
   <data name="Forgot your password?" xml:space="preserve">
     <value>Забыли пароль?</value>
   </data>
+  <data name="Free" xml:space="preserve">
+    <value>Свободно</value>
+  </data>
   <data name="From" xml:space="preserve">
     <value>С даты</value>
   </data>
@@ -534,6 +588,9 @@
   <data name="Full price" xml:space="preserve">
     <value>Полная цена</value>
   </data>
+  <data name="General admission" xml:space="preserve">
+    <value>Свободная рассадка</value>
+  </data>
   <data name="Get directions" xml:space="preserve">
     <value>Проложить маршрут</value>
   </data>
@@ -545,6 +602,12 @@
   </data>
   <data name="Go to the home page" xml:space="preserve">
     <value>На главную</value>
+  </data>
+  <data name="Held by someone else" xml:space="preserve">
+    <value>Выбрано другим покупателем</value>
+  </data>
+  <data name="Held for you for another" xml:space="preserve">
+    <value>Забронировано за вами, осталось:</value>
   </data>
   <data name="Hello {0}," xml:space="preserve">
     <value>Здравствуйте, {0}!</value>
@@ -690,6 +753,9 @@
   <data name="No reviews found." xml:space="preserve">
     <value>Отзывы не найдены.</value>
   </data>
+  <data name="No seats selected yet." xml:space="preserve">
+    <value>Места ещё не выбраны.</value>
+  </data>
   <data name="No tickets have been sold yet." xml:space="preserve">
     <value>Билеты ещё не проданы.</value>
   </data>
@@ -702,8 +768,20 @@
   <data name="Not Found" xml:space="preserve">
     <value>Не найдено</value>
   </data>
+  <data name="Not on sale" xml:space="preserve">
+    <value>Не продаётся</value>
+  </data>
   <data name="Nothing arrived after a few minutes? Check your spam folder." xml:space="preserve">
     <value>Письмо не пришло через несколько минут? Проверьте папку «Спам».</value>
+  </data>
+  <data name="Number of rows" xml:space="preserve">
+    <value>Количество рядов</value>
+  </data>
+  <data name="Number of seats" xml:space="preserve">
+    <value>Количество мест</value>
+  </data>
+  <data name="One minute left to buy your seats." xml:space="preserve">
+    <value>Осталась одна минута, чтобы купить места.</value>
   </data>
   <data name="One or more validation errors occurred." xml:space="preserve">
     <value>Обнаружены ошибки проверки данных.</value>
@@ -870,6 +948,12 @@
   <data name="Remember me" xml:space="preserve">
     <value>Запомнить меня</value>
   </data>
+  <data name="Remove {0}" xml:space="preserve">
+    <value>Убрать: {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Переименовать</value>
+  </data>
   <data name="Reply" xml:space="preserve">
     <value>Ответить</value>
   </data>
@@ -881,6 +965,12 @@
   </data>
   <data name="Resend confirmation email" xml:space="preserve">
     <value>Отправить письмо ещё раз</value>
+  </data>
+  <data name="Reserved seating is only possible at venues with a seating plan. You choose the rows of every ticket type after saving." xml:space="preserve">
+    <value>Места по билетам возможны только на площадках со схемой зала. Ряды для каждого типа билета вы выберете после сохранения.</value>
+  </data>
+  <data name="Reserved seating: buyers choose their seats" xml:space="preserve">
+    <value>Места по билетам: покупатели выбирают места</value>
   </data>
   <data name="Reset password" xml:space="preserve">
     <value>Сброс пароля</value>
@@ -921,6 +1011,12 @@
   <data name="Role.User" xml:space="preserve">
     <value>Пользователь</value>
   </data>
+  <data name="Row" xml:space="preserve">
+    <value>Ряд</value>
+  </data>
+  <data name="Row {0}" xml:space="preserve">
+    <value>Ряд {0}</value>
+  </data>
   <data name="Sales" xml:space="preserve">
     <value>Продажи</value>
   </data>
@@ -957,8 +1053,53 @@
   <data name="Search events by title" xml:space="preserve">
     <value>Поиск мероприятий по названию</value>
   </data>
+  <data name="Seat" xml:space="preserve">
+    <value>Место</value>
+  </data>
+  <data name="Seat map" xml:space="preserve">
+    <value>Схема зала</value>
+  </data>
+  <data name="Seating" xml:space="preserve">
+    <value>Рассадка</value>
+  </data>
+  <data name="Seating plan" xml:space="preserve">
+    <value>Схема зала</value>
+  </data>
+  <data name="Seating plan: {0}" xml:space="preserve">
+    <value>Схема зала: {0}</value>
+  </data>
+  <data name="Seats" xml:space="preserve">
+    <value>Места</value>
+  </data>
+  <data name="Seats here are sold for an event that has not ended, so they cannot be renamed or removed." xml:space="preserve">
+    <value>Места здесь проданы на мероприятие, которое ещё не закончилось, поэтому их нельзя переименовать или удалить.</value>
+  </data>
+  <data name="Seats per row" xml:space="preserve">
+    <value>Мест в ряду</value>
+  </data>
+  <data name="Seats sold" xml:space="preserve">
+    <value>Места проданы</value>
+  </data>
+  <data name="Seats: {0:N0}" xml:space="preserve">
+    <value>Мест: {0:N0}</value>
+  </data>
+  <data name="Seats: {0}" xml:space="preserve">
+    <value>Места: {0}</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Сектор</value>
+  </data>
+  <data name="Section name" xml:space="preserve">
+    <value>Название сектора</value>
+  </data>
   <data name="See all events" xml:space="preserve">
     <value>Все мероприятия</value>
+  </data>
+  <data name="Select a seat to hold it for {0} minutes. On a keyboard, move with the arrow keys and select with Enter or Space." xml:space="preserve">
+    <value>Выберите место, и оно будет забронировано на {0} минут. На клавиатуре перемещайтесь стрелками и выбирайте клавишей Enter или пробелом.</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>Выбрано</value>
   </data>
   <data name="Send link" xml:space="preserve">
     <value>Отправить ссылку</value>
@@ -984,14 +1125,23 @@
   <data name="Sold out" xml:space="preserve">
     <value>Билеты распроданы</value>
   </data>
+  <data name="Some ticket types have no seats yet. Choose their rows to sell them." xml:space="preserve">
+    <value>У некоторых типов билетов ещё нет мест. Выберите для них ряды, чтобы продавать их.</value>
+  </data>
   <data name="Somebody else changed this account at the same time. Try again." xml:space="preserve">
     <value>Этот аккаунт одновременно изменил кто-то другой. Попробуйте ещё раз.</value>
+  </data>
+  <data name="Someone else has just selected this seat. Choose another one." xml:space="preserve">
+    <value>Это место только что выбрал кто-то другой. Выберите другое.</value>
   </data>
   <data name="Something went wrong" xml:space="preserve">
     <value>Что-то пошло не так</value>
   </data>
   <data name="Sorry, this ticket type is sold out." xml:space="preserve">
     <value>К сожалению, билеты этого типа распроданы.</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>Сцена</value>
   </data>
   <data name="Standard" xml:space="preserve">
     <value>Стандарт</value>
@@ -1028,6 +1178,9 @@
   </data>
   <data name="The camera could not be started. Allow camera access, or enter the code by hand. The camera only works over HTTPS or on localhost." xml:space="preserve">
     <value>Не удалось включить камеру. Разрешите доступ к камере или введите код вручную. Камера работает только по HTTPS или на localhost.</value>
+  </data>
+  <data name="The capacity cannot be lower than {0}, the number of seats in the seating plan." xml:space="preserve">
+    <value>Вместимость не может быть меньше {0} — числа мест в схеме зала.</value>
   </data>
   <data name="The capacity cannot be lower than {0}, the number of tickets for &quot;{1}&quot;." xml:space="preserve">
     <value>Вместимость не может быть меньше {0} – числа билетов на «{1}».</value>
@@ -1161,6 +1314,24 @@
   <data name="The role was changed." xml:space="preserve">
     <value>Роль изменена.</value>
   </data>
+  <data name="The rows are called 1, 2, 3 and so on. You can change every row afterwards." xml:space="preserve">
+    <value>Ряды называются 1, 2, 3 и так далее. Потом каждый ряд можно изменить.</value>
+  </data>
+  <data name="The rows were saved." xml:space="preserve">
+    <value>Ряды сохранены.</value>
+  </data>
+  <data name="The seat could not be changed. Try again." xml:space="preserve">
+    <value>Не удалось изменить место. Попробуйте ещё раз.</value>
+  </data>
+  <data name="The seating cannot be changed after tickets have been sold, and an event with reserved seating cannot move to another venue." xml:space="preserve">
+    <value>После продажи билетов нельзя изменить рассадку, а мероприятие с местами по билетам нельзя перенести на другую площадку.</value>
+  </data>
+  <data name="The seating plan or the ticket types have changed. Check the rows and save again." xml:space="preserve">
+    <value>Схема зала или типы билетов изменились. Проверьте ряды и сохраните ещё раз.</value>
+  </data>
+  <data name="The seating plan was saved." xml:space="preserve">
+    <value>Схема зала сохранена.</value>
+  </data>
   <data name="The selected category does not exist." xml:space="preserve">
     <value>Выбранная категория не существует.</value>
   </data>
@@ -1179,6 +1350,9 @@
   <data name="The ticket could not be checked. Reload the page and try again." xml:space="preserve">
     <value>Не удалось проверить билет. Обновите страницу и попробуйте ещё раз.</value>
   </data>
+  <data name="The ticket type of a row with sold seats cannot be changed." xml:space="preserve">
+    <value>Нельзя изменить тип билета у ряда, в котором есть проданные места.</value>
+  </data>
   <data name="The ticket type was added." xml:space="preserve">
     <value>Тип билета добавлен.</value>
   </data>
@@ -1187,6 +1361,9 @@
   </data>
   <data name="The ticket type was saved." xml:space="preserve">
     <value>Тип билета сохранён.</value>
+  </data>
+  <data name="The time is up for {0}. Select the seat again if it is still free." xml:space="preserve">
+    <value>Время истекло: {0}. Выберите место снова, если оно ещё свободно.</value>
   </data>
   <data name="The value '{0}' is not valid for {1}." xml:space="preserve">
     <value>Значение «{0}» недопустимо для поля «{1}».</value>
@@ -1269,6 +1446,9 @@
   <data name="This event has no ticket types yet." xml:space="preserve">
     <value>У этого мероприятия пока нет типов билетов.</value>
   </data>
+  <data name="This event has reserved seating. Choose your seats on the seat map of the event page." xml:space="preserve">
+    <value>На этом мероприятии места по билетам. Выберите места на схеме зала на странице мероприятия.</value>
+  </data>
   <data name="This event is already cancelled or has ended." xml:space="preserve">
     <value>Это мероприятие уже отменено или завершилось.</value>
   </data>
@@ -1293,6 +1473,15 @@
   <data name="This link is not valid or has expired. Ask for a new one." xml:space="preserve">
     <value>Эта ссылка недействительна или устарела. Запросите новую.</value>
   </data>
+  <data name="This seat has just been sold. Choose another one." xml:space="preserve">
+    <value>Это место только что продано. Выберите другое.</value>
+  </data>
+  <data name="This seat is not on sale." xml:space="preserve">
+    <value>Это место не продаётся.</value>
+  </data>
+  <data name="This section already has a row with this name." xml:space="preserve">
+    <value>В этом секторе уже есть ряд с таким названием.</value>
+  </data>
   <data name="This ticket code does not exist." xml:space="preserve">
     <value>Такого кода билета не существует.</value>
   </data>
@@ -1305,8 +1494,17 @@
   <data name="This ticket's order is not paid." xml:space="preserve">
     <value>Заказ с этим билетом не оплачен.</value>
   </data>
+  <data name="This venue already has a section with this name." xml:space="preserve">
+    <value>На этой площадке уже есть сектор с таким названием.</value>
+  </data>
   <data name="This venue cannot be deleted because events use it." xml:space="preserve">
     <value>Эту площадку нельзя удалить, так как она используется в мероприятиях.</value>
+  </data>
+  <data name="This venue has no seating plan, so all its events have general admission." xml:space="preserve">
+    <value>У этой площадки нет схемы зала, поэтому на всех её мероприятиях свободная рассадка.</value>
+  </data>
+  <data name="This venue has no seating plan, so the event needs general admission." xml:space="preserve">
+    <value>У этой площадки нет схемы зала, поэтому на мероприятии должна быть свободная рассадка.</value>
   </data>
   <data name="Ticket" xml:space="preserve">
     <value>Билет</value>
@@ -1467,6 +1665,9 @@
   <data name="Where" xml:space="preserve">
     <value>Где</value>
   </data>
+  <data name="Whole section" xml:space="preserve">
+    <value>Весь сектор</value>
+  </data>
   <data name="Write a review" xml:space="preserve">
     <value>Написать отзыв</value>
   </data>
@@ -1490,6 +1691,9 @@
   </data>
   <data name="You can review this event after it has ended." xml:space="preserve">
     <value>Оставить отзыв можно после окончания мероприятия.</value>
+  </data>
+  <data name="You can select at most {0} seats at a time." xml:space="preserve">
+    <value>Одновременно можно выбрать не более {0} мест.</value>
   </data>
   <data name="You cannot change your own role." xml:space="preserve">
     <value>Нельзя изменить собственную роль.</value>
@@ -1584,6 +1788,12 @@
   <data name="Your review:" xml:space="preserve">
     <value>Ваш отзыв:</value>
   </data>
+  <data name="Your seats" xml:space="preserve">
+    <value>Ваши места</value>
+  </data>
+  <data name="Your seats are no longer reserved for you. Choose them again on the seat map." xml:space="preserve">
+    <value>Ваши места больше не забронированы за вами. Выберите их снова на схеме зала.</value>
+  </data>
   <data name="Your tickets for {0}" xml:space="preserve">
     <value>Ваши билеты: {0}</value>
   </data>
@@ -1592,6 +1802,9 @@
   </data>
   <data name="{0:N0} events" xml:space="preserve">
     <value>Мероприятий: {0:N0}</value>
+  </data>
+  <data name="{0:N0} of at most {1:N0} seats" xml:space="preserve">
+    <value>{0:N0} мест из {1:N0} возможных</value>
   </data>
   <data name="{0:N0} order" xml:space="preserve">
     <value>Заказов: {0:N0}</value>
@@ -1610,6 +1823,18 @@
   </data>
   <data name="{0} holds {1} people, but the event would have {2} tickets in total." xml:space="preserve">
     <value>Вместимость площадки «{0}» – {1}, а билетов на мероприятие было бы {2}.</value>
+  </data>
+  <data name="{0} holds {1} people, but the seating plan would have {2} seats." xml:space="preserve">
+    <value>{0} вмещает {1} человек, но в схеме зала было бы {2} мест.</value>
+  </data>
+  <data name="{0} is free again." xml:space="preserve">
+    <value>{0}: место снова свободно.</value>
+  </data>
+  <data name="{0} is no longer available." xml:space="preserve">
+    <value>{0}: место больше недоступно.</value>
+  </data>
+  <data name="{0} is selected." xml:space="preserve">
+    <value>{0}: место выбрано.</value>
   </data>
   <data name="{0} left" xml:space="preserve">
     <value>Осталось: {0}</value>
@@ -1655,5 +1880,8 @@
   </data>
   <data name="{0} was rejected" xml:space="preserve">
     <value>Мероприятие отклонено: {0}</value>
+  </data>
+  <data name="{0}, row {1}, seat {2}" xml:space="preserve">
+    <value>{0}, ряд {1}, место {2}</value>
   </data>
 </root>

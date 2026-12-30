@@ -1,0 +1,101 @@
+@model EventDetailsViewModel
+@using System.Text.Json
+@{
+    var map = Model.SeatMap!;
+    var isLoggedIn = User.Identity?.IsAuthenticated == true;
+    var canSelect = isLoggedIn && !Model.MustConfirmEmail;
+    var types = Model.TicketTypes.Index().ToDictionary(t => t.Item.Id, t => (t.Item.Name, t.Item.Price, Color: t.Index % SeatTypeColors.Count));
+    string Json(object value) => JsonSerializer.Serialize(value, JsonSerializerOptions.Web);
+}
+
+<section id="seats" class="card mt-4">
+    <form asp-controller="Seats" asp-action="Buy" asp-route-id="@Model.Id" method="post" class="card-body" data-submit-once>
+        <h2 class="h4 card-title">@L["Choose your seats"]</h2>
+        <div id="purchase" hidden="@Model.IsSoldOut">
+            @if (!canSelect)
+            {
+                <div class="mb-3"><partial name="_BuyerRequirements" /></div>
+            }
+            <div class="row g-4">
+                <div class="@(canSelect ? "col-lg-8" : "col-12")">
+                    <ul class="seat-legend list-unstyled small" aria-hidden="true">
+                        <li><span class="seat" data-status="free"></span> @L["Free"]</li>
+                        <li><span class="seat" data-status="selected"></span> @L["Selected"]</li>
+                        <li><span class="seat" data-status="held"></span> @L["Held by someone else"]</li>
+                        <li><span class="seat" data-status="sold"></span> @L["Sold"]</li>
+                    </ul>
+                    @if (canSelect)
+                    {
+                        <p id="seat-help" class="text-secondary small">@L["Select a seat to hold it for {0} minutes. On a keyboard, move with the arrow keys and select with Enter or Space.", (int)SeatRules.HoldDuration.TotalMinutes]</p>
+                    }
+                    <div id="seat-map" class="seat-map" role="group" aria-label="@L["Seat map"]" aria-describedby="@(canSelect ? "seat-help" : null)"
+                         data-can-select="@(canSelect ? "true" : "false")"
+                         data-state="@Json(map.State)"
+                         data-selected="@Json(map.Selected)"
+                         data-hold-url="@Url.Action("Hold", "Seats", new { id = Model.Id })"
+                         data-release-url="@Url.Action("Release", "Seats", new { id = Model.Id })"
+                         data-login-url="@Url.Action("Login", "Account", new { returnUrl = Url.Action("Details", new { id = Model.Id }) })"
+                         data-label="@L["{0}, row {1}, seat {2}"]"
+                         data-status-free="@L["Free"]"
+                         data-status-selected="@L["Selected"]"
+                         data-status-held="@L["Held by someone else"]"
+                         data-status-sold="@L["Sold"]"
+                         data-status-off="@L["Not on sale"]"
+                         data-text-selected="@L["{0} is selected."]"
+                         data-text-released="@L["{0} is free again."]"
+                         data-text-expired="@L["The time is up for {0}. Select the seat again if it is still free."]"
+                         data-text-lost="@L["{0} is no longer available."]"
+                         data-text-remove="@L["Remove {0}"]"
+                         data-text-minute="@L["One minute left to buy your seats."]"
+                         data-text-none="@L["Choose at least one seat."]"
+                         data-text-error="@L["The seat could not be changed. Try again."]">
+                        <div class="seat-map-content">
+                            <div class="seat-stage">@L["Stage"]</div>
+                            @foreach (var part in map.Sections)
+                            {
+                                <div class="seat-section" role="group" aria-label="@part.Name" data-section="@part.Name">
+                                    <h3 class="h6 text-center">@part.Name</h3>
+                                    @foreach (var row in part.Rows)
+                                    {
+                                        (string Name, decimal Price, int Color)? type = row.TicketTypeId is { } typeId ? types[typeId] : null;
+                                        <div class="seat-row @(type is null ? "" : $"seat-type-{type.Value.Color}")" role="group" aria-label="@L["Row {0}", row.Name]"
+                                             data-row="@row.Name" data-type="@type?.Name" data-price="@type?.Price.ToAzn()">
+                                            <span class="seat-row-name" aria-hidden="true">@row.Name</span>
+                                            <span class="seat-row-seats">
+                                                @foreach (var seat in row.Seats)
+                                                {<button type="button" class="seat" tabindex="-1" data-seat="@seat.Id">@seat.Number</button>}
+                                            </span>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    @if (canSelect)
+                    {
+                        <div class="seat-bar">
+                            <div id="seat-time" hidden>@L["Held for you for another"] <strong id="seat-countdown" class="text-nowrap" role="timer"></strong></div>
+                            <div id="seat-message" class="small" role="status"></div>
+                        </div>
+                    }
+                </div>
+                @if (canSelect)
+                {
+                    <div class="col-lg-4">
+                        <div class="seat-summary">
+                            <h3 class="h5">@L["Your seats"]</h3>
+                            <p id="seat-none" class="text-secondary">@L["No seats selected yet."]</p>
+                            <div id="seat-selection" hidden>
+                                <ul id="seat-list" class="list-group mb-3"></ul>
+                                <p class="d-flex justify-content-between"><span>@L["Price"]</span> <strong id="seat-total"></strong></p>
+                            </div>
+                            <partial name="_DiscountCode" />
+                            <button type="submit" id="buy-button" class="btn btn-primary w-100">@L["Buy seats"]</button>
+                            <p class="text-secondary small mt-2 mb-0">@L["Demo checkout: no payment is taken."]</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </form>
+</section>

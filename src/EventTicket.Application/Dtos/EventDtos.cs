@@ -36,6 +36,7 @@ public record EventSummaryDto(
     decimal? MinPrice,
     bool IsSoldOut);
 
+/// <param name="HasReservedSeating">Buyers have to choose their seats on the website. The API cannot sell them.</param>
 public record EventDetailsDto(
     int Id,
     string Title,
@@ -48,6 +49,7 @@ public record EventDetailsDto(
     DateTimeOffset StartsAt,
     DateTimeOffset EndsAt,
     bool IsOnSale,
+    bool HasReservedSeating,
     IReadOnlyList<TicketTypeDto> TicketTypes);
 
 public record TicketTypeDto(int Id, string Name, decimal Price, int Remaining);

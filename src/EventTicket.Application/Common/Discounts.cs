@@ -22,16 +22,28 @@ public static class Discounts
     }
 
     /// <summary>
-    /// Divides an order's discount over its tickets. The parts add up to exactly the discount,
-    /// so some tickets can get 0.01 AZN more than others.
+    /// Divides an order's discount over its tickets in proportion to their prices. The parts add up to exactly the
+    /// discount, so of tickets with the same price some can get 0.01 AZN more than others. No part is more than its price.
     /// </summary>
-    public static IReadOnlyList<decimal> Split(decimal discount, int ticketCount)
+    public static IReadOnlyList<decimal> Split(decimal discount, IReadOnlyList<decimal> prices)
     {
-        var cents = (long)(discount * 100);
-        var (perTicket, rest) = Math.DivRem(cents, ticketCount);
+        var total = prices.Sum();
+        if (total == 0)
+        {
+            return prices.Select(_ => 0m).ToList();
+        }
 
-        return Enumerable.Range(0, ticketCount)
-            .Select(i => (perTicket + (i < rest ? 1 : 0)) / 100m)
-            .ToList();
+        // Rounds the running total up and not the single parts, so the rounding never adds up to a difference.
+        var parts = new List<decimal>(prices.Count);
+        decimal priceSoFar = 0, discountSoFar = 0;
+        foreach (var price in prices)
+        {
+            priceSoFar += price;
+            var next = decimal.Ceiling(discount * 100 * priceSoFar / total) / 100;
+            parts.Add(next - discountSoFar);
+            discountSoFar = next;
+        }
+
+        return parts;
     }
 }

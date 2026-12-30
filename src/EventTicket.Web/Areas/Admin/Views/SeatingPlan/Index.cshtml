@@ -1,0 +1,114 @@
+@model SeatingPlanViewModel
+@{
+    ViewData["Title"] = L["Seating plan: {0}", Model.VenueName];
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+    <div>
+        <h1 class="h2 mb-1">@L["Seating plan"]</h1>
+        <div class="text-secondary">@Model.VenueName · @L["{0:N0} of at most {1:N0} seats", Model.SeatCount, Math.Min(Model.Capacity, SeatRules.MaxSeatsPerVenue)]</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-controller="Venues" asp-action="Index">@L["Back to venues"]</a>
+</div>
+
+@if (Model.Sections.Count == 0)
+{
+    <div class="alert alert-secondary">@L["This venue has no seating plan, so all its events have general admission."]</div>
+}
+
+@foreach (var part in Model.Sections)
+{
+    var isSold = part.Rows.Any(r => r.IsSold);
+    <section class="card mb-4">
+        <div class="card-header bg-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <form asp-action="RenameSection" asp-route-id="@Model.VenueId" asp-route-sectionId="@part.Id" method="post" class="d-flex gap-2">
+                <input name="Name" value="@part.Name" aria-label="@L["Section name"]" class="form-control form-control-sm fw-semibold"
+                       required maxlength="@SeatRules.MaxSectionNameLength" readonly="@isSold" />
+                @if (!isSold)
+                {
+                    <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">@L["Rename"]</button>
+                }
+            </form>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-secondary small">@L["Seats: {0:N0}", part.SeatCount]</span>
+                @if (!isSold)
+                {
+                    <form asp-action="DeleteSection" asp-route-id="@Model.VenueId" asp-route-sectionId="@part.Id" method="post"
+                          data-confirm="@L["Delete this section with all its rows?"]">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">@L["Delete"]</button>
+                    </form>
+                }
+            </div>
+        </div>
+        <ul class="list-group list-group-flush">
+            @foreach (var row in part.Rows)
+            {
+                <li class="list-group-item d-flex flex-wrap gap-2">
+                    <form asp-action="UpdateRow" asp-route-id="@Model.VenueId" asp-route-rowId="@row.Id" method="post" class="seat-row-form">
+                        <label class="input-group input-group-sm">
+                            <span class="input-group-text">@L["Row"]</span>
+                            <input name="Name" value="@row.Name" class="form-control" required maxlength="@SeatRules.MaxRowNameLength" readonly="@row.IsSold" />
+                        </label>
+                        <label class="input-group input-group-sm">
+                            <span class="input-group-text">@L["Seats"]</span>
+                            <input name="SeatCount" value="@row.SeatCount" type="number" min="1" max="@SeatRules.MaxSeatsPerRow" class="form-control" required />
+                        </label>
+                        <button type="submit" class="btn btn-sm btn-outline-primary">@L["Save"]</button>
+                    </form>
+                    @if (row.IsSold)
+                    {
+                        <span class="badge text-bg-secondary align-self-center">@L["Seats sold"]</span>
+                    }
+                    else
+                    {
+                        <form asp-action="DeleteRow" asp-route-id="@Model.VenueId" asp-route-rowId="@row.Id" method="post" data-confirm="@L["Delete this row?"]">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">@L["Delete"]</button>
+                        </form>
+                    }
+                </li>
+            }
+            <li class="list-group-item">
+                <form asp-action="AddRow" asp-route-id="@Model.VenueId" asp-route-sectionId="@part.Id" method="post" class="seat-row-form">
+                    <label class="input-group input-group-sm">
+                        <span class="input-group-text">@L["Row"]</span>
+                        <input name="Name" class="form-control" required maxlength="@SeatRules.MaxRowNameLength" />
+                    </label>
+                    <label class="input-group input-group-sm">
+                        <span class="input-group-text">@L["Seats"]</span>
+                        <input name="SeatCount" type="number" min="1" max="@SeatRules.MaxSeatsPerRow" class="form-control" required />
+                    </label>
+                    <button type="submit" class="btn btn-sm btn-primary">@L["Add row"]</button>
+                </form>
+            </li>
+        </ul>
+    </section>
+}
+
+<form asp-action="AddSection" asp-route-id="@Model.VenueId" method="post" class="card card-body" data-submit-once>
+    <h2 class="h5">@L["Add a section"]</h2>
+    <p class="text-secondary small">@L["The rows are called 1, 2, 3 and so on. You can change every row afterwards."]</p>
+    <div class="row g-3">
+        <div class="col-md-5">
+            <label asp-for="NewSection.Name" class="form-label"></label>
+            <input asp-for="NewSection.Name" class="form-control" placeholder="@L["Balcony"]" />
+            <span asp-validation-for="NewSection.Name" class="text-danger small"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="NewSection.RowCount" class="form-label"></label>
+            <input asp-for="NewSection.RowCount" type="number" min="1" max="@SeatRules.MaxRowsPerSection" class="form-control" />
+            <span asp-validation-for="NewSection.RowCount" class="text-danger small"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="NewSection.SeatsPerRow" class="form-label"></label>
+            <input asp-for="NewSection.SeatsPerRow" type="number" min="1" max="@SeatRules.MaxSeatsPerRow" class="form-control" />
+            <span asp-validation-for="NewSection.SeatsPerRow" class="text-danger small"></span>
+        </div>
+        <div class="col-md-2 d-grid align-items-end">
+            <button type="submit" class="btn btn-primary">@L["Add"]</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
