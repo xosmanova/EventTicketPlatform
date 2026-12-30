@@ -267,6 +267,9 @@
   <data name="Choose a venue." xml:space="preserve">
     <value>Choose a venue.</value>
   </data>
+  <data name="Choose at least one seat." xml:space="preserve">
+    <value>Choose at least one seat.</value>
+  </data>
   <data name="Choose rows" xml:space="preserve">
     <value>Choose rows</value>
   </data>
@@ -1089,6 +1092,9 @@
   <data name="Somebody else changed this account at the same time. Try again." xml:space="preserve">
     <value>Somebody else changed this account at the same time. Try again.</value>
   </data>
+  <data name="Someone else has just selected this seat. Choose another one." xml:space="preserve">
+    <value>Someone else has just selected this seat. Choose another one.</value>
+  </data>
   <data name="Something went wrong" xml:space="preserve">
     <value>Something went wrong</value>
   </data>
@@ -1392,6 +1398,9 @@
   <data name="This event has no ticket types yet." xml:space="preserve">
     <value>This event has no ticket types yet.</value>
   </data>
+  <data name="This event has reserved seating. Choose your seats on the seat map of the event page." xml:space="preserve">
+    <value>This event has reserved seating. Choose your seats on the seat map of the event page.</value>
+  </data>
   <data name="This event is already cancelled or has ended." xml:space="preserve">
     <value>This event is already cancelled or has ended.</value>
   </data>
@@ -1415,6 +1424,12 @@
   </data>
   <data name="This link is not valid or has expired. Ask for a new one." xml:space="preserve">
     <value>This link is not valid or has expired. Ask for a new one.</value>
+  </data>
+  <data name="This seat has just been sold. Choose another one." xml:space="preserve">
+    <value>This seat has just been sold. Choose another one.</value>
+  </data>
+  <data name="This seat is not on sale." xml:space="preserve">
+    <value>This seat is not on sale.</value>
   </data>
   <data name="This section already has a row with this name." xml:space="preserve">
     <value>This section already has a row with this name.</value>
@@ -1629,6 +1644,9 @@
   <data name="You can review this event after it has ended." xml:space="preserve">
     <value>You can review this event after it has ended.</value>
   </data>
+  <data name="You can select at most {0} seats at a time." xml:space="preserve">
+    <value>You can select at most {0} seats at a time.</value>
+  </data>
   <data name="You cannot change your own role." xml:space="preserve">
     <value>You cannot change your own role.</value>
   </data>
@@ -1721,6 +1739,9 @@
   </data>
   <data name="Your review:" xml:space="preserve">
     <value>Your review:</value>
+  </data>
+  <data name="Your seats are no longer reserved for you. Choose them again on the seat map." xml:space="preserve">
+    <value>Your seats are no longer reserved for you. Choose them again on the seat map.</value>
   </data>
   <data name="Your tickets for {0}" xml:space="preserve">
     <value>Your tickets for {0}</value>

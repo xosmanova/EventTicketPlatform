@@ -267,6 +267,9 @@
   <data name="Choose a venue." xml:space="preserve">
     <value>Məkan seçin.</value>
   </data>
+  <data name="Choose at least one seat." xml:space="preserve">
+    <value>Ən azı bir yer seçin.</value>
+  </data>
   <data name="Choose rows" xml:space="preserve">
     <value>Sıraları seç</value>
   </data>
@@ -1089,6 +1092,9 @@
   <data name="Somebody else changed this account at the same time. Try again." xml:space="preserve">
     <value>Bu hesabı eyni anda başqası dəyişdi. Yenidən cəhd edin.</value>
   </data>
+  <data name="Someone else has just selected this seat. Choose another one." xml:space="preserve">
+    <value>Bu yeri indicə başqası seçib. Başqasını seçin.</value>
+  </data>
   <data name="Something went wrong" xml:space="preserve">
     <value>Xəta baş verdi</value>
   </data>
@@ -1392,6 +1398,9 @@
   <data name="This event has no ticket types yet." xml:space="preserve">
     <value>Bu tədbirin hələ bilet növü yoxdur.</value>
   </data>
+  <data name="This event has reserved seating. Choose your seats on the seat map of the event page." xml:space="preserve">
+    <value>Bu tədbirdə yerlər nömrəlidir. Yerlərinizi tədbir səhifəsindəki zal planında seçin.</value>
+  </data>
   <data name="This event is already cancelled or has ended." xml:space="preserve">
     <value>Bu tədbir artıq ləğv edilib və ya bitib.</value>
   </data>
@@ -1415,6 +1424,12 @@
   </data>
   <data name="This link is not valid or has expired. Ask for a new one." xml:space="preserve">
     <value>Bu link yanlışdır və ya vaxtı bitib. Yenisini istəyin.</value>
+  </data>
+  <data name="This seat has just been sold. Choose another one." xml:space="preserve">
+    <value>Bu yer indicə satıldı. Başqasını seçin.</value>
+  </data>
+  <data name="This seat is not on sale." xml:space="preserve">
+    <value>Bu yer satışda deyil.</value>
   </data>
   <data name="This section already has a row with this name." xml:space="preserve">
     <value>Bu bölmədə bu adda sıra artıq var.</value>
@@ -1629,6 +1644,9 @@
   <data name="You can review this event after it has ended." xml:space="preserve">
     <value>Bu tədbirə bitdikdən sonra rəy yaza bilərsiniz.</value>
   </data>
+  <data name="You can select at most {0} seats at a time." xml:space="preserve">
+    <value>Eyni vaxtda ən çoxu {0} yer seçə bilərsiniz.</value>
+  </data>
   <data name="You cannot change your own role." xml:space="preserve">
     <value>Öz rolunuzu dəyişə bilməzsiniz.</value>
   </data>
@@ -1721,6 +1739,9 @@
   </data>
   <data name="Your review:" xml:space="preserve">
     <value>Rəyiniz:</value>
+  </data>
+  <data name="Your seats are no longer reserved for you. Choose them again on the seat map." xml:space="preserve">
+    <value>Yerləriniz artıq sizin üçün saxlanılmır. Onları zalın planında yenidən seçin.</value>
   </data>
   <data name="Your tickets for {0}" xml:space="preserve">
     <value>Biletləriniz: {0}</value>
