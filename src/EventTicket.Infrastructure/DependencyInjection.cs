@@ -53,6 +53,7 @@ public static class DependencyInjection
         services.AddSingleton<IFileStorage, LocalFileStorage>();
         services.AddScoped<IManagerEventService, ManagerEventService>();
         services.AddScoped<IManagerTicketTypeService, ManagerTicketTypeService>();
+        services.AddScoped<IEventSeatingService, EventSeatingService>();
         services.AddScoped<IDiscountCodeService, DiscountCodeService>();
         services.AddScoped<IManagerReviewService, ManagerReviewService>();
         services.AddScoped<IExportService, ExportService>();

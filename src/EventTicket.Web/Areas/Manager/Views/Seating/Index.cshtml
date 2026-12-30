@@ -1,0 +1,74 @@
+@model EventSeatingViewModel
+@{
+    ViewData["Title"] = L["Seats: {0}", Model.EventTitle];
+    var canEdit = Model.CanEdit && Model.TicketTypes.Count > 0;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+    <div>
+        <h1 class="h2 mb-1">@L["Seats"]</h1>
+        <div class="text-secondary">@Model.EventTitle · @Model.VenueName</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-controller="TicketTypes" asp-action="Index" asp-route-eventId="@Model.EventId">@L["Back to ticket types"]</a>
+</div>
+
+@if (!Model.CanEdit)
+{
+    <div class="alert alert-secondary">@L["This event is cancelled or has already started, so its ticket types cannot be changed."]</div>
+}
+else if (Model.TicketTypes.Count == 0)
+{
+    <div class="alert alert-warning">@L["Add the ticket types first. Then choose here which rows they are for."]</div>
+}
+else
+{
+    <p class="text-secondary">@L["Choose the ticket type of every row. Rows without a ticket type are not on sale."]</p>
+}
+
+<form asp-action="Index" asp-route-eventId="@Model.EventId" method="post" data-submit-once>
+    @foreach (var part in Model.Sections)
+    {
+        <fieldset class="card mb-4" data-seat-section disabled="@(!canEdit)">
+            <div class="card-header bg-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <legend class="h5 mb-0 w-auto float-none">@part.Name</legend>
+                <label class="d-flex align-items-center gap-2 small" data-whole-section hidden>
+                    <span class="text-nowrap">@L["Whole section"]</span>
+                    <select class="form-select form-select-sm">
+                        <option value="" selected disabled>@L["Choose…"]</option>
+                        <option value="">@L["Not on sale"]</option>
+                        @foreach (var type in Model.TicketTypes)
+                        {
+                            <option value="@type.Id">@type.Name · @type.Price.ToAzn()</option>
+                        }
+                    </select>
+                </label>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var row in part.Rows)
+                {
+                    <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <label for="row-@row.Id">@L["Row {0}", row.Name] <span class="text-secondary small">· @L["Seats: {0:N0}", row.SeatCount]</span></label>
+                        <div class="d-flex align-items-center gap-2">
+                            @if (row.IsSold)
+                            {
+                                <span class="badge text-bg-secondary">@L["Seats sold"]</span>
+                            }
+                            <select id="row-@row.Id" name="rows[@row.Id]" class="form-select form-select-sm w-auto" disabled="@row.IsSold">
+                                <option value="">@L["Not on sale"]</option>
+                                @foreach (var type in Model.TicketTypes)
+                                {
+                                    <option value="@type.Id" selected="@(type.Id == row.TicketTypeId)">@type.Name · @type.Price.ToAzn()</option>
+                                }
+                            </select>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </fieldset>
+    }
+    <button type="submit" class="btn btn-primary" disabled="@(!canEdit)">@L["Save"]</button>
+</form>
+
+@section Scripts {
+    <script src="~/js/event-seating.js" asp-append-version="true"></script>
+}

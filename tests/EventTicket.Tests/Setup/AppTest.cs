@@ -89,6 +89,49 @@ public abstract class AppTest : IDisposable
         });
     }
 
+    /// <summary>
+    /// Creates an event with reserved seating on sale. The section "Parterre" has the rows 1 and 2 with 6 seats each:
+    /// row 1 is "VIP" for 50 AZN and row 2 "Standard" for 20 AZN.
+    /// </summary>
+    protected async Task<SeatedEvent> CreateSeatedEventAsync()
+    {
+        var ev = await CreateEventAsync();
+
+        return await Db(async db =>
+        {
+            var section = new SeatSection
+            {
+                VenueId = ev.VenueId,
+                Name = "Parterre",
+                Position = 1,
+                Rows = Enumerable.Range(1, 2)
+                    .Select(row => new SeatRow
+                    {
+                        Name = $"{row}",
+                        Position = row,
+                        Seats = Enumerable.Range(1, 6).Select(number => new Seat { Number = number }).ToList()
+                    })
+                    .ToList()
+            };
+            var vip = new TicketType { EventId = ev.Id, Name = "VIP", Price = 50, Quantity = 6 };
+            db.AddRange(section, vip);
+            await db.SaveChangesAsync();
+
+            var (front, back) = (section.Rows.First(), section.Rows.Last());
+            db.EventSeatRows.AddRange(
+                new EventSeatRow { EventId = ev.Id, SeatRowId = front.Id, TicketTypeId = vip.Id },
+                new EventSeatRow { EventId = ev.Id, SeatRowId = back.Id, TicketTypeId = ev.TicketTypeId });
+            await db.SaveChangesAsync();
+            await db.Events.Where(e => e.Id == ev.Id).ExecuteUpdateAsync(s => s.SetProperty(e => e.HasReservedSeating, true));
+            await db.TicketTypes.Where(t => t.Id == ev.TicketTypeId).ExecuteUpdateAsync(s => s.SetProperty(t => t.Quantity, 6));
+
+            return new SeatedEvent(
+                ev, vip.Id, section.Id, front.Id, back.Id,
+                front.Seats.OrderBy(s => s.Number).Select(s => s.Id).ToList(),
+                back.Seats.OrderBy(s => s.Number).Select(s => s.Id).ToList());
+        });
+    }
+
     protected Task<OperationResult<OrderConfirmationDto>> TryBuyAsync(
         string userId, TestEvent ev, int quantity = 1, string? code = null) =>
         Call((IOrderService orders) => orders.BuyTicketsAsync(userId, ev.Id, ev.TicketTypeId, quantity, code));
@@ -172,6 +215,15 @@ public abstract class AppTest : IDisposable
 
     protected Task<EventStatus> EventStatusAsync(TestEvent ev) =>
         Db(db => db.Events.Where(e => e.Id == ev.Id).Select(e => e.Status).SingleAsync());
+}
+
+/// <param name="Vip">The ids of the seats in row 1.</param>
+/// <param name="Standard">The ids of the seats in row 2.</param>
+public record SeatedEvent(
+    TestEvent Event, int VipTypeId, int SectionId, int VipRowId, int StandardRowId,
+    IReadOnlyList<int> Vip, IReadOnlyList<int> Standard)
+{
+    public int Id => Event.Id;
 }
 
 public record TestEvent(int Id, int TicketTypeId, int VenueId, int CategoryId, string ManagerId, string Title);

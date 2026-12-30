@@ -28,6 +28,7 @@ public class ManagerTicketTypeService(
                 EventTitle = e.Title,
                 VenueName = e.Venue.Name,
                 VenueCapacity = e.Venue.Capacity,
+                HasReservedSeating = e.HasReservedSeating,
                 CanEdit = canEdit,
                 TicketTypes = e.TicketTypes
                     .AsQueryable()
@@ -50,6 +51,7 @@ public class ManagerTicketTypeService(
                 EventId = t.EventId,
                 EventTitle = t.Event.Title,
                 SoldCount = t.SoldCount,
+                HasReservedSeating = t.Event.HasReservedSeating,
                 CanEdit = editableEventIds.Contains(t.EventId),
                 Form = new TicketTypeFormViewModel { Name = t.Name, Price = t.Price, Quantity = t.Quantity }
             })
@@ -72,9 +74,21 @@ public class ManagerTicketTypeService(
             return OperationResult.Failure(ManagerEventRules.NotEditableMessage(texts));
         }
 
-        if (await CheckCapacityAsync(eventId, ticketTypeId: null, form.Quantity!.Value) is { } capacityError)
+        // With reserved seating, the type has no tickets until it gets rows.
+        var quantity = 0;
+        if (!await HasReservedSeatingAsync(eventId))
         {
-            return OperationResult.Failure(capacityError);
+            if (form.Quantity is not { } entered)
+            {
+                return OperationResult.Failure(texts["Enter the number of tickets."]);
+            }
+
+            if (await CheckCapacityAsync(eventId, ticketTypeId: null, entered) is { } capacityError)
+            {
+                return OperationResult.Failure(capacityError);
+            }
+
+            quantity = entered;
         }
 
         db.TicketTypes.Add(new TicketType
@@ -82,7 +96,7 @@ public class ManagerTicketTypeService(
             EventId = eventId,
             Name = form.Name.Trim(),
             Price = decimal.Round(form.Price!.Value, 2),
-            Quantity = form.Quantity.Value
+            Quantity = quantity
         });
 
         await db.SaveChangesAsync();
@@ -95,7 +109,6 @@ public class ManagerTicketTypeService(
     {
         var name = form.Name.Trim();
         var price = decimal.Round(form.Price!.Value, 2);
-        var quantity = form.Quantity!.Value;
         var editableEventIds = EditableEvents(managerId).Select(e => e.Id);
 
         var eventId = await OwnTicketTypes(managerId)
@@ -110,9 +123,23 @@ public class ManagerTicketTypeService(
         await using var transaction = await db.Database.BeginTransactionAsync();
         await db.LockEventAsync(eventId.Value);
 
-        if (await CheckCapacityAsync(eventId.Value, ticketTypeId, quantity) is { } capacityError)
+        int quantity;
+        if (await HasReservedSeatingAsync(eventId.Value))
         {
-            return OperationResult.Failure(capacityError);
+            // Only the rows change the number of tickets.
+            quantity = await db.TicketTypes.Where(t => t.Id == ticketTypeId).Select(t => t.Quantity).SingleOrDefaultAsync();
+        }
+        else if (form.Quantity is { } entered)
+        {
+            quantity = entered;
+            if (await CheckCapacityAsync(eventId.Value, ticketTypeId, quantity) is { } capacityError)
+            {
+                return OperationResult.Failure(capacityError);
+            }
+        }
+        else
+        {
+            return OperationResult.Failure(texts["Enter the number of tickets."]);
         }
 
         // The price stays fixed after the first sale. Tickets store their own price, so past revenue is safe either way.
@@ -199,6 +226,9 @@ public class ManagerTicketTypeService(
             ? null
             : await db.CheckVenueCapacityAsync(texts, ev.VenueId, ev.OtherTickets + quantity);
     }
+
+    private Task<bool> HasReservedSeatingAsync(int eventId) =>
+        db.Events.AnyAsync(e => e.Id == eventId && e.HasReservedSeating);
 
     private IQueryable<TicketType> OwnTicketTypes(string managerId) =>
         db.TicketTypes.Where(t => t.Event.ManagerId == managerId);

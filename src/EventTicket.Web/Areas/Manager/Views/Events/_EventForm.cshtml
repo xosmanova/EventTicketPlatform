@@ -38,6 +38,19 @@
             <span asp-validation-for="Form.EndDate" class="text-danger small"></span>
         </div>
     </div>
+    <fieldset id="seating" class="mb-3" data-venues="@string.Join(',', Model.Options.Venues.Where(v => v.HasSeatingPlan).Select(v => v.Id))">
+        <legend class="form-label fs-6">@L["Seating"]</legend>
+        <div class="form-check">
+            <input asp-for="Form.HasReservedSeating" type="radio" value="false" id="seating-general" class="form-check-input" />
+            <label for="seating-general" class="form-check-label">@L["General admission"]</label>
+        </div>
+        <div class="form-check">
+            <input asp-for="Form.HasReservedSeating" type="radio" value="true" id="seating-reserved" class="form-check-input" aria-describedby="seating-help" />
+            <label for="seating-reserved" class="form-check-label">@L["Reserved seating: buyers choose their seats"]</label>
+        </div>
+        <div id="seating-help" class="form-text">@L["Reserved seating is only possible at venues with a seating plan. You choose the rows of every ticket type after saving."]</div>
+        <span asp-validation-for="Form.HasReservedSeating" class="text-danger small"></span>
+    </fieldset>
     <div class="mb-3">
         <label for="image" class="form-label">@L["Image"]</label>
         @if (!string.IsNullOrEmpty(Model.ImageUrl))
