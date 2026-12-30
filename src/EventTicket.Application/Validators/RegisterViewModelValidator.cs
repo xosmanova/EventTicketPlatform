@@ -1,5 +1,7 @@
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Application.Validators;
 
@@ -8,11 +10,11 @@ namespace EventTicket.Application.Validators;
 
 public class RegisterViewModelValidator : AbstractValidator<RegisterViewModel>
 {
-    public RegisterViewModelValidator()
+    public RegisterViewModelValidator(IStringLocalizer<Texts> texts)
     {
         // [EmailAddress] also accepts addresses without a real domain, such as "name@host".
         RuleFor(m => m.Email)
             .Matches(@"^\s*[^@\s]+@[^@\s.]+(\.[^@\s.]+)+\s*$")
-            .WithMessage("Enter a complete email address, such as name@example.com.");
+            .WithMessage(_ => texts["Enter a complete email address, such as name@example.com."]);
     }
 }

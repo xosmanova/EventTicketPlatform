@@ -14,11 +14,11 @@ public class ReviewsController(IAdminReviewService reviewService) : AdminControl
 
     [HttpPost]
     public Task<IActionResult> Hide(int id, bool? isHidden, int pageNumber = 1) =>
-        SetHiddenAsync(id, true, "The review was hidden.", isHidden, pageNumber);
+        SetHiddenAsync(id, true, L["The review was hidden."], isHidden, pageNumber);
 
     [HttpPost]
     public Task<IActionResult> Unhide(int id, bool? isHidden, int pageNumber = 1) =>
-        SetHiddenAsync(id, false, "The review is visible again.", isHidden, pageNumber);
+        SetHiddenAsync(id, false, L["The review is visible again."], isHidden, pageNumber);
 
     /// <summary>The filter and page number are those of the list, so the admin returns to the same place.</summary>
     private async Task<IActionResult> SetHiddenAsync(int id, bool hide, string message, bool? isHidden, int pageNumber)

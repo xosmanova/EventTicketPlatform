@@ -45,7 +45,7 @@ public class EventsController(
             return NotFound();
         }
 
-        SetMessage(result, "The event was approved and is now on the public site.");
+        SetMessage(result, L["The event was approved and is now on the public site."]);
         return RedirectToAction(nameof(Pending));
     }
 
@@ -58,7 +58,7 @@ public class EventsController(
             return NotFound();
         }
 
-        SetMessage(result, "The event was rejected. The manager can see the reason.");
+        SetMessage(result, L["The event was rejected. The manager can see the reason."]);
         return RedirectToAction(nameof(Pending));
     }
 

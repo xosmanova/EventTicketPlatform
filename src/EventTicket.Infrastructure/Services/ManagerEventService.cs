@@ -1,15 +1,17 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, TimeProvider timeProvider) : IManagerEventService
+public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, TimeProvider timeProvider, IStringLocalizer<Texts> texts) : IManagerEventService
 {
     private const int DashboardEventCount = 5;
 
@@ -94,7 +96,7 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
 
         return IsEditable(ev)
             ? await SaveAsync(ev, form, image, transaction)
-            : OperationResult.Failure(ManagerEventRules.NotEditableMessage);
+            : OperationResult.Failure(ManagerEventRules.NotEditableMessage(texts));
     }
 
     private async Task<OperationResult> SaveAsync(
@@ -106,7 +108,7 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
         if (errors.Count == 0 && ev.Id != 0 && ev.VenueId != form.VenueId)
         {
             var totalTickets = await db.TicketTypes.Where(t => t.EventId == ev.Id).SumAsync(t => t.Quantity);
-            if (await db.CheckVenueCapacityAsync(form.VenueId!.Value, totalTickets) is { } capacityError)
+            if (await db.CheckVenueCapacityAsync(texts, form.VenueId!.Value, totalTickets) is { } capacityError)
             {
                 errors.Add(capacityError);
             }
@@ -117,11 +119,11 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
         {
             if (image.Length > ImageFile.MaxBytes)
             {
-                errors.Add($"The image cannot be larger than {ImageFile.MaxMegabytes} MB.");
+                errors.Add(texts["The image cannot be larger than {0} MB.", ImageFile.MaxMegabytes]);
             }
             else if ((extension = await ImageFile.DetectExtensionAsync(image.Content)) is null)
             {
-                errors.Add("The image must be a JPEG, PNG or WebP file.");
+                errors.Add(texts["The image must be a JPEG, PNG or WebP file."]);
             }
         }
 
@@ -180,22 +182,22 @@ public class ManagerEventService(AppDbContext db, IFileStorage fileStorage, Time
 
         if (form.StartDate <= BakuTime.FromUtc(UtcNow))
         {
-            errors.Add("The event must start in the future.");
+            errors.Add(texts["The event must start in the future."]);
         }
 
         if (form.EndDate <= form.StartDate)
         {
-            errors.Add("The event must end after it starts.");
+            errors.Add(texts["The event must end after it starts."]);
         }
 
         if (!await db.Categories.AnyAsync(c => c.Id == form.CategoryId))
         {
-            errors.Add("The selected category does not exist.");
+            errors.Add(texts["The selected category does not exist."]);
         }
 
         if (!await db.Venues.AnyAsync(v => v.Id == form.VenueId))
         {
-            errors.Add("The selected venue does not exist.");
+            errors.Add(texts["The selected venue does not exist."]);
         }
 
         return errors;

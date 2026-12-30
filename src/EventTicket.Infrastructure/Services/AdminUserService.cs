@@ -1,15 +1,21 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Constants;
 using EventTicket.Domain.Entities;
 using EventTicket.Infrastructure.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class AdminUserService(AppDbContext db, UserManager<AppUser> userManager, TimeProvider timeProvider) : IAdminUserService
+public class AdminUserService(
+    AppDbContext db,
+    UserManager<AppUser> userManager,
+    TimeProvider timeProvider,
+    IStringLocalizer<Texts> texts) : IAdminUserService
 {
     private const int PageSize = 20;
 
@@ -45,12 +51,12 @@ public class AdminUserService(AppDbContext db, UserManager<AppUser> userManager,
     {
         if (userId == currentAdminId)
         {
-            return OperationResult.Failure("You cannot change your own role.");
+            return OperationResult.Failure(texts["You cannot change your own role."]);
         }
 
         if (role is not (RoleNames.Admin or RoleNames.Manager or RoleNames.User))
         {
-            return OperationResult.Failure("Choose a valid role.");
+            return OperationResult.Failure(texts["Choose a valid role."]);
         }
 
         return await UpdateUserAsync(userId, async user =>
@@ -64,7 +70,7 @@ public class AdminUserService(AppDbContext db, UserManager<AppUser> userManager,
     {
         if (userId == currentAdminId)
         {
-            return OperationResult.Failure("You cannot lock your own account.");
+            return OperationResult.Failure(texts["You cannot lock your own account."]);
         }
 
         return await UpdateUserAsync(userId, async user =>

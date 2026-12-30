@@ -1,16 +1,18 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class VenueService(AppDbContext db, TimeProvider timeProvider) : IVenueService
+public class VenueService(AppDbContext db, TimeProvider timeProvider, IStringLocalizer<Texts> texts) : IVenueService
 {
-    private const string DuplicateMessage = "A venue with this name already exists in this city.";
+    private string DuplicateMessage => texts["A venue with this name already exists in this city."];
 
     public async Task<IReadOnlyList<VenueViewModel>> GetAllAsync() =>
         await db.Venues
@@ -84,7 +86,8 @@ public class VenueService(AppDbContext db, TimeProvider timeProvider) : IVenueSe
             if (largest?.Tickets > form.Capacity)
             {
                 return OperationResult.Failure(
-                    $"The capacity cannot be lower than {largest.Tickets}, the number of tickets for \"{largest.Title}\".");
+                    texts[
+                    "The capacity cannot be lower than {0}, the number of tickets for \"{1}\".", largest.Tickets, largest.Title]);
             }
         }
 
@@ -102,7 +105,7 @@ public class VenueService(AppDbContext db, TimeProvider timeProvider) : IVenueSe
             return OperationResult.NotFound();
         }
 
-        const string inUseMessage = "This venue cannot be deleted because events use it.";
+        string inUseMessage = texts["This venue cannot be deleted because events use it."];
         if (await db.Events.AnyAsync(e => e.VenueId == id))
         {
             return OperationResult.Failure(inUseMessage);

@@ -67,12 +67,14 @@ public class DiscountCodeEditViewModel
 public class DiscountCodeFormViewModel
 {
     [Required, StringLength(Discounts.MaxCodeLength, MinimumLength = 3)]
+    [Display(Name = "Code")]
     public string Code { get; set; } = string.Empty;
 
     [Required, Display(Name = "Discount type")]
     public DiscountType? Type { get; set; }
 
     [Required, Range(0.01, 100000)]
+    [Display(Name = "Value")]
     public decimal? Value { get; set; }
 
     [Required, Range(1, 100000)]

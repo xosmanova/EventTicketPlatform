@@ -98,6 +98,8 @@ public static class LocalizationExtensions
         "Unauthorized" => texts["Unauthorized"],
         "Forbidden" => texts["Forbidden"],
         "Not Found" => texts["Not Found"],
+        "Method Not Allowed" => texts["Method Not Allowed"],
+        "Unsupported Media Type" => texts["Unsupported Media Type"],
         "Conflict" => texts["Conflict"],
         "One or more validation errors occurred." => texts["One or more validation errors occurred."],
         "An error occurred while processing your request." => texts["An error occurred while processing your request."],

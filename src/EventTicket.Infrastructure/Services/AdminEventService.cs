@@ -1,15 +1,21 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using EventTicket.Infrastructure.Email;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class AdminEventService(AppDbContext db, EmailNotifications emails, TimeProvider timeProvider)
+public class AdminEventService(
+    AppDbContext db,
+    EmailNotifications emails,
+    TimeProvider timeProvider,
+    IStringLocalizer<Texts> texts)
     : IAdminEventService
 {
     private const int PageSize = 20;
@@ -72,7 +78,7 @@ public class AdminEventService(AppDbContext db, EmailNotifications emails, TimeP
 
         if (updated == 0)
         {
-            return await GetFailureAsync(eventId, "Only pending events that have not started yet can be approved.");
+            return await GetFailureAsync(eventId, texts["Only pending events that have not started yet can be approved."]);
         }
 
         await emails.EventApprovedAsync(eventId);
@@ -84,7 +90,7 @@ public class AdminEventService(AppDbContext db, EmailNotifications emails, TimeP
         reason = reason?.Trim();
         if (string.IsNullOrEmpty(reason) || reason.Length > MaxReasonLength)
         {
-            return OperationResult.Failure($"Enter a rejection reason of up to {MaxReasonLength} characters.");
+            return OperationResult.Failure(texts["Enter a rejection reason of up to {0} characters.", MaxReasonLength]);
         }
 
         var updated = await db.Events
@@ -95,7 +101,7 @@ public class AdminEventService(AppDbContext db, EmailNotifications emails, TimeP
 
         if (updated == 0)
         {
-            return await GetFailureAsync(eventId, "Only pending events can be rejected.");
+            return await GetFailureAsync(eventId, texts["Only pending events can be rejected."]);
         }
 
         await emails.EventRejectedAsync(eventId, reason);

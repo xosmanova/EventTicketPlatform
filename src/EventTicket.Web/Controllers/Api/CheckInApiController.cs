@@ -1,16 +1,18 @@
 using EventTicket.Application.Dtos;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Web.Controllers.Api;
 
 [Route("api/checkin")]
 [Tags("Check-in")]
 [Authorize(Roles = RoleNames.Manager)]
-public class CheckInApiController(ICheckInService checkInService) : ApiControllerBase
+public class CheckInApiController(ICheckInService checkInService, IStringLocalizer<Texts> texts) : ApiControllerBase
 {
     [HttpPost]
     [EndpointSummary("Check in a ticket")]
@@ -29,11 +31,11 @@ public class CheckInApiController(ICheckInService checkInService) : ApiControlle
         return result.Status switch
         {
             CheckInStatus.CheckedIn => Ok(ticket),
-            CheckInStatus.NotFound => Refuse(StatusCodes.Status404NotFound, "This ticket code does not exist."),
-            CheckInStatus.OtherManagersEvent => Refuse(StatusCodes.Status403Forbidden, "This ticket is not for one of your events."),
-            CheckInStatus.EventCancelled => Refuse(StatusCodes.Status409Conflict, "This event was cancelled."),
-            CheckInStatus.NotPaid => Refuse(StatusCodes.Status409Conflict, "This ticket's order is not paid."),
-            _ => Refuse(StatusCodes.Status409Conflict, "This ticket has already been used.")
+            CheckInStatus.NotFound => Refuse(StatusCodes.Status404NotFound, texts["This ticket code does not exist."]),
+            CheckInStatus.OtherManagersEvent => Refuse(StatusCodes.Status403Forbidden, texts["This ticket is not for one of your events."]),
+            CheckInStatus.EventCancelled => Refuse(StatusCodes.Status409Conflict, texts["This event was cancelled."]),
+            CheckInStatus.NotPaid => Refuse(StatusCodes.Status409Conflict, texts["This ticket's order is not paid."]),
+            _ => Refuse(StatusCodes.Status409Conflict, texts["This ticket has already been used."])
         };
 
         ObjectResult Refuse(int statusCode, string detail)

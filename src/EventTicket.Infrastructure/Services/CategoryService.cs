@@ -1,15 +1,17 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class CategoryService(AppDbContext db) : ICategoryService
+public class CategoryService(AppDbContext db, IStringLocalizer<Texts> texts) : ICategoryService
 {
-    private const string DuplicateMessage = "A category with this name already exists.";
+    private string DuplicateMessage => texts["A category with this name already exists."];
 
     public async Task<IReadOnlyList<CategoryViewModel>> GetAllAsync() =>
         await db.Categories
@@ -63,7 +65,7 @@ public class CategoryService(AppDbContext db) : ICategoryService
             return OperationResult.NotFound();
         }
 
-        const string inUseMessage = "This category cannot be deleted because events use it.";
+        string inUseMessage = texts["This category cannot be deleted because events use it."];
         if (await db.Events.AnyAsync(e => e.CategoryId == id))
         {
             return OperationResult.Failure(inUseMessage);

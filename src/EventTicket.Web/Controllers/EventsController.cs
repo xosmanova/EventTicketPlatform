@@ -1,9 +1,11 @@
 using System.Security.Claims;
 using System.Text;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Web.Controllers;
 
@@ -13,7 +15,8 @@ public class EventsController(
     IReviewService reviewService,
     ICalendarService calendarService,
     IAccountService accountService,
-    AppUrls appUrls) : Controller
+    AppUrls appUrls,
+    IStringLocalizer<Texts> texts) : Controller
 {
     private const int ReviewsPerPage = 10;
 
@@ -45,7 +48,7 @@ public class EventsController(
                 CurrentUserId!, id, purchase.TicketTypeId!.Value, purchase.Quantity, purchase.DiscountCode);
             if (result.Succeeded)
             {
-                TempData["Success"] = "Your purchase is complete. Your tickets are below, and we also emailed them to you.";
+                TempData["Success"] = texts["Your purchase is complete. Your tickets are below, and we also emailed them to you."].Value;
                 return RedirectToAction("Index", "Tickets");
             }
 

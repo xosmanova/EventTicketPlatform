@@ -4,7 +4,8 @@ public record OperationResult(IReadOnlyList<string> Errors)
 {
     public bool Succeeded => Errors.Count == 0;
 
-    /// <summary>The item does not exist or does not belong to the current user.</summary>
+    /// <summary>The item does not exist or does not belong to the current user. Controllers answer with a 404 page,
+    /// so the text of this error is never shown.</summary>
     public bool IsNotFound { get; init; }
 
     /// <summary>The user is not allowed to do this, for example before confirming their email address.</summary>

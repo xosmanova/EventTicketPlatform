@@ -24,6 +24,7 @@ public static class DependencyInjection
 
         services.AddIdentity<AppUser, IdentityRole>()
             .AddEntityFrameworkStores<AppDbContext>()
+            .AddErrorDescriber<LocalizedIdentityErrors>()
             .AddDefaultTokenProviders();
 
         // How soon a role change or lock reaches users who are already logged in. The default is 30 minutes.

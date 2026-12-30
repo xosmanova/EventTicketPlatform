@@ -85,10 +85,5 @@ public class ProfileService(
     private static OperationResult ToOperationResult(IdentityResult result) =>
         result.Succeeded
             ? OperationResult.Success()
-            : OperationResult.Failure(result.Errors.Select(ToMessage).ToArray());
-
-    private static string ToMessage(IdentityError error) =>
-        error.Code == nameof(IdentityErrorDescriber.PasswordMismatch)
-            ? "The current password is incorrect."
-            : error.Description;
+            : OperationResult.Failure(result.Errors.Select(e => e.Description).ToArray());
 }

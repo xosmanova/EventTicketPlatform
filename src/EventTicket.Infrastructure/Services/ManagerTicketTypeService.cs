@@ -1,13 +1,15 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider) : IManagerTicketTypeService
+public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider, IStringLocalizer<Texts> texts) : IManagerTicketTypeService
 {
     public async Task<EventTicketTypesViewModel?> GetForEventAsync(string managerId, int eventId)
     {
@@ -62,7 +64,7 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
         // Checked after taking the lock, because the event may just have been cancelled.
         if (!await EditableEvents(managerId).AnyAsync(e => e.Id == eventId))
         {
-            return OperationResult.Failure(ManagerEventRules.NotEditableMessage);
+            return OperationResult.Failure(ManagerEventRules.NotEditableMessage(texts));
         }
 
         if (await CheckCapacityAsync(eventId, ticketTypeId: null, form.Quantity!.Value) is { } capacityError)
@@ -128,11 +130,11 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
         return current switch
         {
             null => OperationResult.NotFound(),
-            { CanEdit: false } => OperationResult.Failure(ManagerEventRules.NotEditableMessage),
+            { CanEdit: false } => OperationResult.Failure(ManagerEventRules.NotEditableMessage(texts)),
             _ when quantity < current.SoldCount => OperationResult.Failure(
-                $"The quantity cannot be lower than the {current.SoldCount} tickets already sold."),
+                texts["The quantity cannot be lower than the {0} tickets already sold.", current.SoldCount]),
             _ => OperationResult.Failure(
-                "The price cannot be changed after tickets have been sold. Add a new ticket type instead.")
+                texts["The price cannot be changed after tickets have been sold. Add a new ticket type instead."])
         };
     }
 
@@ -158,10 +160,10 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
         return current switch
         {
             null => OperationResult.NotFound(),
-            { CanEdit: false } => OperationResult.Failure(ManagerEventRules.NotEditableMessage),
+            { CanEdit: false } => OperationResult.Failure(ManagerEventRules.NotEditableMessage(texts)),
             _ when await db.DiscountCodes.AnyAsync(d => d.TicketTypeId == ticketTypeId) => OperationResult.Failure(
-                "A discount code is only for this ticket type. Change that code first."),
-            _ => OperationResult.Failure("A ticket type that has been ordered cannot be deleted.")
+                texts["A discount code is only for this ticket type. Change that code first."]),
+            _ => OperationResult.Failure(texts["A ticket type that has been ordered cannot be deleted."])
         };
     }
 
@@ -183,7 +185,7 @@ public class ManagerTicketTypeService(AppDbContext db, TimeProvider timeProvider
 
         return quantity <= ev.CurrentQuantity
             ? null
-            : await db.CheckVenueCapacityAsync(ev.VenueId, ev.OtherTickets + quantity);
+            : await db.CheckVenueCapacityAsync(texts, ev.VenueId, ev.OtherTickets + quantity);
     }
 
     private IQueryable<TicketType> OwnTicketTypes(string managerId) =>

@@ -27,7 +27,7 @@ public class EventsController(
             var result = await eventService.CreateAsync(ManagerId, form, ToUpload(image, stream));
             if (result.Succeeded)
             {
-                TempData["Success"] = "The event was created and is waiting for approval. Now add its ticket types.";
+                TempData["Success"] = L["The event was created and is waiting for approval. Now add its ticket types."].Value;
                 return RedirectToAction("Index", "TicketTypes", new { eventId = result.Value });
             }
 
@@ -48,7 +48,7 @@ public class EventsController(
 
         if (!model.CanEdit)
         {
-            TempData["Error"] = "Cancelled events and events that have already started cannot be changed.";
+            TempData["Error"] = L["Cancelled events and events that have already started cannot be changed."].Value;
             return RedirectToAction(nameof(Index));
         }
 
@@ -69,7 +69,7 @@ public class EventsController(
 
             if (result.Succeeded)
             {
-                TempData["Success"] = "The changes were saved. The event is waiting for approval.";
+                TempData["Success"] = L["The changes were saved. The event is waiting for approval."].Value;
                 return RedirectToAction(nameof(Index));
             }
 

@@ -1,0 +1,1641 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="A category with this name already exists." xml:space="preserve">
+    <value>Bu adda kateqoriya artıq var.</value>
+  </data>
+  <data name="A code that has been used cannot be renamed. Add a new code instead." xml:space="preserve">
+    <value>İstifadə olunmuş kodun adını dəyişmək olmaz. Əvəzində yeni kod əlavə edin.</value>
+  </data>
+  <data name="A discount code is only for this ticket type. Change that code first." xml:space="preserve">
+    <value>Bu bilet növünə aid endirim kodu var. Əvvəlcə həmin kodu dəyişin.</value>
+  </data>
+  <data name="A fixed amount is taken off the whole order, not off every ticket." xml:space="preserve">
+    <value>Sabit məbləğ hər biletdən deyil, bütün sifarişdən çıxılır.</value>
+  </data>
+  <data name="A non-empty request body is required." xml:space="preserve">
+    <value>Sorğunun məzmunu boş ola bilməz.</value>
+  </data>
+  <data name="A percentage cannot be higher than 100." xml:space="preserve">
+    <value>Faiz 100-dən çox ola bilməz.</value>
+  </data>
+  <data name="A ticket type that has been ordered cannot be deleted." xml:space="preserve">
+    <value>Sifariş edilmiş bilet növünü silmək olmaz.</value>
+  </data>
+  <data name="A value is required." xml:space="preserve">
+    <value>Dəyər tələb olunur.</value>
+  </data>
+  <data name="A venue with this name already exists in this city." xml:space="preserve">
+    <value>Bu şəhərdə bu adda məkan artıq var.</value>
+  </data>
+  <data name="Access denied" xml:space="preserve">
+    <value>Giriş qadağandır</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Hesab</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Əməliyyatlar</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>Aktivləşdir</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Əlavə et</value>
+  </data>
+  <data name="Add a ticket type" xml:space="preserve">
+    <value>Bilet növü əlavə et</value>
+  </data>
+  <data name="Add category" xml:space="preserve">
+    <value>Kateqoriya əlavə et</value>
+  </data>
+  <data name="Add discount code" xml:space="preserve">
+    <value>Endirim kodu əlavə et</value>
+  </data>
+  <data name="Add to calendar" xml:space="preserve">
+    <value>Təqvimə əlavə et</value>
+  </data>
+  <data name="Add venue" xml:space="preserve">
+    <value>Məkan əlavə et</value>
+  </data>
+  <data name="Add {0} to calendar" xml:space="preserve">
+    <value>{0} – təqvimə əlavə et</value>
+  </data>
+  <data name="Add {0} to Google Calendar (opens in a new tab)" xml:space="preserve">
+    <value>{0} – Google Təqvimə əlavə et (yeni vərəqdə açılır)</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Ünvan</value>
+  </data>
+  <data name="Admin dashboard" xml:space="preserve">
+    <value>Admin paneli – icmal</value>
+  </data>
+  <data name="Admin panel" xml:space="preserve">
+    <value>Admin paneli</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Hamısı</value>
+  </data>
+  <data name="All events" xml:space="preserve">
+    <value>Bütün tədbirlər</value>
+  </data>
+  <data name="All ticket types" xml:space="preserve">
+    <value>Bütün bilet növləri</value>
+  </data>
+  <data name="Already have an account?" xml:space="preserve">
+    <value>Artıq hesabınız var?</value>
+  </data>
+  <data name="An account with this email already exists." xml:space="preserve">
+    <value>Bu e-poçt ünvanı ilə hesab artıq var.</value>
+  </data>
+  <data name="An admin has to approve the event before it appears on the site." xml:space="preserve">
+    <value>Tədbir saytda görünməzdən əvvəl admin onu təsdiqləməlidir.</value>
+  </data>
+  <data name="An administrator has hidden this review, so it cannot be deleted." xml:space="preserve">
+    <value>Administrator bu rəyi gizlədib, ona görə onu silmək olmaz.</value>
+  </data>
+  <data name="An administrator has hidden this review, so it cannot get a reply." xml:space="preserve">
+    <value>Administrator bu rəyi gizlədib, ona görə cavab yazmaq olmaz.</value>
+  </data>
+  <data name="An administrator has hidden your review. Other people cannot see it." xml:space="preserve">
+    <value>Administrator rəyinizi gizlədib. Başqaları onu görə bilmir.</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>Sorğunuz emal edilərkən xəta baş verdi.</value>
+  </data>
+  <data name="An unknown failure has occurred." xml:space="preserve">
+    <value>Naməlum xəta baş verdi.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Tətbiq et</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Təsdiqlə</value>
+  </data>
+  <data name="At least 6 characters, with an uppercase letter, a lowercase letter, a digit and a symbol." xml:space="preserve">
+    <value>Ən azı 6 simvol: böyük hərf, kiçik hərf, rəqəm və xüsusi simvol olmalıdır.</value>
+  </data>
+  <data name="Attendee" xml:space="preserve">
+    <value>İştirakçı</value>
+  </data>
+  <data name="Attendees" xml:space="preserve">
+    <value>İştirakçılar</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="Back to login" xml:space="preserve">
+    <value>Girişə qayıt</value>
+  </data>
+  <data name="Back to my events" xml:space="preserve">
+    <value>Tədbirlərimə qayıt</value>
+  </data>
+  <data name="Back to orders" xml:space="preserve">
+    <value>Sifarişlərə qayıt</value>
+  </data>
+  <data name="Bad Request" xml:space="preserve">
+    <value>Yanlış sorğu</value>
+  </data>
+  <data name="Bar chart of revenue per day. The same numbers are in the table below." xml:space="preserve">
+    <value>Günlük gəlirin sütunlu diaqramı. Eyni rəqəmlər aşağıdakı cədvəldədir.</value>
+  </data>
+  <data name="Bought" xml:space="preserve">
+    <value>Alınıb</value>
+  </data>
+  <data name="bought on {0}" xml:space="preserve">
+    <value>alınma tarixi: {0}</value>
+  </data>
+  <data name="Browse events" xml:space="preserve">
+    <value>Tədbirlərə bax</value>
+  </data>
+  <data name="Buy tickets" xml:space="preserve">
+    <value>Bilet al</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ləğv et</value>
+  </data>
+  <data name="Cancel event" xml:space="preserve">
+    <value>Tədbiri ləğv et</value>
+  </data>
+  <data name="Cancel this event and refund all its paid orders? This cannot be undone." xml:space="preserve">
+    <value>Tədbir ləğv edilsin və bütün ödənilmiş sifarişlərin pulu qaytarılsın? Bunu geri qaytarmaq mümkün deyil.</value>
+  </data>
+  <data name="Cancelled events and events that have already started cannot be changed." xml:space="preserve">
+    <value>Ləğv edilmiş və ya artıq başlamış tədbirləri dəyişmək olmaz.</value>
+  </data>
+  <data name="Capacity" xml:space="preserve">
+    <value>Tutum</value>
+  </data>
+  <data name="capacity {0:N0}" xml:space="preserve">
+    <value>tutum: {0:N0}</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Kateqoriyalar</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kateqoriya</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Dəyiş</value>
+  </data>
+  <data name="Change password" xml:space="preserve">
+    <value>Şifrəni dəyiş</value>
+  </data>
+  <data name="Change the role of {0}? This logs them out." xml:space="preserve">
+    <value>{0} – rolu dəyişdirilsin? İstifadəçi hesabından çıxarılacaq.</value>
+  </data>
+  <data name="Check in" xml:space="preserve">
+    <value>Girişi qeyd et</value>
+  </data>
+  <data name="Check your email" xml:space="preserve">
+    <value>E-poçtunuzu yoxlayın</value>
+  </data>
+  <data name="Check-in" xml:space="preserve">
+    <value>Giriş yoxlaması</value>
+  </data>
+  <data name="Check-in time" xml:space="preserve">
+    <value>Giriş vaxtı</value>
+  </data>
+  <data name="Checked in" xml:space="preserve">
+    <value>Giriş edilib</value>
+  </data>
+  <data name="Checked in at {0}" xml:space="preserve">
+    <value>Giriş vaxtı: {0}</value>
+  </data>
+  <data name="Choose a category." xml:space="preserve">
+    <value>Kateqoriya seçin.</value>
+  </data>
+  <data name="Choose a new password" xml:space="preserve">
+    <value>Yeni şifrə seçin</value>
+  </data>
+  <data name="Choose a rating." xml:space="preserve">
+    <value>Qiymət verin.</value>
+  </data>
+  <data name="Choose a ticket type." xml:space="preserve">
+    <value>Bilet növünü seçin.</value>
+  </data>
+  <data name="Choose a valid role." xml:space="preserve">
+    <value>Düzgün rol seçin.</value>
+  </data>
+  <data name="Choose a venue." xml:space="preserve">
+    <value>Məkan seçin.</value>
+  </data>
+  <data name="Choose…" xml:space="preserve">
+    <value>Seçin…</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Şəhər</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Təmizlə</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Kod</value>
+  </data>
+  <data name="Codes" xml:space="preserve">
+    <value>Kodlar</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Şərh</value>
+  </data>
+  <data name="Comment (optional)" xml:space="preserve">
+    <value>Şərh (istəyə bağlı)</value>
+  </data>
+  <data name="Concerts, theatre, sport and more. Buy online and get your QR tickets right away." xml:space="preserve">
+    <value>Konsertlər, teatr, idman və daha çoxu. Onlayn alın və QR biletlərinizi dərhal əldə edin.</value>
+  </data>
+  <data name="Confirm email address" xml:space="preserve">
+    <value>E-poçt ünvanını təsdiqlə</value>
+  </data>
+  <data name="Confirm new password" xml:space="preserve">
+    <value>Yeni şifrəni təsdiqləyin</value>
+  </data>
+  <data name="Confirm password" xml:space="preserve">
+    <value>Şifrəni təsdiqləyin</value>
+  </data>
+  <data name="Confirm your email address" xml:space="preserve">
+    <value>E-poçt ünvanınızı təsdiqləyin</value>
+  </data>
+  <data name="Confirm your email address before you buy tickets." xml:space="preserve">
+    <value>Bilet almazdan əvvəl e-poçt ünvanınızı təsdiqləyin.</value>
+  </data>
+  <data name="Confirm your email address to buy tickets. We sent you an email with a link." xml:space="preserve">
+    <value>Bilet almaq üçün e-poçt ünvanınızı təsdiqləyin. Sizə link olan məktub göndərmişik.</value>
+  </data>
+  <data name="Conflict" xml:space="preserve">
+    <value>Ziddiyyət</value>
+  </data>
+  <data name="Copy link" xml:space="preserve">
+    <value>Linki kopyala</value>
+  </data>
+  <data name="Copy this link:" xml:space="preserve">
+    <value>Bu linki kopyalayın:</value>
+  </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Hesab yaradın</value>
+  </data>
+  <data name="Create event" xml:space="preserve">
+    <value>Tədbir yarat</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Yaradılıb</value>
+  </data>
+  <data name="Current event image" xml:space="preserve">
+    <value>Tədbirin hazırkı şəkli</value>
+  </data>
+  <data name="Current password" xml:space="preserve">
+    <value>Hazırkı şifrə</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Müştəri</value>
+  </data>
+  <data name="Customer or order number" xml:space="preserve">
+    <value>Müştəri və ya sifariş nömrəsi</value>
+  </data>
+  <data name="Dark mode" xml:space="preserve">
+    <value>Qaranlıq rejim</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>İcmal</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Tarix</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Gün</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Deaktiv et</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Delete this item?" xml:space="preserve">
+    <value>Bu element silinsin?</value>
+  </data>
+  <data name="Delete this ticket type?" xml:space="preserve">
+    <value>Bu bilet növü silinsin?</value>
+  </data>
+  <data name="Delete your review?" xml:space="preserve">
+    <value>Rəyiniz silinsin?</value>
+  </data>
+  <data name="Demo checkout: no payment is taken." xml:space="preserve">
+    <value>Demo ödəniş: heç bir məbləğ tutulmur.</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Təsvir</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Endirim</value>
+  </data>
+  <data name="Discount (AZN)" xml:space="preserve">
+    <value>Endirim (AZN)</value>
+  </data>
+  <data name="Discount code" xml:space="preserve">
+    <value>Endirim kodu</value>
+  </data>
+  <data name="Discount code {0}" xml:space="preserve">
+    <value>Endirim kodu {0}</value>
+  </data>
+  <data name="Discount codes" xml:space="preserve">
+    <value>Endirim kodları</value>
+  </data>
+  <data name="Discount codes: {0}" xml:space="preserve">
+    <value>Endirim kodları: {0}</value>
+  </data>
+  <data name="Discount type" xml:space="preserve">
+    <value>Endirim növü</value>
+  </data>
+  <data name="DiscountCodeStatus.Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="DiscountCodeStatus.Expired" xml:space="preserve">
+    <value>Vaxtı bitib</value>
+  </data>
+  <data name="DiscountCodeStatus.Inactive" xml:space="preserve">
+    <value>Deaktiv</value>
+  </data>
+  <data name="DiscountCodeStatus.Scheduled" xml:space="preserve">
+    <value>Planlaşdırılıb</value>
+  </data>
+  <data name="DiscountCodeStatus.UsedUp" xml:space="preserve">
+    <value>Limiti bitib</value>
+  </data>
+  <data name="Download PDF" xml:space="preserve">
+    <value>PDF yüklə</value>
+  </data>
+  <data name="Download the whole list" xml:space="preserve">
+    <value>Bütün siyahını yüklə</value>
+  </data>
+  <data name="Each QR code lets one person in once." xml:space="preserve">
+    <value>Hər QR kod bir nəfərin bir dəfə girişi üçündür.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Redaktə et</value>
+  </data>
+  <data name="Edit category" xml:space="preserve">
+    <value>Kateqoriyanı redaktə et</value>
+  </data>
+  <data name="Edit discount code" xml:space="preserve">
+    <value>Endirim kodunu redaktə et</value>
+  </data>
+  <data name="Edit event" xml:space="preserve">
+    <value>Tədbiri redaktə et</value>
+  </data>
+  <data name="Edit reply" xml:space="preserve">
+    <value>Cavabı redaktə et</value>
+  </data>
+  <data name="Edit the event" xml:space="preserve">
+    <value>Tədbiri redaktə et</value>
+  </data>
+  <data name="Edit ticket type" xml:space="preserve">
+    <value>Bilet növünü redaktə et</value>
+  </data>
+  <data name="Edit venue" xml:space="preserve">
+    <value>Məkanı redaktə et</value>
+  </data>
+  <data name="Edit your review" xml:space="preserve">
+    <value>Rəyinizi redaktə edin</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>E-poçt</value>
+  </data>
+  <data name="Email confirmed" xml:space="preserve">
+    <value>E-poçt təsdiqləndi</value>
+  </data>
+  <data name="Email not confirmed" xml:space="preserve">
+    <value>E-poçt təsdiqlənmədi</value>
+  </data>
+  <data name="Ends" xml:space="preserve">
+    <value>Bitir</value>
+  </data>
+  <data name="Enter a complete email address, such as name@example.com." xml:space="preserve">
+    <value>Tam e-poçt ünvanını daxil edin, məsələn, name@example.com.</value>
+  </data>
+  <data name="Enter a rejection reason of up to {0} characters." xml:space="preserve">
+    <value>Rədd səbəbini daxil edin (ən çoxu {0} simvol).</value>
+  </data>
+  <data name="Enter a reply of up to {0} characters." xml:space="preserve">
+    <value>Cavabınızı daxil edin (ən çoxu {0} simvol).</value>
+  </data>
+  <data name="Enter both the latitude and the longitude, or leave both empty." xml:space="preserve">
+    <value>Həm enliyi, həm də uzunluğu daxil edin və ya hər ikisini boş buraxın.</value>
+  </data>
+  <data name="Enter your email address and we will send you a link to choose a new one." xml:space="preserve">
+    <value>E-poçt ünvanınızı daxil edin, yeni şifrə seçmək üçün sizə link göndərək.</value>
+  </data>
+  <data name="Event" xml:space="preserve">
+    <value>Tədbir</value>
+  </data>
+  <data name="Event cancelled" xml:space="preserve">
+    <value>Tədbir ləğv edilib</value>
+  </data>
+  <data name="Event image" xml:space="preserve">
+    <value>Tədbirin şəkli</value>
+  </data>
+  <data name="Event moderation" xml:space="preserve">
+    <value>Tədbirlərin moderasiyası</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>Tədbirlər</value>
+  </data>
+  <data name="Events across Azerbaijan." xml:space="preserve">
+    <value>Azərbaycanın hər yerində tədbirlər.</value>
+  </data>
+  <data name="Events by status" xml:space="preserve">
+    <value>Statusa görə tədbirlər</value>
+  </data>
+  <data name="EventStatus.Approved" xml:space="preserve">
+    <value>Təsdiqlənib</value>
+  </data>
+  <data name="EventStatus.Cancelled" xml:space="preserve">
+    <value>Ləğv edilib</value>
+  </data>
+  <data name="EventStatus.Pending" xml:space="preserve">
+    <value>Gözləyir</value>
+  </data>
+  <data name="EventStatus.Rejected" xml:space="preserve">
+    <value>Rədd edilib</value>
+  </data>
+  <data name="Every order counts as one use." xml:space="preserve">
+    <value>Hər sifariş bir istifadə sayılır.</value>
+  </data>
+  <data name="Everyone can read your reply." xml:space="preserve">
+    <value>Cavabınızı hamı oxuya bilər.</value>
+  </data>
+  <data name="Everyone can read your review. It shows your first name and the first letter of your last name." xml:space="preserve">
+    <value>Rəyinizi hamı oxuya bilər. Orada adınız və soyadınızın ilk hərfi göstərilir.</value>
+  </data>
+  <data name="Export to CSV" xml:space="preserve">
+    <value>CSV-yə ixrac et</value>
+  </data>
+  <data name="Export to Excel" xml:space="preserve">
+    <value>Excel-ə ixrac et</value>
+  </data>
+  <data name="Favorite: {0}" xml:space="preserve">
+    <value>Seçilmiş: {0}</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filtrlə</value>
+  </data>
+  <data name="Find another event" xml:space="preserve">
+    <value>Başqa tədbir tap</value>
+  </data>
+  <data name="Find your next event in Azerbaijan" xml:space="preserve">
+    <value>Azərbaycanda növbəti tədbirinizi tapın</value>
+  </data>
+  <data name="Fixed amount (AZN)" xml:space="preserve">
+    <value>Sabit məbləğ (AZN)</value>
+  </data>
+  <data name="Forbidden" xml:space="preserve">
+    <value>İcazə yoxdur</value>
+  </data>
+  <data name="Forgot password" xml:space="preserve">
+    <value>Şifrəni unutmusunuz</value>
+  </data>
+  <data name="Forgot your password?" xml:space="preserve">
+    <value>Şifrənizi unutmusunuz?</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>Başlanğıc tarixi</value>
+  </data>
+  <data name="From {0}" xml:space="preserve">
+    <value>Qiymət: {0} və yuxarı</value>
+  </data>
+  <data name="Full name" xml:space="preserve">
+    <value>Ad və soyad</value>
+  </data>
+  <data name="Full price" xml:space="preserve">
+    <value>Tam qiymət</value>
+  </data>
+  <data name="Get directions" xml:space="preserve">
+    <value>Yol göstər</value>
+  </data>
+  <data name="Get directions to {0} in Google Maps (opens in a new tab)" xml:space="preserve">
+    <value>{0} – Google Maps-də yolu göstər (yeni vərəqdə açılır)</value>
+  </data>
+  <data name="Go to my profile" xml:space="preserve">
+    <value>Profilimə keç</value>
+  </data>
+  <data name="Go to the home page" xml:space="preserve">
+    <value>Ana səhifəyə keç</value>
+  </data>
+  <data name="Hello {0}," xml:space="preserve">
+    <value>Salam, {0}!</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Gizli</value>
+  </data>
+  <data name="Hidden by an administrator" xml:space="preserve">
+    <value>Administrator gizlədib</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Gizlət</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Ana səhifə</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>№</value>
+  </data>
+  <data name="If there is an account with this address, we sent it a link to choose a new password." xml:space="preserve">
+    <value>Bu ünvanla hesab varsa, yeni şifrə seçmək üçün ona link göndərdik.</value>
+  </data>
+  <data name="If you contact us, please mention this code:" xml:space="preserve">
+    <value>Bizimlə əlaqə saxlasanız, bu kodu bildirin:</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Şəkil</value>
+  </data>
+  <data name="instead of {0}" xml:space="preserve">
+    <value>ilkin qiymət: {0}</value>
+  </data>
+  <data name="Invalid ticket. This code does not exist." xml:space="preserve">
+    <value>Bilet etibarsızdır. Belə kod yoxdur.</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>Qoşulub</value>
+  </data>
+  <data name="JPEG, PNG or WebP, up to {0} MB." xml:space="preserve">
+    <value>JPEG, PNG və ya WebP, ən çoxu {0} MB.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Latitude" xml:space="preserve">
+    <value>Enlik</value>
+  </data>
+  <data name="Leave empty to keep the current image." xml:space="preserve">
+    <value>Hazırkı şəkli saxlamaq üçün boş buraxın.</value>
+  </data>
+  <data name="Letters, digits, - and _. Buyers can type it in upper or lower case." xml:space="preserve">
+    <value>Hərflər, rəqəmlər, - və _. Alıcılar onu böyük və ya kiçik hərflə yaza bilər.</value>
+  </data>
+  <data name="Link copied" xml:space="preserve">
+    <value>Link kopyalandı</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>Blokla</value>
+  </data>
+  <data name="Lock the account of {0}? They will not be able to log in." xml:space="preserve">
+    <value>{0} – hesab bloklansın? İstifadəçi daxil ola bilməyəcək.</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>Bloklanıb</value>
+  </data>
+  <data name="Log in" xml:space="preserve">
+    <value>Daxil ol</value>
+  </data>
+  <data name="Log in to buy tickets" xml:space="preserve">
+    <value>Bilet almaq üçün daxil olun</value>
+  </data>
+  <data name="Log in to save favorites" xml:space="preserve">
+    <value>Seçilmişlərə əlavə etmək üçün daxil olun</value>
+  </data>
+  <data name="Log in to save {0} as a favorite" xml:space="preserve">
+    <value>{0} – seçilmişlərə əlavə etmək üçün daxil olun</value>
+  </data>
+  <data name="Log out" xml:space="preserve">
+    <value>Çıxış</value>
+  </data>
+  <data name="Longitude" xml:space="preserve">
+    <value>Uzunluq</value>
+  </data>
+  <data name="Manager" xml:space="preserve">
+    <value>Menecer</value>
+  </data>
+  <data name="Manager dashboard" xml:space="preserve">
+    <value>Menecer paneli – icmal</value>
+  </data>
+  <data name="Manager email" xml:space="preserve">
+    <value>Menecerin e-poçtu</value>
+  </data>
+  <data name="Manager panel" xml:space="preserve">
+    <value>Menecer paneli</value>
+  </data>
+  <data name="Map of {0}" xml:space="preserve">
+    <value>Xəritə: {0}</value>
+  </data>
+  <data name="Maximum uses" xml:space="preserve">
+    <value>Maksimum istifadə sayı</value>
+  </data>
+  <data name="Method Not Allowed" xml:space="preserve">
+    <value>Metoda icazə verilmir</value>
+  </data>
+  <data name="Moderation" xml:space="preserve">
+    <value>Moderasiya</value>
+  </data>
+  <data name="My events" xml:space="preserve">
+    <value>Tədbirlərim</value>
+  </data>
+  <data name="My Favorites" xml:space="preserve">
+    <value>Seçilmişlərim</value>
+  </data>
+  <data name="My Tickets" xml:space="preserve">
+    <value>Biletlərim</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>Yeni şifrə</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Xeyr</value>
+  </data>
+  <data name="No account yet?" xml:space="preserve">
+    <value>Hesabınız yoxdur?</value>
+  </data>
+  <data name="No events are waiting for approval." xml:space="preserve">
+    <value>Təsdiq gözləyən tədbir yoxdur.</value>
+  </data>
+  <data name="No events found" xml:space="preserve">
+    <value>Tədbir tapılmadı</value>
+  </data>
+  <data name="No events found." xml:space="preserve">
+    <value>Tədbir tapılmadı.</value>
+  </data>
+  <data name="No orders found." xml:space="preserve">
+    <value>Sifariş tapılmadı.</value>
+  </data>
+  <data name="No reviews found." xml:space="preserve">
+    <value>Rəy tapılmadı.</value>
+  </data>
+  <data name="No tickets have been sold yet." xml:space="preserve">
+    <value>Hələ bilet satılmayıb.</value>
+  </data>
+  <data name="No users found." xml:space="preserve">
+    <value>İstifadəçi tapılmadı.</value>
+  </data>
+  <data name="Not confirmed yet. You cannot buy tickets before that." xml:space="preserve">
+    <value>Hələ təsdiqlənməyib. Təsdiqləməyincə bilet ala bilməzsiniz.</value>
+  </data>
+  <data name="Not Found" xml:space="preserve">
+    <value>Tapılmadı</value>
+  </data>
+  <data name="Nothing arrived after a few minutes? Check your spam folder." xml:space="preserve">
+    <value>Bir neçə dəqiqəyə heç nə gəlmədi? Spam qovluğunu yoxlayın.</value>
+  </data>
+  <data name="One or more validation errors occurred." xml:space="preserve">
+    <value>Bir və ya bir neçə yoxlama xətası baş verdi.</value>
+  </data>
+  <data name="Only 1 ticket of this type is left." xml:space="preserve">
+    <value>Bu növdən yalnız 1 bilet qalıb.</value>
+  </data>
+  <data name="Only paid orders can be refunded." xml:space="preserve">
+    <value>Yalnız ödənilmiş sifarişlərin pulu qaytarıla bilər.</value>
+  </data>
+  <data name="Only pending events can be rejected." xml:space="preserve">
+    <value>Yalnız təsdiq gözləyən tədbirlər rədd edilə bilər.</value>
+  </data>
+  <data name="Only pending events that have not started yet can be approved." xml:space="preserve">
+    <value>Yalnız təsdiq gözləyən və hələ başlamamış tədbirlər təsdiqlənə bilər.</value>
+  </data>
+  <data name="Only people who had a ticket for this event can review it." xml:space="preserve">
+    <value>Yalnız bu tədbirə bileti olanlar rəy yaza bilər.</value>
+  </data>
+  <data name="Only {0} tickets of this type are left." xml:space="preserve">
+    <value>Bu növdən yalnız {0} bilet qalıb.</value>
+  </data>
+  <data name="Open My Tickets" xml:space="preserve">
+    <value>Biletlərimi aç</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>İstəyə bağlı</value>
+  </data>
+  <data name="Optional. Shows a map on the event page, for example 40.368441 and 49.832779." xml:space="preserve">
+    <value>İstəyə bağlı. Tədbir səhifəsində xəritə göstərir, məsələn, 40.368441 və 49.832779.</value>
+  </data>
+  <data name="Or open this link:" xml:space="preserve">
+    <value>Və ya bu linki açın:</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Sifariş</value>
+  </data>
+  <data name="Order #{0}" xml:space="preserve">
+    <value>Sifariş #{0}</value>
+  </data>
+  <data name="Order #{0}: code {1} saved {2}, {3} paid" xml:space="preserve">
+    <value>Sifariş #{0}: {1} kodu ilə endirim {2}, ödənilib {3}</value>
+  </data>
+  <data name="Order date" xml:space="preserve">
+    <value>Sifariş tarixi</value>
+  </data>
+  <data name="Order history" xml:space="preserve">
+    <value>Sifariş tarixçəsi</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>Sifarişlər</value>
+  </data>
+  <data name="OrderStatus.Cancelled" xml:space="preserve">
+    <value>Ləğv edilib</value>
+  </data>
+  <data name="OrderStatus.Paid" xml:space="preserve">
+    <value>Ödənilib</value>
+  </data>
+  <data name="OrderStatus.Pending" xml:space="preserve">
+    <value>Gözləyir</value>
+  </data>
+  <data name="OrderStatus.Refunded" xml:space="preserve">
+    <value>Pul qaytarılıb</value>
+  </data>
+  <data name="Original price" xml:space="preserve">
+    <value>İlkin qiymət</value>
+  </data>
+  <data name="Page not found" xml:space="preserve">
+    <value>Səhifə tapılmadı</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Səhifələr</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Ödənilib</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Şifrə</value>
+  </data>
+  <data name="Passwords must be at least {0} characters." xml:space="preserve">
+    <value>Şifrə ən azı {0} simvoldan ibarət olmalıdır.</value>
+  </data>
+  <data name="Passwords must have at least one digit ('0'-'9')." xml:space="preserve">
+    <value>Şifrədə ən azı bir rəqəm (0–9) olmalıdır.</value>
+  </data>
+  <data name="Passwords must have at least one lowercase ('a'-'z')." xml:space="preserve">
+    <value>Şifrədə ən azı bir kiçik latın hərfi (a–z) olmalıdır.</value>
+  </data>
+  <data name="Passwords must have at least one non alphanumeric character." xml:space="preserve">
+    <value>Şifrədə ən azı bir xüsusi simvol olmalıdır.</value>
+  </data>
+  <data name="Passwords must have at least one uppercase ('A'-'Z')." xml:space="preserve">
+    <value>Şifrədə ən azı bir böyük latın hərfi (A–Z) olmalıdır.</value>
+  </data>
+  <data name="Passwords must use at least {0} different characters." xml:space="preserve">
+    <value>Şifrədə ən azı {0} fərqli simvol olmalıdır.</value>
+  </data>
+  <data name="Past event" xml:space="preserve">
+    <value>Keçmiş tədbir</value>
+  </data>
+  <data name="Past events" xml:space="preserve">
+    <value>Keçmiş tədbirlər</value>
+  </data>
+  <data name="Percentage (%)" xml:space="preserve">
+    <value>Faiz (%)</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Qiymət</value>
+  </data>
+  <data name="Price (AZN)" xml:space="preserve">
+    <value>Qiymət (AZN)</value>
+  </data>
+  <data name="Price paid" xml:space="preserve">
+    <value>Ödənilən məbləğ</value>
+  </data>
+  <data name="Price paid (AZN)" xml:space="preserve">
+    <value>Ödənilən məbləğ (AZN)</value>
+  </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>Məxfilik siyasəti</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Public reply to {0}" xml:space="preserve">
+    <value>{0} – açıq cavab</value>
+  </data>
+  <data name="QR code for ticket {0}" xml:space="preserve">
+    <value>{0} biletinin QR kodu</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Say</value>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>Qiymətləndirmə</value>
+  </data>
+  <data name="Reason (the manager will see this)" xml:space="preserve">
+    <value>Səbəb (menecer bunu görəcək)</value>
+  </data>
+  <data name="Refund order" xml:space="preserve">
+    <value>Sifarişin pulunu qaytar</value>
+  </data>
+  <data name="Refund this order? Its tickets will stop being valid. This cannot be undone." xml:space="preserve">
+    <value>Bu sifarişin pulu qaytarılsın? Biletləri etibarsız olacaq. Bunu geri qaytarmaq mümkün deyil.</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>Pul qaytarılıb</value>
+  </data>
+  <data name="Refunded and cancelled" xml:space="preserve">
+    <value>Pulu qaytarılmış və ləğv edilmiş</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Qeydiyyat</value>
+  </data>
+  <data name="Reject event" xml:space="preserve">
+    <value>Tədbiri rədd et</value>
+  </data>
+  <data name="Rejection reason:" xml:space="preserve">
+    <value>Rədd səbəbi:</value>
+  </data>
+  <data name="Reject…" xml:space="preserve">
+    <value>Rədd et…</value>
+  </data>
+  <data name="Remember me" xml:space="preserve">
+    <value>Məni yadda saxla</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Cavab ver</value>
+  </data>
+  <data name="Reply from the organizer" xml:space="preserve">
+    <value>Təşkilatçının cavabı</value>
+  </data>
+  <data name="Reply:" xml:space="preserve">
+    <value>Cavab:</value>
+  </data>
+  <data name="Resend confirmation email" xml:space="preserve">
+    <value>Təsdiq məktubunu yenidən göndər</value>
+  </data>
+  <data name="Reset password" xml:space="preserve">
+    <value>Şifrəni yenilə</value>
+  </data>
+  <data name="Reset your password" xml:space="preserve">
+    <value>Şifrənizi yeniləyin</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Gəlir</value>
+  </data>
+  <data name="Revenue (AZN)" xml:space="preserve">
+    <value>Gəlir (AZN)</value>
+  </data>
+  <data name="Revenue per day in AZN, from paid orders" xml:space="preserve">
+    <value>Ödənilmiş sifarişlərdən günlük gəlir, AZN</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>Rəy</value>
+  </data>
+  <data name="Review this event" xml:space="preserve">
+    <value>Bu tədbirə rəy yaz</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>Rəylər</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="Role of {0}" xml:space="preserve">
+    <value>Rol: {0}</value>
+  </data>
+  <data name="Role.Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Role.Manager" xml:space="preserve">
+    <value>Menecer</value>
+  </data>
+  <data name="Role.User" xml:space="preserve">
+    <value>İstifadəçi</value>
+  </data>
+  <data name="Sales" xml:space="preserve">
+    <value>Satışlar</value>
+  </data>
+  <data name="Sales by ticket type" xml:space="preserve">
+    <value>Bilet növünə görə satışlar</value>
+  </data>
+  <data name="Sales in the last 30 days" xml:space="preserve">
+    <value>Son 30 günün satışları</value>
+  </data>
+  <data name="Sales: {0}" xml:space="preserve">
+    <value>Satışlar: {0}</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Yadda saxla</value>
+  </data>
+  <data name="Save reply" xml:space="preserve">
+    <value>Cavabı yadda saxla</value>
+  </data>
+  <data name="Saving changes hides this event from the site until an admin approves it again." xml:space="preserve">
+    <value>Dəyişiklikləri yadda saxladıqda tədbir admin yenidən təsdiqləyənədək saytda görünməyəcək.</value>
+  </data>
+  <data name="Saving changes sends it back for approval." xml:space="preserve">
+    <value>Dəyişiklikləri yadda saxladıqda tədbir yenidən təsdiqə göndərilir.</value>
+  </data>
+  <data name="Scan with camera" xml:space="preserve">
+    <value>Kamera ilə skan et</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Axtar</value>
+  </data>
+  <data name="Search by name or email" xml:space="preserve">
+    <value>Ad və ya e-poçt ilə axtarın</value>
+  </data>
+  <data name="Search events by title" xml:space="preserve">
+    <value>Tədbirləri adına görə axtarın</value>
+  </data>
+  <data name="See all events" xml:space="preserve">
+    <value>Bütün tədbirlərə bax</value>
+  </data>
+  <data name="Send link" xml:space="preserve">
+    <value>Linki göndər</value>
+  </data>
+  <data name="Send me a new link" xml:space="preserve">
+    <value>Mənə yeni link göndər</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Paylaş</value>
+  </data>
+  <data name="Share on {0} (opens in a new tab)" xml:space="preserve">
+    <value>Paylaş: {0} (yeni vərəqdə açılır)</value>
+  </data>
+  <data name="Share this event" xml:space="preserve">
+    <value>Bu tədbiri paylaşın</value>
+  </data>
+  <data name="Show as table" xml:space="preserve">
+    <value>Cədvəl kimi göstər</value>
+  </data>
+  <data name="Sold" xml:space="preserve">
+    <value>Satılıb</value>
+  </data>
+  <data name="Sold out" xml:space="preserve">
+    <value>Biletlər bitib</value>
+  </data>
+  <data name="Somebody else changed this account at the same time. Try again." xml:space="preserve">
+    <value>Bu hesabı eyni anda başqası dəyişdi. Yenidən cəhd edin.</value>
+  </data>
+  <data name="Something went wrong" xml:space="preserve">
+    <value>Xəta baş verdi</value>
+  </data>
+  <data name="Sorry, this ticket type is sold out." xml:space="preserve">
+    <value>Təəssüf ki, bu növ biletlər bitib.</value>
+  </data>
+  <data name="Standard" xml:space="preserve">
+    <value>Standart</value>
+  </data>
+  <data name="stars:" xml:space="preserve">
+    <value>ulduz:</value>
+  </data>
+  <data name="Starts" xml:space="preserve">
+    <value>Başlayır</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Stop camera" xml:space="preserve">
+    <value>Kameranı dayandır</value>
+  </data>
+  <data name="Switch between light and dark mode" xml:space="preserve">
+    <value>İşıqlı və qaranlıq rejim arasında keçid</value>
+  </data>
+  <data name="Tap the heart on an event to save it here." xml:space="preserve">
+    <value>Tədbiri burada saxlamaq üçün üzərindəki ürəyə toxunun.</value>
+  </data>
+  <data name="Thank you for your order. Your tickets are attached as a PDF file. Show the QR codes at the entrance, on your phone or printed." xml:space="preserve">
+    <value>Sifarişiniz üçün təşəkkür edirik. Biletləriniz PDF fayl kimi əlavə olunub. QR kodları girişdə telefonunuzda və ya çap olunmuş şəkildə göstərin.</value>
+  </data>
+  <data name="Thank you. You can buy tickets now." xml:space="preserve">
+    <value>Təşəkkür edirik. İndi bilet ala bilərsiniz.</value>
+  </data>
+  <data name="The account was locked." xml:space="preserve">
+    <value>Hesab bloklandı.</value>
+  </data>
+  <data name="The account was unlocked." xml:space="preserve">
+    <value>Hesab blokdan çıxarıldı.</value>
+  </data>
+  <data name="The camera could not be started. Allow camera access, or enter the code by hand. The camera only works over HTTPS or on localhost." xml:space="preserve">
+    <value>Kameranı işə salmaq mümkün olmadı. Kameraya icazə verin və ya kodu əl ilə daxil edin. Kamera yalnız HTTPS və ya localhost ilə işləyir.</value>
+  </data>
+  <data name="The capacity cannot be lower than {0}, the number of tickets for &quot;{1}&quot;." xml:space="preserve">
+    <value>Tutum {0} rəqəmindən az ola bilməz: “{1}” tədbirinin bu qədər bileti var.</value>
+  </data>
+  <data name="The category was added." xml:space="preserve">
+    <value>Kateqoriya əlavə edildi.</value>
+  </data>
+  <data name="The category was deleted." xml:space="preserve">
+    <value>Kateqoriya silindi.</value>
+  </data>
+  <data name="The category was saved." xml:space="preserve">
+    <value>Kateqoriya yadda saxlanıldı.</value>
+  </data>
+  <data name="The changes were saved. The event is waiting for approval." xml:space="preserve">
+    <value>Dəyişikliklər yadda saxlanıldı. Tədbir təsdiq gözləyir.</value>
+  </data>
+  <data name="The code could not be checked. Try again." xml:space="preserve">
+    <value>Kodu yoxlamaq mümkün olmadı. Yenidən cəhd edin.</value>
+  </data>
+  <data name="The code is fixed because it has been used." xml:space="preserve">
+    <value>Kod istifadə olunduğu üçün dəyişdirilə bilməz.</value>
+  </data>
+  <data name="The code must end after it starts." xml:space="preserve">
+    <value>Kodun bitmə vaxtı başlama vaxtından sonra olmalıdır.</value>
+  </data>
+  <data name="The current password is incorrect." xml:space="preserve">
+    <value>Hazırkı şifrə yanlışdır.</value>
+  </data>
+  <data name="The discount code was activated." xml:space="preserve">
+    <value>Endirim kodu aktivləşdirildi.</value>
+  </data>
+  <data name="The discount code was added." xml:space="preserve">
+    <value>Endirim kodu əlavə edildi.</value>
+  </data>
+  <data name="The discount code was deactivated." xml:space="preserve">
+    <value>Endirim kodu deaktiv edildi.</value>
+  </data>
+  <data name="The discount code was saved." xml:space="preserve">
+    <value>Endirim kodu yadda saxlanıldı.</value>
+  </data>
+  <data name="The email or password is incorrect." xml:space="preserve">
+    <value>E-poçt və ya şifrə yanlışdır.</value>
+  </data>
+  <data name="The event must end after it starts." xml:space="preserve">
+    <value>Tədbirin bitmə vaxtı başlama vaxtından sonra olmalıdır.</value>
+  </data>
+  <data name="The event must start in the future." xml:space="preserve">
+    <value>Tədbir gələcəkdə başlamalıdır.</value>
+  </data>
+  <data name="The event was approved and is now on the public site." xml:space="preserve">
+    <value>Tədbir təsdiqləndi və indi saytda görünür.</value>
+  </data>
+  <data name="The event was cancelled and 1 order was refunded." xml:space="preserve">
+    <value>Tədbir ləğv edildi və 1 sifarişin pulu qaytarıldı.</value>
+  </data>
+  <data name="The event was cancelled and {0} orders were refunded." xml:space="preserve">
+    <value>Tədbir ləğv edildi və {0} sifarişin pulu qaytarıldı.</value>
+  </data>
+  <data name="The event was cancelled. It had no paid orders." xml:space="preserve">
+    <value>Tədbir ləğv edildi. Ödənilmiş sifariş yox idi.</value>
+  </data>
+  <data name="The event was created and is waiting for approval. Now add its ticket types." xml:space="preserve">
+    <value>Tədbir yaradıldı və təsdiq gözləyir. İndi bilet növlərini əlavə edin.</value>
+  </data>
+  <data name="The event was rejected. The manager can see the reason." xml:space="preserve">
+    <value>Tədbir rədd edildi. Menecer səbəbi görə bilər.</value>
+  </data>
+  <data name="The field must be a number." xml:space="preserve">
+    <value>Bu sahə rəqəm olmalıdır.</value>
+  </data>
+  <data name="The field {0} must be a number." xml:space="preserve">
+    <value>“{0}” sahəsi rəqəm olmalıdır.</value>
+  </data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve">
+    <value>“{0}” sahəsi {1} simvoldan uzun ola bilməz.</value>
+  </data>
+  <data name="The field {0} must be a string with a minimum length of {2} and a maximum length of {1}." xml:space="preserve">
+    <value>“{0}” sahəsinin uzunluğu {2} ilə {1} simvol arasında olmalıdır.</value>
+  </data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve">
+    <value>“{0}” sahəsi {1} ilə {2} arasında olmalıdır.</value>
+  </data>
+  <data name="The image cannot be larger than {0} MB." xml:space="preserve">
+    <value>Şəkil {0} MB-dan böyük ola bilməz.</value>
+  </data>
+  <data name="The image must be a JPEG, PNG or WebP file." xml:space="preserve">
+    <value>Şəkil JPEG, PNG və ya WebP faylı olmalıdır.</value>
+  </data>
+  <data name="The link works for 24 hours. If you did not ask for this, you can ignore this email and your password stays the same." xml:space="preserve">
+    <value>Link 24 saat işləyir. Bunu siz istəməmisinizsə, məktuba əhəmiyyət verməyin, şifrəniz dəyişməyəcək.</value>
+  </data>
+  <data name="The link works for 24 hours. If you did not create an account, you can ignore this email." xml:space="preserve">
+    <value>Link 24 saat işləyir. Hesab yaratmamısınızsa, bu məktuba əhəmiyyət verməyin.</value>
+  </data>
+  <data name="The maximum cannot be lower than the {0} times the code was already used." xml:space="preserve">
+    <value>Maksimum say kodun indiyədək istifadə sayından ({0}) az ola bilməz.</value>
+  </data>
+  <data name="The order was refunded and its tickets are no longer valid." xml:space="preserve">
+    <value>Sifarişin pulu qaytarıldı və biletləri artıq etibarsızdır.</value>
+  </data>
+  <data name="The page or event does not exist or is no longer available." xml:space="preserve">
+    <value>Səhifə və ya tədbir mövcud deyil və ya artıq əlçatan deyil.</value>
+  </data>
+  <data name="The password must be between {2} and {1} characters long." xml:space="preserve">
+    <value>Şifrənin uzunluğu {2} ilə {1} simvol arasında olmalıdır.</value>
+  </data>
+  <data name="The passwords do not match." xml:space="preserve">
+    <value>Şifrələr uyğun gəlmir.</value>
+  </data>
+  <data name="The price can have at most 2 decimals." xml:space="preserve">
+    <value>Qiymətin vergüldən sonra ən çoxu 2 rəqəmi ola bilər.</value>
+  </data>
+  <data name="The price cannot be changed after tickets have been sold. Add a new ticket type instead." xml:space="preserve">
+    <value>Bilet satıldıqdan sonra qiyməti dəyişmək olmaz. Əvəzində yeni bilet növü əlavə edin.</value>
+  </data>
+  <data name="The price is fixed because tickets have been sold. Add a new ticket type to sell at another price." xml:space="preserve">
+    <value>Bilet satıldığı üçün qiymət dəyişdirilə bilməz. Başqa qiymətə satmaq üçün yeni bilet növü əlavə edin.</value>
+  </data>
+  <data name="The quantity cannot be lower than the {0} tickets already sold." xml:space="preserve">
+    <value>Say artıq satılmış biletlərin sayından ({0}) az ola bilməz.</value>
+  </data>
+  <data name="The review is visible again." xml:space="preserve">
+    <value>Rəy yenidən görünür.</value>
+  </data>
+  <data name="The review was hidden." xml:space="preserve">
+    <value>Rəy gizlədildi.</value>
+  </data>
+  <data name="The role was changed." xml:space="preserve">
+    <value>Rol dəyişdirildi.</value>
+  </data>
+  <data name="The selected category does not exist." xml:space="preserve">
+    <value>Seçilmiş kateqoriya mövcud deyil.</value>
+  </data>
+  <data name="The selected ticket type does not exist." xml:space="preserve">
+    <value>Seçilmiş bilet növü mövcud deyil.</value>
+  </data>
+  <data name="The selected venue does not exist." xml:space="preserve">
+    <value>Seçilmiş məkan mövcud deyil.</value>
+  </data>
+  <data name="The supplied value is invalid for {0}." xml:space="preserve">
+    <value>“{0}” üçün göstərilən dəyər yanlışdır.</value>
+  </data>
+  <data name="The supplied value is invalid." xml:space="preserve">
+    <value>Göstərilən dəyər yanlışdır.</value>
+  </data>
+  <data name="The ticket could not be checked. Reload the page and try again." xml:space="preserve">
+    <value>Bileti yoxlamaq mümkün olmadı. Səhifəni yeniləyin və yenidən cəhd edin.</value>
+  </data>
+  <data name="The ticket type was added." xml:space="preserve">
+    <value>Bilet növü əlavə edildi.</value>
+  </data>
+  <data name="The ticket type was deleted." xml:space="preserve">
+    <value>Bilet növü silindi.</value>
+  </data>
+  <data name="The ticket type was saved." xml:space="preserve">
+    <value>Bilet növü yadda saxlanıldı.</value>
+  </data>
+  <data name="The value '{0}' is not valid for {1}." xml:space="preserve">
+    <value>“{0}” dəyəri “{1}” sahəsi üçün yanlışdır.</value>
+  </data>
+  <data name="The value '{0}' is not valid." xml:space="preserve">
+    <value>“{0}” dəyəri yanlışdır.</value>
+  </data>
+  <data name="The value can have at most 2 decimals." xml:space="preserve">
+    <value>Dəyərin vergüldən sonra ən çoxu 2 rəqəmi ola bilər.</value>
+  </data>
+  <data name="The venue was added." xml:space="preserve">
+    <value>Məkan əlavə edildi.</value>
+  </data>
+  <data name="The venue was deleted." xml:space="preserve">
+    <value>Məkan silindi.</value>
+  </data>
+  <data name="The venue was saved." xml:space="preserve">
+    <value>Məkan yadda saxlanıldı.</value>
+  </data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve">
+    <value>“{0}” sahəsində düzgün e-poçt ünvanı göstərilməyib.</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>“{0}” sahəsi doldurulmalıdır.</value>
+  </data>
+  <data name="There are no reviews yet. People can review an event after it has ended." xml:space="preserve">
+    <value>Hələ rəy yoxdur. Tədbir bitdikdən sonra ona rəy yazmaq olar.</value>
+  </data>
+  <data name="There are no upcoming events right now. Please check back soon." xml:space="preserve">
+    <value>Hazırda qarşıdan gələn tədbir yoxdur. Tezliklə yenidən baxın.</value>
+  </data>
+  <data name="These tickets are no longer valid." xml:space="preserve">
+    <value>Bu biletlər artıq etibarsızdır.</value>
+  </data>
+  <data name="These tickets are not on sale." xml:space="preserve">
+    <value>Bu biletlər satışda deyil.</value>
+  </data>
+  <data name="This account has been locked by an administrator." xml:space="preserve">
+    <value>Bu hesab administrator tərəfindən bloklanıb.</value>
+  </data>
+  <data name="This category cannot be deleted because events use it." xml:space="preserve">
+    <value>Tədbirlər istifadə etdiyi üçün bu kateqoriyanı silmək olmaz.</value>
+  </data>
+  <data name="This confirmation link is not valid or has expired." xml:space="preserve">
+    <value>Bu təsdiq linki yanlışdır və ya vaxtı bitib.</value>
+  </data>
+  <data name="This discount code does not lower the price of these tickets." xml:space="preserve">
+    <value>Bu endirim kodu bu biletlərin qiymətini azaltmır.</value>
+  </data>
+  <data name="This discount code has been used up." xml:space="preserve">
+    <value>Bu endirim kodunun istifadə limiti bitib.</value>
+  </data>
+  <data name="This discount code has expired." xml:space="preserve">
+    <value>Bu endirim kodunun vaxtı bitib.</value>
+  </data>
+  <data name="This discount code is no longer active." xml:space="preserve">
+    <value>Bu endirim kodu artıq aktiv deyil.</value>
+  </data>
+  <data name="This discount code is not valid for this event." xml:space="preserve">
+    <value>Bu endirim kodu bu tədbir üçün etibarlı deyil.</value>
+  </data>
+  <data name="This discount code is not valid for this ticket type." xml:space="preserve">
+    <value>Bu endirim kodu bu bilet növü üçün etibarlı deyil.</value>
+  </data>
+  <data name="This discount code is not valid yet." xml:space="preserve">
+    <value>Bu endirim kodu hələ etibarlı deyil.</value>
+  </data>
+  <data name="This email address is not valid." xml:space="preserve">
+    <value>Bu e-poçt ünvanı yanlışdır.</value>
+  </data>
+  <data name="This event already has a discount code with this name." xml:space="preserve">
+    <value>Bu tədbirdə bu adda endirim kodu artıq var.</value>
+  </data>
+  <data name="This event has no discount codes yet." xml:space="preserve">
+    <value>Bu tədbirin hələ endirim kodu yoxdur.</value>
+  </data>
+  <data name="This event has no reviews yet." xml:space="preserve">
+    <value>Bu tədbirin hələ rəyi yoxdur.</value>
+  </data>
+  <data name="This event has no ticket types yet." xml:space="preserve">
+    <value>Bu tədbirin hələ bilet növü yoxdur.</value>
+  </data>
+  <data name="This event is already cancelled or has ended." xml:space="preserve">
+    <value>Bu tədbir artıq ləğv edilib və ya bitib.</value>
+  </data>
+  <data name="This event is cancelled or has already started, so its discount codes cannot be changed." xml:space="preserve">
+    <value>Bu tədbir ləğv edilib və ya artıq başlayıb, ona görə endirim kodlarını dəyişmək olmaz.</value>
+  </data>
+  <data name="This event is cancelled or has already started, so its ticket types cannot be changed." xml:space="preserve">
+    <value>Bu tədbir ləğv edilib və ya artıq başlayıb, ona görə bilet növlərini dəyişmək olmaz.</value>
+  </data>
+  <data name="This event is sold out." xml:space="preserve">
+    <value>Bu tədbirin biletləri bitib.</value>
+  </data>
+  <data name="This event was cancelled." xml:space="preserve">
+    <value>Bu tədbir ləğv edilib.</value>
+  </data>
+  <data name="This event was rejected." xml:space="preserve">
+    <value>Bu tədbir rədd edilib.</value>
+  </data>
+  <data name="This is a problem on our side. Please try again in a few minutes." xml:space="preserve">
+    <value>Problem bizim tərəfimizdədir. Bir neçə dəqiqədən sonra yenidən cəhd edin.</value>
+  </data>
+  <data name="This link is not valid or has expired. Ask for a new one." xml:space="preserve">
+    <value>Bu link yanlışdır və ya vaxtı bitib. Yenisini istəyin.</value>
+  </data>
+  <data name="This ticket code does not exist." xml:space="preserve">
+    <value>Belə bilet kodu yoxdur.</value>
+  </data>
+  <data name="This ticket has already been used." xml:space="preserve">
+    <value>Bu bilet artıq istifadə olunub.</value>
+  </data>
+  <data name="This ticket is not for one of your events." xml:space="preserve">
+    <value>Bu bilet sizin tədbirlərinizə aid deyil.</value>
+  </data>
+  <data name="This ticket's order is not paid." xml:space="preserve">
+    <value>Bu biletin sifarişi ödənilməyib.</value>
+  </data>
+  <data name="This venue cannot be deleted because events use it." xml:space="preserve">
+    <value>Tədbirlər istifadə etdiyi üçün bu məkanı silmək olmaz.</value>
+  </data>
+  <data name="Ticket" xml:space="preserve">
+    <value>Bilet</value>
+  </data>
+  <data name="Ticket code" xml:space="preserve">
+    <value>Bilet kodu</value>
+  </data>
+  <data name="Ticket sales for this event have closed." xml:space="preserve">
+    <value>Bu tədbirə bilet satışı bağlanıb.</value>
+  </data>
+  <data name="Ticket type" xml:space="preserve">
+    <value>Bilet növü</value>
+  </data>
+  <data name="Ticket types" xml:space="preserve">
+    <value>Bilet növləri</value>
+  </data>
+  <data name="Ticket types: {0}" xml:space="preserve">
+    <value>Bilet növləri: {0}</value>
+  </data>
+  <data name="Ticket {0} of {1}" xml:space="preserve">
+    <value>Bilet {0} / {1}</value>
+  </data>
+  <data name="Tickets" xml:space="preserve">
+    <value>Biletlər</value>
+  </data>
+  <data name="Tickets are not available yet." xml:space="preserve">
+    <value>Biletlər hələ satışda deyil.</value>
+  </data>
+  <data name="Tickets coming soon" xml:space="preserve">
+    <value>Biletlər tezliklə satışda</value>
+  </data>
+  <data name="Tickets of order #{0}" xml:space="preserve">
+    <value>#{0} nömrəli sifarişin biletləri</value>
+  </data>
+  <data name="Tickets sold" xml:space="preserve">
+    <value>Satılan biletlər</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Ad (başlıq)</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>Son tarix</value>
+  </data>
+  <data name="Toggle navigation" xml:space="preserve">
+    <value>Menyunu aç və ya bağla</value>
+  </data>
+  <data name="Too many failed attempts. Please try again in a few minutes." xml:space="preserve">
+    <value>Həddən artıq uğursuz cəhd. Bir neçə dəqiqədən sonra yenidən cəhd edin.</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Cəmi</value>
+  </data>
+  <data name="Total discount" xml:space="preserve">
+    <value>Ümumi endirim</value>
+  </data>
+  <data name="Total paid (AZN)" xml:space="preserve">
+    <value>Cəmi ödənilib (AZN)</value>
+  </data>
+  <data name="Total revenue" xml:space="preserve">
+    <value>Ümumi gəlir</value>
+  </data>
+  <data name="Total tickets" xml:space="preserve">
+    <value>Biletlərin ümumi sayı</value>
+  </data>
+  <data name="Total users" xml:space="preserve">
+    <value>İstifadəçilərin sayı</value>
+  </data>
+  <data name="Try a different search or clear the filters." xml:space="preserve">
+    <value>Başqa axtarış edin və ya filtrləri təmizləyin.</value>
+  </data>
+  <data name="Try again" xml:space="preserve">
+    <value>Yenidən cəhd edin</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Növ</value>
+  </data>
+  <data name="Unauthorized" xml:space="preserve">
+    <value>Giriş tələb olunur</value>
+  </data>
+  <data name="Unfortunately, this event was cancelled. Your tickets are no longer valid and what you paid was refunded." xml:space="preserve">
+    <value>Təəssüf ki, bu tədbir ləğv edildi. Biletləriniz artıq etibarsızdır və ödədiyiniz məbləğ qaytarıldı.</value>
+  </data>
+  <data name="Unhide" xml:space="preserve">
+    <value>Göstər</value>
+  </data>
+  <data name="Unlock" xml:space="preserve">
+    <value>Blokdan çıxar</value>
+  </data>
+  <data name="Unsupported Media Type" xml:space="preserve">
+    <value>Dəstəklənməyən məzmun növü</value>
+  </data>
+  <data name="Upcoming events" xml:space="preserve">
+    <value>Qarşıdan gələn tədbirlər</value>
+  </data>
+  <data name="Use only the letters A to Z, digits, - and _." xml:space="preserve">
+    <value>Yalnız A-dan Z-yə qədər latın hərfləri, rəqəmlər, - və _ istifadə edin.</value>
+  </data>
+  <data name="Use this page to detail your site's privacy policy." xml:space="preserve">
+    <value>Bu səhifədə saytınızın məxfilik siyasətini təsvir edin.</value>
+  </data>
+  <data name="Used" xml:space="preserve">
+    <value>İstifadə</value>
+  </data>
+  <data name="Used {0} times so far." xml:space="preserve">
+    <value>İndiyədək istifadə sayı: {0}.</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>İstifadəçi</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>İstifadəçilər</value>
+  </data>
+  <data name="Valid" xml:space="preserve">
+    <value>Etibarlıdır</value>
+  </data>
+  <data name="Valid from" xml:space="preserve">
+    <value>Etibarlılıq başlanğıcı</value>
+  </data>
+  <data name="Valid ticket. Checked in." xml:space="preserve">
+    <value>Bilet etibarlıdır. Giriş qeyd edildi.</value>
+  </data>
+  <data name="Valid until" xml:space="preserve">
+    <value>Etibarlılıq sonu</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Dəyər</value>
+  </data>
+  <data name="Venue" xml:space="preserve">
+    <value>Məkan</value>
+  </data>
+  <data name="Venues" xml:space="preserve">
+    <value>Məkanlar</value>
+  </data>
+  <data name="View the event" xml:space="preserve">
+    <value>Tədbirə bax</value>
+  </data>
+  <data name="Visible" xml:space="preserve">
+    <value>Görünür</value>
+  </data>
+  <data name="We could not process your request. Please go back and try again." xml:space="preserve">
+    <value>Sorğunuzu emal edə bilmədik. Geri qayıdın və yenidən cəhd edin.</value>
+  </data>
+  <data name="We received a request to reset the password of your EventTicket account." xml:space="preserve">
+    <value>EventTicket hesabınızın şifrəsini yeniləmək üçün sorğu aldıq.</value>
+  </data>
+  <data name="We sent you a new confirmation email." xml:space="preserve">
+    <value>Sizə yeni təsdiq məktubu göndərdik.</value>
+  </data>
+  <data name="We sent you an email less than a minute ago. Check your inbox and spam folder before you ask for another one." xml:space="preserve">
+    <value>Sizə bir dəqiqədən az əvvəl məktub göndərmişik. Yenisini istəməzdən əvvəl gələnlər və spam qovluğunu yoxlayın.</value>
+  </data>
+  <data name="Welcome to EventTicket! Confirm your email address to start buying tickets." xml:space="preserve">
+    <value>EventTicket-ə xoş gəlmisiniz! Bilet almağa başlamaq üçün e-poçt ünvanınızı təsdiqləyin.</value>
+  </data>
+  <data name="When" xml:space="preserve">
+    <value>Vaxt</value>
+  </data>
+  <data name="Where" xml:space="preserve">
+    <value>Yer</value>
+  </data>
+  <data name="Write a review" xml:space="preserve">
+    <value>Rəy yaz</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Bəli</value>
+  </data>
+  <data name="you" xml:space="preserve">
+    <value>siz</value>
+  </data>
+  <data name="You can ask for a new one on your profile page." xml:space="preserve">
+    <value>Profil səhifənizdən yenisini istəyə bilərsiniz.</value>
+  </data>
+  <data name="You can buy between {0} and {1} tickets at a time." xml:space="preserve">
+    <value>Bir dəfəyə {0} ilə {1} arasında bilet ala bilərsiniz.</value>
+  </data>
+  <data name="You can buy between {1} and {2} tickets at a time." xml:space="preserve">
+    <value>Bir dəfəyə {1} ilə {2} arasında bilet ala bilərsiniz.</value>
+  </data>
+  <data name="You can change the event and save it to send it for approval again." xml:space="preserve">
+    <value>Tədbirdə dəyişiklik edib yadda saxlasanız, o, yenidən təsdiqə göndəriləcək.</value>
+  </data>
+  <data name="You can review this event after it has ended." xml:space="preserve">
+    <value>Bu tədbirə bitdikdən sonra rəy yaza bilərsiniz.</value>
+  </data>
+  <data name="You cannot change your own role." xml:space="preserve">
+    <value>Öz rolunuzu dəyişə bilməzsiniz.</value>
+  </data>
+  <data name="You cannot lock your own account." xml:space="preserve">
+    <value>Öz hesabınızı bloklaya bilməzsiniz.</value>
+  </data>
+  <data name="You get this email because someone used this address on EventTicket." xml:space="preserve">
+    <value>Bu məktubu ona görə alırsınız ki, EventTicket saytında bu ünvandan istifadə olunub.</value>
+  </data>
+  <data name="You get this email because you bought tickets on EventTicket." xml:space="preserve">
+    <value>Bu məktubu EventTicket saytında bilet aldığınız üçün alırsınız.</value>
+  </data>
+  <data name="You get this email because you manage this event on EventTicket." xml:space="preserve">
+    <value>Bu məktubu EventTicket saytında bu tədbiri idarə etdiyiniz üçün alırsınız.</value>
+  </data>
+  <data name="You have already reviewed this event." xml:space="preserve">
+    <value>Bu tədbirə artıq rəy yazmısınız.</value>
+  </data>
+  <data name="You have no favorites yet" xml:space="preserve">
+    <value>Hələ seçilmiş tədbiriniz yoxdur</value>
+  </data>
+  <data name="You have no orders yet." xml:space="preserve">
+    <value>Hələ sifarişiniz yoxdur.</value>
+  </data>
+  <data name="You have no tickets yet" xml:space="preserve">
+    <value>Hələ biletiniz yoxdur</value>
+  </data>
+  <data name="You have no upcoming events." xml:space="preserve">
+    <value>Qarşıdan gələn tədbiriniz yoxdur.</value>
+  </data>
+  <data name="You have no upcoming favorites" xml:space="preserve">
+    <value>Seçilmişlərdə qarşıdan gələn tədbir yoxdur</value>
+  </data>
+  <data name="You have no valid tickets" xml:space="preserve">
+    <value>Etibarlı biletiniz yoxdur</value>
+  </data>
+  <data name="You have not created any events yet." xml:space="preserve">
+    <value>Hələ tədbir yaratmamısınız.</value>
+  </data>
+  <data name="Your account does not have permission to open this page." xml:space="preserve">
+    <value>Hesabınızın bu səhifəni açmaq icazəsi yoxdur.</value>
+  </data>
+  <data name="Your account was created. We sent you an email with a link to confirm your address. You can buy tickets after that." xml:space="preserve">
+    <value>Hesabınız yaradıldı. Ünvanınızı təsdiqləmək üçün sizə link olan məktub göndərdik. Bundan sonra bilet ala bilərsiniz.</value>
+  </data>
+  <data name="Your details" xml:space="preserve">
+    <value>Məlumatlarınız</value>
+  </data>
+  <data name="Your email address is already confirmed." xml:space="preserve">
+    <value>E-poçt ünvanınız artıq təsdiqlənib.</value>
+  </data>
+  <data name="Your event was approved and is now public." xml:space="preserve">
+    <value>Tədbiriniz təsdiqləndi və indi hamıya açıqdır.</value>
+  </data>
+  <data name="Your event was not approved. The reason is:" xml:space="preserve">
+    <value>Tədbiriniz təsdiqlənmədi. Səbəb:</value>
+  </data>
+  <data name="Your favorites could not be updated. Reload the page and try again." xml:space="preserve">
+    <value>Seçilmişlərinizi yeniləmək mümkün olmadı. Səhifəni yeniləyin və yenidən cəhd edin.</value>
+  </data>
+  <data name="Your order #{0} was refunded" xml:space="preserve">
+    <value>#{0} nömrəli sifarişinizin pulu qaytarıldı</value>
+  </data>
+  <data name="Your order was refunded. Its tickets are no longer valid." xml:space="preserve">
+    <value>Sifarişinizin pulu qaytarıldı. Onun biletləri artıq etibarsızdır.</value>
+  </data>
+  <data name="Your password was changed." xml:space="preserve">
+    <value>Şifrəniz dəyişdirildi.</value>
+  </data>
+  <data name="Your password was changed. You can log in with it now." xml:space="preserve">
+    <value>Şifrəniz dəyişdirildi. İndi onunla daxil ola bilərsiniz.</value>
+  </data>
+  <data name="Your profile was saved." xml:space="preserve">
+    <value>Profiliniz yadda saxlanıldı.</value>
+  </data>
+  <data name="Your public reply" xml:space="preserve">
+    <value>Açıq cavabınız</value>
+  </data>
+  <data name="Your purchase is complete. Your tickets are below, and we also emailed them to you." xml:space="preserve">
+    <value>Alış tamamlandı. Biletləriniz aşağıdadır, onları e-poçtunuza da göndərdik.</value>
+  </data>
+  <data name="Your reply was saved." xml:space="preserve">
+    <value>Cavabınız yadda saxlanıldı.</value>
+  </data>
+  <data name="Your review was deleted." xml:space="preserve">
+    <value>Rəyiniz silindi.</value>
+  </data>
+  <data name="Your review was saved." xml:space="preserve">
+    <value>Rəyiniz yadda saxlanıldı.</value>
+  </data>
+  <data name="Your review:" xml:space="preserve">
+    <value>Rəyiniz:</value>
+  </data>
+  <data name="Your tickets for {0}" xml:space="preserve">
+    <value>Biletləriniz: {0}</value>
+  </data>
+  <data name="{0:N0} event" xml:space="preserve">
+    <value>{0:N0} tədbir</value>
+  </data>
+  <data name="{0:N0} events" xml:space="preserve">
+    <value>{0:N0} tədbir</value>
+  </data>
+  <data name="{0:N0} order" xml:space="preserve">
+    <value>{0:N0} sifariş</value>
+  </data>
+  <data name="{0:N0} orders" xml:space="preserve">
+    <value>{0:N0} sifariş</value>
+  </data>
+  <data name="{0} / {1} sold" xml:space="preserve">
+    <value>satılıb: {0} / {1}</value>
+  </data>
+  <data name="{0} already sold." xml:space="preserve">
+    <value>Artıq satılıb: {0}.</value>
+  </data>
+  <data name="{0} each" xml:space="preserve">
+    <value>hər biri {0}</value>
+  </data>
+  <data name="{0} holds {1} people, but the event would have {2} tickets in total." xml:space="preserve">
+    <value>{0} məkanının tutumu {1} nəfərdir, tədbirin isə cəmi {2} bileti olardı.</value>
+  </data>
+  <data name="{0} left" xml:space="preserve">
+    <value>{0} ədəd qalıb</value>
+  </data>
+  <data name="{0} of at most {1} tickets, the capacity of {2}." xml:space="preserve">
+    <value>Biletlər: {0}, ən çoxu {1} ({2} – məkanın tutumu).</value>
+  </data>
+  <data name="{0} of {1} checked in" xml:space="preserve">
+    <value>Giriş edənlər: {0} / {1}</value>
+  </data>
+  <data name="{0} out of 5 stars" xml:space="preserve">
+    <value>5 ulduzdan {0}</value>
+  </data>
+  <data name="{0} review" xml:space="preserve">
+    <value>{0} rəy</value>
+  </data>
+  <data name="{0} reviews" xml:space="preserve">
+    <value>{0} rəy</value>
+  </data>
+  <data name="{0} ticket" xml:space="preserve">
+    <value>{0} bilet</value>
+  </data>
+  <data name="{0} tickets" xml:space="preserve">
+    <value>{0} bilet</value>
+  </data>
+  <data name="{0} tickets were sold before this event went back for approval. Rejecting does not refund them; cancelling the event does." xml:space="preserve">
+    <value>Tədbir yenidən təsdiqə göndərilməzdən əvvəl {0} bilet satılıb. Rədd etmək onların pulunu qaytarmır, tədbiri ləğv etmək isə qaytarır.</value>
+  </data>
+  <data name="{0} tickets, {1} sold" xml:space="preserve">
+    <value>{0} bilet, {1} satılıb</value>
+  </data>
+  <data name="{0} upcoming event" xml:space="preserve">
+    <value>Qarşıdan gələn {0} tədbir</value>
+  </data>
+  <data name="{0} upcoming events" xml:space="preserve">
+    <value>Qarşıdan gələn {0} tədbir</value>
+  </data>
+  <data name="{0} was approved" xml:space="preserve">
+    <value>Tədbir təsdiqləndi: {0}</value>
+  </data>
+  <data name="{0} was cancelled" xml:space="preserve">
+    <value>Tədbir ləğv edildi: {0}</value>
+  </data>
+  <data name="{0} was rejected" xml:space="preserve">
+    <value>Tədbir rədd edildi: {0}</value>
+  </data>
+</root>

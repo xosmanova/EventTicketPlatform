@@ -1,16 +1,18 @@
 using EventTicket.Application.Common;
 using EventTicket.Application.Interfaces;
+using EventTicket.Application.Resources;
 using EventTicket.Application.ViewModels;
 using EventTicket.Domain.Entities;
 using EventTicket.Domain.Enums;
 using EventTicket.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace EventTicket.Infrastructure.Services;
 
-public class ReviewService(AppDbContext db, TimeProvider timeProvider) : IReviewService
+public class ReviewService(AppDbContext db, TimeProvider timeProvider, IStringLocalizer<Texts> texts) : IReviewService
 {
-    private const string AlreadyReviewedMessage = "You have already reviewed this event.";
+    private string AlreadyReviewedMessage => texts["You have already reviewed this event."];
 
     private DateTime UtcNow => timeProvider.GetUtcNow().UtcDateTime;
 
@@ -136,7 +138,7 @@ public class ReviewService(AppDbContext db, TimeProvider timeProvider) : IReview
         }
 
         return await OwnReview(userId, eventId).AnyAsync()
-            ? OperationResult.Failure("An administrator has hidden this review, so it cannot be deleted.")
+            ? OperationResult.Failure(texts["An administrator has hidden this review, so it cannot be deleted."])
             : OperationResult.NotFound();
     }
 
@@ -160,11 +162,11 @@ public class ReviewService(AppDbContext db, TimeProvider timeProvider) : IReview
     }
 
     /// <summary>Returns why the user cannot write a new review, or null if they can.</summary>
-    private static string? GetError(ReviewState state) => state switch
+    private string? GetError(ReviewState state) => state switch
     {
         { Own: not null } => AlreadyReviewedMessage,
-        { HasTicket: false } => "Only people who had a ticket for this event can review it.",
-        { HasEnded: false } => "You can review this event after it has ended.",
+        { HasTicket: false } => texts["Only people who had a ticket for this event can review it."],
+        { HasEnded: false } => texts["You can review this event after it has ended."],
         _ => null
     };
 

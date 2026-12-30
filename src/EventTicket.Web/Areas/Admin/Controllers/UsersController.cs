@@ -16,15 +16,15 @@ public class UsersController(IAdminUserService userService) : AdminControllerBas
 
     [HttpPost]
     public async Task<IActionResult> ChangeRole(string id, string? role, string? search) =>
-        ShowResult(await userService.ChangeRoleAsync(CurrentUserId, id, role), "The role was changed.", search);
+        ShowResult(await userService.ChangeRoleAsync(CurrentUserId, id, role), L["The role was changed."], search);
 
     [HttpPost]
     public async Task<IActionResult> Lock(string id, string? search) =>
-        ShowResult(await userService.LockAsync(CurrentUserId, id), "The account was locked.", search);
+        ShowResult(await userService.LockAsync(CurrentUserId, id), L["The account was locked."], search);
 
     [HttpPost]
     public async Task<IActionResult> Unlock(string id, string? search) =>
-        ShowResult(await userService.UnlockAsync(id), "The account was unlocked.", search);
+        ShowResult(await userService.UnlockAsync(id), L["The account was unlocked."], search);
 
     private IActionResult ShowResult(OperationResult result, string successMessage, string? search)
     {
